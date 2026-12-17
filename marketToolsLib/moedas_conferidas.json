@@ -1,0 +1,1082 @@
+{
+ "conferido_em": "2026-12-17",
+ "moedas": [
+  {
+   "id": "bitcoin",
+   "sigla": "BTC",
+   "nome": "Bitcoin",
+   "kraken": {
+    "EUR": {
+     "codigo": "XXBTZEUR",
+     "pedido": "XBTEUR"
+    },
+    "USD": {
+     "codigo": "XXBTZUSD",
+     "pedido": "XBTUSD"
+    }
+   }
+  },
+  {
+   "id": "tether",
+   "sigla": "USDT",
+   "nome": "Tether",
+   "kraken": {
+    "EUR": {
+     "codigo": "USDTEUR",
+     "pedido": "USDTEUR"
+    },
+    "USD": {
+     "codigo": "USDTZUSD",
+     "pedido": "USDTUSD"
+    }
+   }
+  },
+  {
+   "id": "ethereum",
+   "sigla": "ETH",
+   "nome": "Ethereum",
+   "kraken": {
+    "EUR": {
+     "codigo": "XETHZEUR",
+     "pedido": "ETHEUR"
+    },
+    "USD": {
+     "codigo": "XETHZUSD",
+     "pedido": "ETHUSD"
+    }
+   }
+  },
+  {
+   "id": "usd-coin",
+   "sigla": "USDC",
+   "nome": "USDC",
+   "kraken": {
+    "EUR": {
+     "codigo": "USDCEUR",
+     "pedido": "USDCEUR"
+    },
+    "USD": {
+     "codigo": "USDCUSD",
+     "pedido": "USDCUSD"
+    }
+   }
+  },
+  {
+   "id": "binancecoin",
+   "sigla": "BNB",
+   "nome": "BNB",
+   "kraken": {
+    "EUR": {
+     "codigo": "BNBEUR",
+     "pedido": "BNBEUR"
+    },
+    "USD": {
+     "codigo": "BNBUSD",
+     "pedido": "BNBUSD"
+    }
+   }
+  },
+  {
+   "id": "ripple",
+   "sigla": "XRP",
+   "nome": "XRP",
+   "kraken": {
+    "EUR": {
+     "codigo": "XXRPZEUR",
+     "pedido": "XRPEUR"
+    },
+    "USD": {
+     "codigo": "XXRPZUSD",
+     "pedido": "XRPUSD"
+    }
+   }
+  },
+  {
+   "id": "solana",
+   "sigla": "SOL",
+   "nome": "Solana",
+   "kraken": {
+    "EUR": {
+     "codigo": "SOLEUR",
+     "pedido": "SOLEUR"
+    },
+    "USD": {
+     "codigo": "SOLUSD",
+     "pedido": "SOLUSD"
+    }
+   }
+  },
+  {
+   "id": "tron",
+   "sigla": "TRX",
+   "nome": "TRON",
+   "kraken": {
+    "EUR": {
+     "codigo": "TRXEUR",
+     "pedido": "TRXEUR"
+    },
+    "USD": {
+     "codigo": "TRXUSD",
+     "pedido": "TRXUSD"
+    }
+   }
+  },
+  {
+   "id": "hyperliquid",
+   "sigla": "HYPE",
+   "nome": "Hyperliquid",
+   "kraken": {
+    "EUR": {
+     "codigo": "HYPEEUR",
+     "pedido": "HYPEEUR"
+    },
+    "USD": {
+     "codigo": "HYPEUSD",
+     "pedido": "HYPEUSD"
+    }
+   }
+  },
+  {
+   "id": "zcash",
+   "sigla": "ZEC",
+   "nome": "Zcash",
+   "kraken": {
+    "EUR": {
+     "codigo": "XZECZEUR",
+     "pedido": "ZECEUR"
+    },
+    "USD": {
+     "codigo": "XZECZUSD",
+     "pedido": "ZECUSD"
+    }
+   }
+  },
+  {
+   "id": "usds",
+   "sigla": "USDS",
+   "nome": "USDS",
+   "kraken": {
+    "EUR": {
+     "codigo": "USDSEUR",
+     "pedido": "USDSEUR"
+    },
+    "USD": {
+     "codigo": "USDSUSD",
+     "pedido": "USDSUSD"
+    }
+   }
+  },
+  {
+   "id": "dogecoin",
+   "sigla": "DOGE",
+   "nome": "Dogecoin",
+   "kraken": {
+    "EUR": {
+     "codigo": "XDGEUR",
+     "pedido": "XDGEUR"
+    },
+    "USD": {
+     "codigo": "XDGUSD",
+     "pedido": "XDGUSD"
+    }
+   }
+  },
+  {
+   "id": "monero",
+   "sigla": "XMR",
+   "nome": "Monero",
+   "kraken": {
+    "EUR": {
+     "codigo": "XXMRZEUR",
+     "pedido": "XMREUR"
+    },
+    "USD": {
+     "codigo": "XXMRZUSD",
+     "pedido": "XMRUSD"
+    }
+   }
+  },
+  {
+   "id": "chainlink",
+   "sigla": "LINK",
+   "nome": "Chainlink",
+   "kraken": {
+    "EUR": {
+     "codigo": "LINKEUR",
+     "pedido": "LINKEUR"
+    },
+    "USD": {
+     "codigo": "LINKUSD",
+     "pedido": "LINKUSD"
+    }
+   }
+  },
+  {
+   "id": "whitebit",
+   "sigla": "WBT",
+   "nome": "WhiteBIT Coin",
+   "kraken": {
+    "EUR": {
+     "codigo": "WBTEUR",
+     "pedido": "WBTEUR"
+    },
+    "USD": {
+     "codigo": "WBTUSD",
+     "pedido": "WBTUSD"
+    }
+   }
+  },
+  {
+   "id": "ethena-usde",
+   "sigla": "USDE",
+   "nome": "Ethena USDe",
+   "kraken": {
+    "EUR": {
+     "codigo": "USDEEUR",
+     "pedido": "USDEEUR"
+    },
+    "USD": {
+     "codigo": "USDEUSD",
+     "pedido": "USDEUSD"
+    }
+   }
+  },
+  {
+   "id": "cardano",
+   "sigla": "ADA",
+   "nome": "Cardano",
+   "kraken": {
+    "EUR": {
+     "codigo": "ADAEUR",
+     "pedido": "ADAEUR"
+    },
+    "USD": {
+     "codigo": "ADAUSD",
+     "pedido": "ADAUSD"
+    }
+   }
+  },
+  {
+   "id": "dai",
+   "sigla": "DAI",
+   "nome": "Dai",
+   "kraken": {
+    "EUR": {
+     "codigo": "DAIEUR",
+     "pedido": "DAIEUR"
+    },
+    "USD": {
+     "codigo": "DAIUSD",
+     "pedido": "DAIUSD"
+    }
+   }
+  },
+  {
+   "id": "stellar",
+   "sigla": "XLM",
+   "nome": "Stellar",
+   "kraken": {
+    "EUR": {
+     "codigo": "XXLMZEUR",
+     "pedido": "XLMEUR"
+    },
+    "USD": {
+     "codigo": "XXLMZUSD",
+     "pedido": "XLMUSD"
+    }
+   }
+  },
+  {
+   "id": "bitcoin-cash",
+   "sigla": "BCH",
+   "nome": "Bitcoin Cash",
+   "kraken": {
+    "EUR": {
+     "codigo": "BCHEUR",
+     "pedido": "BCHEUR"
+    },
+    "USD": {
+     "codigo": "BCHUSD",
+     "pedido": "BCHUSD"
+    }
+   }
+  },
+  {
+   "id": "litecoin",
+   "sigla": "LTC",
+   "nome": "Litecoin",
+   "kraken": {
+    "EUR": {
+     "codigo": "XLTCZEUR",
+     "pedido": "LTCEUR"
+    },
+    "USD": {
+     "codigo": "XLTCZUSD",
+     "pedido": "LTCUSD"
+    }
+   }
+  },
+  {
+   "id": "near",
+   "sigla": "NEAR",
+   "nome": "NEAR Protocol",
+   "kraken": {
+    "EUR": {
+     "codigo": "NEAREUR",
+     "pedido": "NEAREUR"
+    },
+    "USD": {
+     "codigo": "NEARUSD",
+     "pedido": "NEARUSD"
+    }
+   }
+  },
+  {
+   "id": "canton-network",
+   "sigla": "CC",
+   "nome": "Canton",
+   "kraken": {
+    "EUR": {
+     "codigo": "CCEUR",
+     "pedido": "CCEUR"
+    },
+    "USD": {
+     "codigo": "CCUSD",
+     "pedido": "CCUSD"
+    }
+   }
+  },
+  {
+   "id": "tether-gold",
+   "sigla": "XAUT",
+   "nome": "Tether Gold",
+   "kraken": {
+    "USD": {
+     "codigo": "XAUTUSD",
+     "pedido": "XAUTUSD"
+    }
+   }
+  },
+  {
+   "id": "ripple-usd",
+   "sigla": "RLUSD",
+   "nome": "Ripple USD",
+   "kraken": {
+    "USD": {
+     "codigo": "RLUSDUSD",
+     "pedido": "RLUSDUSD"
+    }
+   }
+  },
+  {
+   "id": "avalanche-2",
+   "sigla": "AVAX",
+   "nome": "Avalanche",
+   "kraken": {
+    "EUR": {
+     "codigo": "AVAXEUR",
+     "pedido": "AVAXEUR"
+    },
+    "USD": {
+     "codigo": "AVAXUSD",
+     "pedido": "AVAXUSD"
+    }
+   }
+  },
+  {
+   "id": "global-dollar",
+   "sigla": "USDG",
+   "nome": "Global Dollar",
+   "kraken": {
+    "USD": {
+     "codigo": "USDGUSD",
+     "pedido": "USDGUSD"
+    }
+   }
+  },
+  {
+   "id": "paypal-usd",
+   "sigla": "PYUSD",
+   "nome": "PayPal USD",
+   "kraken": {
+    "USD": {
+     "codigo": "PYUSDUSD",
+     "pedido": "PYUSDUSD"
+    }
+   }
+  },
+  {
+   "id": "uniswap",
+   "sigla": "UNI",
+   "nome": "Uniswap",
+   "kraken": {
+    "EUR": {
+     "codigo": "UNIEUR",
+     "pedido": "UNIEUR"
+    },
+    "USD": {
+     "codigo": "UNIUSD",
+     "pedido": "UNIUSD"
+    }
+   }
+  },
+  {
+   "id": "sui",
+   "sigla": "SUI",
+   "nome": "Sui",
+   "kraken": {
+    "EUR": {
+     "codigo": "SUIEUR",
+     "pedido": "SUIEUR"
+    },
+    "USD": {
+     "codigo": "SUIUSD",
+     "pedido": "SUIUSD"
+    }
+   }
+  },
+  {
+   "id": "hedera-hashgraph",
+   "sigla": "HBAR",
+   "nome": "Hedera",
+   "kraken": {
+    "EUR": {
+     "codigo": "HBAREUR",
+     "pedido": "HBAREUR"
+    },
+    "USD": {
+     "codigo": "HBARUSD",
+     "pedido": "HBARUSD"
+    }
+   }
+  },
+  {
+   "id": "usd1-wlfi",
+   "sigla": "USD1",
+   "nome": "USD1",
+   "kraken": {
+    "USD": {
+     "codigo": "USD1USD",
+     "pedido": "USD1USD"
+    }
+   }
+  },
+  {
+   "id": "shiba-inu",
+   "sigla": "SHIB",
+   "nome": "Shiba Inu",
+   "kraken": {
+    "EUR": {
+     "codigo": "SHIBEUR",
+     "pedido": "SHIBEUR"
+    },
+    "USD": {
+     "codigo": "SHIBUSD",
+     "pedido": "SHIBUSD"
+    }
+   }
+  },
+  {
+   "id": "bittensor",
+   "sigla": "TAO",
+   "nome": "Bittensor",
+   "kraken": {
+    "EUR": {
+     "codigo": "TAOEUR",
+     "pedido": "TAOEUR"
+    },
+    "USD": {
+     "codigo": "TAOUSD",
+     "pedido": "TAOUSD"
+    }
+   }
+  },
+  {
+   "id": "crypto-com-chain",
+   "sigla": "CRO",
+   "nome": "Cronos",
+   "kraken": {
+    "EUR": {
+     "codigo": "CROEUR",
+     "pedido": "CROEUR"
+    },
+    "USD": {
+     "codigo": "CROUSD",
+     "pedido": "CROUSD"
+    }
+   }
+  },
+  {
+   "id": "quant-network",
+   "sigla": "QNT",
+   "nome": "Quant",
+   "kraken": {
+    "EUR": {
+     "codigo": "QNTEUR",
+     "pedido": "QNTEUR"
+    },
+    "USD": {
+     "codigo": "QNTUSD",
+     "pedido": "QNTUSD"
+    }
+   }
+  },
+  {
+   "id": "okb",
+   "sigla": "OKB",
+   "nome": "OKB",
+   "kraken": {
+    "USD": {
+     "codigo": "OKBUSD",
+     "pedido": "OKBUSD"
+    }
+   }
+  },
+  {
+   "id": "pax-gold",
+   "sigla": "PAXG",
+   "nome": "PAX Gold",
+   "kraken": {
+    "EUR": {
+     "codigo": "PAXGEUR",
+     "pedido": "PAXGEUR"
+    },
+    "USD": {
+     "codigo": "PAXGUSD",
+     "pedido": "PAXGUSD"
+    }
+   }
+  },
+  {
+   "id": "pepe",
+   "sigla": "PEPE",
+   "nome": "Pepe",
+   "kraken": {
+    "EUR": {
+     "codigo": "PEPEEUR",
+     "pedido": "PEPEEUR"
+    },
+    "USD": {
+     "codigo": "PEPEUSD",
+     "pedido": "PEPEUSD"
+    }
+   }
+  },
+  {
+   "id": "ethena",
+   "sigla": "ENA",
+   "nome": "Ethena",
+   "kraken": {
+    "EUR": {
+     "codigo": "ENAEUR",
+     "pedido": "ENAEUR"
+    },
+    "USD": {
+     "codigo": "ENAUSD",
+     "pedido": "ENAUSD"
+    }
+   }
+  },
+  {
+   "id": "open-usd",
+   "sigla": "OUSD",
+   "nome": "Open USD",
+   "kraken": {
+    "USD": {
+     "codigo": "OUSDUSD",
+     "pedido": "OUSDUSD"
+    }
+   }
+  },
+  {
+   "id": "usdd",
+   "sigla": "USDD",
+   "nome": "USDD",
+   "kraken": {
+    "EUR": {
+     "codigo": "USDDEUR",
+     "pedido": "USDDEUR"
+    },
+    "USD": {
+     "codigo": "USDDUSD",
+     "pedido": "USDDUSD"
+    }
+   }
+  },
+  {
+   "id": "aave",
+   "sigla": "AAVE",
+   "nome": "Aave",
+   "kraken": {
+    "EUR": {
+     "codigo": "AAVEEUR",
+     "pedido": "AAVEEUR"
+    },
+    "USD": {
+     "codigo": "AAVEUSD",
+     "pedido": "AAVEUSD"
+    }
+   }
+  },
+  {
+   "id": "just",
+   "sigla": "JST",
+   "nome": "JUST",
+   "kraken": {
+    "EUR": {
+     "codigo": "JSTEUR",
+     "pedido": "JSTEUR"
+    },
+    "USD": {
+     "codigo": "JSTUSD",
+     "pedido": "JSTUSD"
+    }
+   }
+  },
+  {
+   "id": "venice-token",
+   "sigla": "VVV",
+   "nome": "Venice Token",
+   "kraken": {
+    "EUR": {
+     "codigo": "VVVEUR",
+     "pedido": "VVVEUR"
+    },
+    "USD": {
+     "codigo": "VVVUSD",
+     "pedido": "VVVUSD"
+    }
+   }
+  },
+  {
+   "id": "usdgo",
+   "sigla": "USDGO",
+   "nome": "USDGO",
+   "kraken": {
+    "USD": {
+     "codigo": "USDGOUSD",
+     "pedido": "USDGOUSD"
+    }
+   }
+  },
+  {
+   "id": "pieverse",
+   "sigla": "PIEVERSE",
+   "nome": "Pieverse",
+   "kraken": {
+    "USD": {
+     "codigo": "PIEVERSEUSD",
+     "pedido": "PIEVERSEUSD"
+    }
+   }
+  },
+  {
+   "id": "ondo-finance",
+   "sigla": "ONDO",
+   "nome": "Ondo",
+   "kraken": {
+    "EUR": {
+     "codigo": "ONDOEUR",
+     "pedido": "ONDOEUR"
+    },
+    "USD": {
+     "codigo": "ONDOUSD",
+     "pedido": "ONDOUSD"
+    }
+   }
+  },
+  {
+   "id": "sky",
+   "sigla": "SKY",
+   "nome": "Sky",
+   "kraken": {
+    "EUR": {
+     "codigo": "SKYEUR",
+     "pedido": "SKYEUR"
+    },
+    "USD": {
+     "codigo": "SKYUSD",
+     "pedido": "SKYUSD"
+    }
+   }
+  },
+  {
+   "id": "aster-2",
+   "sigla": "ASTER",
+   "nome": "Aster",
+   "kraken": {
+    "EUR": {
+     "codigo": "ASTEREUR",
+     "pedido": "ASTEREUR"
+    },
+    "USD": {
+     "codigo": "ASTERUSD",
+     "pedido": "ASTERUSD"
+    }
+   }
+  },
+  {
+   "id": "morpho",
+   "sigla": "MORPHO",
+   "nome": "Morpho",
+   "kraken": {
+    "EUR": {
+     "codigo": "MORPHOEUR",
+     "pedido": "MORPHOEUR"
+    },
+    "USD": {
+     "codigo": "MORPHOUSD",
+     "pedido": "MORPHOUSD"
+    }
+   }
+  },
+  {
+   "id": "polkadot",
+   "sigla": "DOT",
+   "nome": "Polkadot",
+   "kraken": {
+    "EUR": {
+     "codigo": "DOTEUR",
+     "pedido": "DOTEUR"
+    },
+    "USD": {
+     "codigo": "DOTUSD",
+     "pedido": "DOTUSD"
+    }
+   }
+  },
+  {
+   "id": "pump-fun",
+   "sigla": "PUMP",
+   "nome": "Pump.fun",
+   "kraken": {
+    "EUR": {
+     "codigo": "PUMPEUR",
+     "pedido": "PUMPEUR"
+    },
+    "USD": {
+     "codigo": "PUMPUSD",
+     "pedido": "PUMPUSD"
+    }
+   }
+  },
+  {
+   "id": "algorand",
+   "sigla": "ALGO",
+   "nome": "Algorand",
+   "kraken": {
+    "EUR": {
+     "codigo": "ALGOEUR",
+     "pedido": "ALGOEUR"
+    },
+    "USD": {
+     "codigo": "ALGOUSD",
+     "pedido": "ALGOUSD"
+    }
+   }
+  },
+  {
+   "id": "bitget-token",
+   "sigla": "BGB",
+   "nome": "Bitget Token",
+   "kraken": {
+    "EUR": {
+     "codigo": "BGBEUR",
+     "pedido": "BGBEUR"
+    },
+    "USD": {
+     "codigo": "BGBUSD",
+     "pedido": "BGBUSD"
+    }
+   }
+  },
+  {
+   "id": "internet-computer",
+   "sigla": "ICP",
+   "nome": "Internet Computer",
+   "kraken": {
+    "EUR": {
+     "codigo": "ICPEUR",
+     "pedido": "ICPEUR"
+    },
+    "USD": {
+     "codigo": "ICPUSD",
+     "pedido": "ICPUSD"
+    }
+   }
+  },
+  {
+   "id": "worldcoin-wld",
+   "sigla": "WLD",
+   "nome": "Worldcoin",
+   "kraken": {
+    "EUR": {
+     "codigo": "WLDEUR",
+     "pedido": "WLDEUR"
+    },
+    "USD": {
+     "codigo": "WLDUSD",
+     "pedido": "WLDUSD"
+    }
+   }
+  },
+  {
+   "id": "ethereum-classic",
+   "sigla": "ETC",
+   "nome": "Ethereum Classic",
+   "kraken": {
+    "EUR": {
+     "codigo": "XETCZEUR",
+     "pedido": "ETCEUR"
+    },
+    "USD": {
+     "codigo": "XETCZUSD",
+     "pedido": "ETCUSD"
+    }
+   }
+  },
+  {
+   "id": "arbitrum",
+   "sigla": "ARB",
+   "nome": "Arbitrum",
+   "kraken": {
+    "EUR": {
+     "codigo": "ARBEUR",
+     "pedido": "ARBEUR"
+    },
+    "USD": {
+     "codigo": "ARBUSD",
+     "pedido": "ARBUSD"
+    }
+   }
+  },
+  {
+   "id": "sofiusd",
+   "sigla": "SOFID",
+   "nome": "SoFiUSD",
+   "kraken": {
+    "USD": {
+     "codigo": "SOFIDUSD",
+     "pedido": "SOFIDUSD"
+    }
+   }
+  },
+  {
+   "id": "mantle",
+   "sigla": "MNT",
+   "nome": "Mantle",
+   "kraken": {
+    "EUR": {
+     "codigo": "MNTEUR",
+     "pedido": "MNTEUR"
+    },
+    "USD": {
+     "codigo": "MNTUSD",
+     "pedido": "MNTUSD"
+    }
+   }
+  },
+  {
+   "id": "pearl-2",
+   "sigla": "PEARL",
+   "nome": "Pearl",
+   "kraken": {
+    "USD": {
+     "codigo": "PEARLUSD",
+     "pedido": "PEARLUSD"
+    }
+   }
+  },
+  {
+   "id": "jupiter-exchange-solana",
+   "sigla": "JUP",
+   "nome": "Jupiter",
+   "kraken": {
+    "EUR": {
+     "codigo": "JUPEUR",
+     "pedido": "JUPEUR"
+    },
+    "USD": {
+     "codigo": "JUPUSD",
+     "pedido": "JUPUSD"
+    }
+   }
+  },
+  {
+   "id": "polygon-ecosystem-token",
+   "sigla": "POL",
+   "nome": "POL (ex-MATIC)",
+   "kraken": {
+    "EUR": {
+     "codigo": "POLEUR",
+     "pedido": "POLEUR"
+    },
+    "USD": {
+     "codigo": "POLUSD",
+     "pedido": "POLUSD"
+    }
+   }
+  },
+  {
+   "id": "kaspa",
+   "sigla": "KAS",
+   "nome": "Kaspa",
+   "kraken": {
+    "EUR": {
+     "codigo": "KASEUR",
+     "pedido": "KASEUR"
+    },
+    "USD": {
+     "codigo": "KASUSD",
+     "pedido": "KASUSD"
+    }
+   }
+  },
+  {
+   "id": "pi-network",
+   "sigla": "PI",
+   "nome": "Pi Network",
+   "kraken": {
+    "EUR": {
+     "codigo": "PIEUR",
+     "pedido": "PIEUR"
+    },
+    "USD": {
+     "codigo": "PIUSD",
+     "pedido": "PIUSD"
+    }
+   }
+  },
+  {
+   "id": "render-token",
+   "sigla": "RENDER",
+   "nome": "Render",
+   "kraken": {
+    "EUR": {
+     "codigo": "RENDEREUR",
+     "pedido": "RENDEREUR"
+    },
+    "USD": {
+     "codigo": "RENDERUSD",
+     "pedido": "RENDERUSD"
+    }
+   }
+  },
+  {
+   "id": "midnight-3",
+   "sigla": "NIGHT",
+   "nome": "Midnight",
+   "kraken": {
+    "EUR": {
+     "codigo": "NIGHTEUR",
+     "pedido": "NIGHTEUR"
+    },
+    "USD": {
+     "codigo": "NIGHTUSD",
+     "pedido": "NIGHTUSD"
+    }
+   }
+  },
+  {
+   "id": "nexo",
+   "sigla": "NEXO",
+   "nome": "NEXO",
+   "kraken": {
+    "USD": {
+     "codigo": "NEXOUSD",
+     "pedido": "NEXOUSD"
+    }
+   }
+  },
+  {
+   "id": "euro-coin",
+   "sigla": "EURC",
+   "nome": "EURC",
+   "kraken": {
+    "EUR": {
+     "codigo": "EURCEUR",
+     "pedido": "EURCEUR"
+    },
+    "USD": {
+     "codigo": "EURCUSD",
+     "pedido": "EURCUSD"
+    }
+   }
+  },
+  {
+   "id": "cosmos",
+   "sigla": "ATOM",
+   "nome": "Cosmos Hub",
+   "kraken": {
+    "EUR": {
+     "codigo": "ATOMEUR",
+     "pedido": "ATOMEUR"
+    },
+    "USD": {
+     "codigo": "ATOMUSD",
+     "pedido": "ATOMUSD"
+    }
+   }
+  },
+  {
+   "id": "injective-protocol",
+   "sigla": "INJ",
+   "nome": "Injective",
+   "kraken": {
+    "EUR": {
+     "codigo": "INJEUR",
+     "pedido": "INJEUR"
+    },
+    "USD": {
+     "codigo": "INJUSD",
+     "pedido": "INJUSD"
+    }
+   }
+  },
+  {
+   "id": "xdce-crowd-sale",
+   "sigla": "XDC",
+   "nome": "XDC Network",
+   "kraken": {
+    "EUR": {
+     "codigo": "XDCEUR",
+     "pedido": "XDCEUR"
+    },
+    "USD": {
+     "codigo": "XDCUSD",
+     "pedido": "XDCUSD"
+    }
+   }
+  },
+  {
+   "id": "pancakeswap-token",
+   "sigla": "CAKE",
+   "nome": "PancakeSwap",
+   "kraken": {
+    "EUR": {
+     "codigo": "CAKEEUR",
+     "pedido": "CAKEEUR"
+    },
+    "USD": {
+     "codigo": "CAKEUSD",
+     "pedido": "CAKEUSD"
+    }
+   }
+  },
+  {
+   "id": "layerzero",
+   "sigla": "ZRO",
+   "nome": "LayerZero",
+   "kraken": {
+    "EUR": {
+     "codigo": "ZROEUR",
+     "pedido": "ZROEUR"
+    },
+    "USD": {
+     "codigo": "ZROUSD",
+     "pedido": "ZROUSD"
+    }
+   }
+  }
+ ]
+}

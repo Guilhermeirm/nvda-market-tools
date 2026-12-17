@@ -1,0 +1,1406 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: marketTools\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. a percentage alert. Example: "falls 5% from 45,500 dollars"
+msgid "rises {porcento} from {partida}"
+msgstr "subir {porcento} desde {partida}"
+
+#. a percentage alert. Example: "falls 5% from 45,500 dollars"
+msgid "falls {porcento} from {partida}"
+msgstr "bajar {porcento} desde {partida}"
+
+msgid "{origem}, target {alvo}"
+msgstr "{origem}, objetivo {alvo}"
+
+#. condition of an alert. Example: "rises to 46,000 dollars"
+msgid "rises to {alvo}"
+msgstr "subir a {alvo}"
+
+#. condition of an alert. Example: "rises to 46,000 dollars"
+msgid "falls to {alvo}"
+msgstr "bajar a {alvo}"
+
+#. sentence of an alert that went off
+msgid "{nome} reached {valor}. Your target was {alvo}."
+msgstr "{nome} llegó a {valor}. Tu objetivo era {alvo}."
+
+#. sentence of an alert that went off
+msgid "{nome} fell to {valor}. Your target was {alvo}."
+msgstr "{nome} bajó a {valor}. Tu objetivo era {alvo}."
+
+msgid "paused"
+msgstr "en pausa"
+
+msgid "checking the period without alerts"
+msgstr "comprobando el periodo sin alertas"
+
+#. state of an alert that could not be checked recently
+msgid "not checked since {hora}"
+msgstr "sin comprobar desde las {hora}"
+
+msgid "active, waiting for the price to move away from the target"
+msgstr "activa, esperando a que el precio se aleje del objetivo"
+
+msgid "active"
+msgstr "activa"
+
+msgid "Regular currencies cannot have alerts: the reference rate changes only once per business day."
+msgstr "Las divisas no admiten alertas: la cotización de referencia solo cambia una vez por día hábil."
+
+msgid "{nome} cannot have an alert. Alerts use only Kraken prices, and Kraken has no verified pair for this coin."
+msgstr "{nome} no admite alertas. Las alertas usan solo precios de Kraken, y allí no hay un par verificado de esta moneda."
+
+msgid "If you add the coin to your favorites, the add-on checks again whether Kraken has it."
+msgstr "Si añades la moneda a favoritos, el complemento vuelve a comprobar si Kraken la tiene."
+
+msgid "The price in reais uses the live dollar price from Kraken and the daily exchange rate from Frankfurter. The alert may go off a little before or after the real value."
+msgstr "El precio en reales usa el dólar en vivo de Kraken y el cambio del día de Frankfurter. La alerta puede saltar un poco antes o después del valor real."
+
+msgid "There is already an alert just like this one."
+msgstr "Ya existe una alerta igual a esta."
+
+msgid "I do not have the current Kraken price yet. Try again in a few seconds."
+msgstr "Todavía no tengo el precio actual de Kraken. Inténtalo en unos segundos."
+
+msgid "The price is already {valor}, at or above that target. Choose a higher value, or the falls to option."
+msgstr "El precio ya está en {valor}, igual o por encima de ese objetivo. Elige un valor mayor, o la opción bajar a."
+
+msgid "The price is already {valor}, at or below that target. Choose a lower value, or the rises to option."
+msgstr "El precio ya está en {valor}, igual o por debajo de ese objetivo. Elige un valor menor, o la opción subir a."
+
+msgid "Type a percentage greater than zero, for example 5 or 2.5."
+msgstr "Escribe un porcentaje mayor que cero, por ejemplo 5 o 2,5."
+
+msgid "Type a value greater than zero, for example 100 or 12.50."
+msgstr "Escribe un valor mayor que cero, por ejemplo 100 o 12,50."
+
+msgid "A price cannot fall 100% or more. Type a smaller percentage."
+msgstr "Un precio no puede bajar un 100% o más. Escribe un porcentaje menor."
+
+msgid "Kraken stopped reporting the price of {nome}. The alert for this coin is not being checked."
+msgstr "Kraken dejó de informar el precio de {nome}. La alerta de esa moneda no se está comprobando."
+
+msgid "I could not check whether the target for {nomes} was reached while the alerts were not running."
+msgstr "No pude comprobar si el objetivo de {nomes} se alcanzó mientras las alertas estaban paradas."
+
+#. current price, at the end of the notice about a target reached while alerts were not running
+msgid "It is now at {valor}."
+msgstr "Ahora está en {valor}."
+
+msgid "The value for that period is approximate because of the exchange rate."
+msgstr "El valor de ese periodo es aproximado, por el tipo de cambio."
+
+msgid "While the alerts were not running, {texto}"
+msgstr "Mientras las alertas estaban paradas, {texto}"
+
+msgid "While the alerts were not running, {n} targets were reached."
+msgstr "Mientras las alertas estaban paradas, se alcanzaron {n} objetivos."
+
+#. start of the spoken notice. Example: "Alert: Bitcoin reached 46,010 dollars..."
+msgid "Alert:"
+msgstr "Alerta:"
+
+#. start of the spoken notice. Example: "Alert: Bitcoin reached 46,010 dollars..."
+msgid "{n} alerts:"
+msgstr "{n} alertas:"
+
+msgid "around {data}"
+msgstr "alrededor del {data}"
+
+msgid "around {hora}"
+msgstr "sobre las {hora}"
+
+msgid "at {hora}"
+msgstr "a las {hora}"
+
+msgid "price and 24 hours"
+msgstr "precio y 24 horas"
+
+msgid "in 1 hour"
+msgstr "en 1 hora"
+
+msgid "in 7 days"
+msgstr "en 7 días"
+
+msgid "in 30 days"
+msgstr "en 30 días"
+
+msgid "in 90 days"
+msgstr "en 90 días"
+
+msgid "in 1 year"
+msgstr "en 1 año"
+
+msgid "20-day average"
+msgstr "media de 20 días"
+
+msgid "50-day average"
+msgstr "media de 50 días"
+
+msgid "200-day average"
+msgstr "media de 200 días"
+
+msgid "high in 24 hours"
+msgstr "máximo en 24 horas"
+
+msgid "low in 24 hours"
+msgstr "mínimo en 24 horas"
+
+msgid "volume in 24 hours"
+msgstr "volumen en 24 horas"
+
+msgid "market cap, according to CoinGecko"
+msgstr "capitalización de mercado, según CoinGecko"
+
+msgid "CoinGecko ranking position"
+msgstr "posición en la clasificación de CoinGecko"
+
+msgid "source"
+msgstr "fuente"
+
+msgid "calculating"
+msgstr "calculando"
+
+msgid "not calculated"
+msgstr "sin calcular"
+
+msgid "not available"
+msgstr "no disponible"
+
+msgid "opening bulletin"
+msgstr "boletín de apertura"
+
+msgid "intermediate bulletin"
+msgstr "boletín intermedio"
+
+msgid "closing bulletin"
+msgstr "boletín de cierre"
+
+msgid "{valor}, price equal to the average"
+msgstr "{valor}, precio igual a la media"
+
+#. a moving average. Example: "44,200 dollars, price 3.0% above"
+msgid "{valor}, price {n}% above"
+msgstr "{valor}, precio {n}% por encima"
+
+msgid "{valor}, price {n}% below"
+msgstr "{valor}, precio {n}% por debajo"
+
+msgid "{fonte}, checked at {hora}"
+msgstr "{fonte}, consultado a las {hora}"
+
+msgid "price not available"
+msgstr "precio no disponible"
+
+msgid "checking"
+msgstr "consultando"
+
+#. an old price, spoken with its time. Example: "40,850 euros at 09:12"
+msgid "{preco} at {hora}"
+msgstr "{preco} a las {hora}"
+
+msgid "{fonte}, price from {hora}"
+msgstr "{fonte}, precio de las {hora}"
+
+msgid "last saved price"
+msgstr "último precio guardado"
+
+msgid "value converted with the Kraken euro to dollar exchange rate"
+msgstr "valor convertido con el cambio entre euro y dólar de Kraken"
+
+msgid "converted value: live crypto price, Frankfurter exchange rate of {data}"
+msgstr "valor convertido: cripto en vivo, cambio de Frankfurter del {data}"
+
+msgid "high in 24 hours on Kraken"
+msgstr "máximo en 24 horas en Kraken"
+
+msgid "low in 24 hours on Kraken"
+msgstr "mínimo en 24 horas en Kraken"
+
+msgid "volume in 24 hours on Kraken"
+msgstr "volumen en 24 horas en Kraken"
+
+msgid "the 7 days are calculated with {fonte}"
+msgstr "los 7 días se calculan con {fonte}"
+
+msgid "the add-on has no official rate for this currency"
+msgstr "el complemento no tiene valor oficial para esta moneda"
+
+msgid "1 {moeda} is worth {preco}, selling rate, {boletim}, {data} at {hora}, Brasília time"
+msgstr "1 {moeda} vale {preco}, cotización de venta, {boletim}, {data} a las {hora}, hora de Brasilia"
+
+msgid "bulletin {nome}"
+msgstr "boletín {nome}"
+
+msgid "this is your default currency"
+msgstr "es tu moneda predeterminada"
+
+msgid "not applicable"
+msgstr "no se aplica"
+
+#. value of a regular currency. Example: "0.9378 euros, reference rate of December 16"
+msgid "{preco}, reference rate of {data}"
+msgstr "{preco}, referencia del {data}"
+
+msgid "Frankfurter, daily reference rate, not live, of {data}"
+msgstr "Frankfurter, cotización de referencia del día, no en vivo, del {data}"
+
+msgid "1 {moeda} is worth"
+msgstr "1 {moeda} vale"
+
+msgid "official rate from the Central Bank of Brazil"
+msgstr "valor oficial del Banco Central de Brasil"
+
+#. a week in the 90-day history. Example: "December 7 to December 13"
+msgid "{inicio} to {fim}"
+msgstr "{inicio} a {fim}"
+
+msgid "this week, {semana}"
+msgstr "esta semana, {semana}"
+
+msgid "{mes}, until now"
+msgstr "{mes}, hasta ahora"
+
+msgid "{mes}, from {data}"
+msgstr "{mes}, desde el {data}"
+
+msgid "today, {data}"
+msgstr "hoy, {data}"
+
+msgid "now {preco}, {variacao} since the start of the week"
+msgstr "ahora {preco}, {variacao} desde el comienzo de la semana"
+
+msgid "closed at {preco}, {variacao} on the week"
+msgstr "cerró en {preco}, {variacao} en la semana"
+
+msgid "now {preco}, {variacao} since the start of the month"
+msgstr "ahora {preco}, {variacao} desde el comienzo del mes"
+
+msgid "closed at {preco}, {variacao} on the month"
+msgstr "cerró en {preco}, {variacao} en el mes"
+
+msgid "now {preco}, {variacao} since the start of the day"
+msgstr "ahora {preco}, {variacao} desde el comienzo del día"
+
+msgid "closed at {preco}, {variacao} on the day"
+msgstr "cerró en {preco}, {variacao} en el día"
+
+msgid "{preco}, {variacao} since {data}"
+msgstr "{preco}, {variacao} desde el {data}"
+
+#. highest or lowest price of a week or month, with its date
+msgid "{preco}, on {data}"
+msgstr "{preco}, el {data}"
+
+msgid "approximate open"
+msgstr "apertura aproximada"
+
+msgid "open"
+msgstr "apertura"
+
+msgid "approximate high"
+msgstr "máximo aproximado"
+
+msgid "high"
+msgstr "máximo"
+
+msgid "approximate low"
+msgstr "mínimo aproximado"
+
+msgid "low"
+msgstr "mínimo"
+
+msgid "volume"
+msgstr "volumen"
+
+msgid "volume on Kraken"
+msgstr "volumen en Kraken"
+
+msgid "nothing, the price is already at the target"
+msgstr "nada, el precio ya está en el objetivo"
+
+#. distance to the target of an alert. Example: "1,200.00 dollars, 2.7%"
+msgid "{valor}, {porcentagem}%"
+msgstr "{valor}, {porcentagem}%"
+
+msgid "current price"
+msgstr "precio actual"
+
+msgid "distance to target"
+msgstr "falta"
+
+msgid "when it goes off"
+msgstr "cuando salte"
+
+msgid "notifies you again if it happens again"
+msgstr "avisa de nuevo si vuelve a ocurrir"
+
+msgid "notifies you once and moves to the history"
+msgstr "avisa una vez y pasa al historial"
+
+msgid "created at"
+msgstr "creada a las"
+
+msgid "starting price"
+msgstr "precio de partida"
+
+msgid "note"
+msgstr "atención"
+
+msgid "{valor}, approximate because of the exchange rate"
+msgstr "{valor}, aproximado por el tipo de cambio"
+
+msgid "{condicao}, went off {quando}"
+msgstr "{condicao}, saltó {quando}"
+
+msgid "price reached"
+msgstr "valor alcanzado"
+
+msgid "time it went off"
+msgstr "hora del aviso"
+
+msgid "while the alerts were not running"
+msgstr "con las alertas paradas"
+
+msgid "No active alerts"
+msgstr "Ninguna alerta activa"
+
+msgid "1 alert paused"
+msgstr "1 alerta en pausa"
+
+msgid "{n} alerts paused"
+msgstr "{n} alertas en pausa"
+
+msgid "7 days"
+msgstr "7 días"
+
+msgid "30 days"
+msgstr "30 días"
+
+msgid "90 days"
+msgstr "90 días"
+
+msgid "1 year"
+msgstr "1 año"
+
+msgid "price"
+msgstr "precio"
+
+msgid "how much one is worth in the other"
+msgstr "cuánto vale una en la otra"
+
+msgid "the other way around"
+msgstr "al revés"
+
+msgid "in 24 hours"
+msgstr "en 24 horas"
+
+msgid "not available, the price of {nomes} is missing"
+msgstr "no disponible, falta el precio de {nomes}"
+
+#. value of one coin in another. Example: "1 Bitcoin is worth 34.0012 Ethereum"
+msgid "1 {a} is worth {valor} {b}"
+msgstr "1 {a} vale {valor} {b}"
+
+msgid "Kraken does not have {nome}. For this coin, only the 7-day history is available."
+msgstr "Kraken no tiene {nome}. Para esta moneda, solo hay historial de 7 días."
+
+msgid "There is no history available for {nome}."
+msgstr "No hay historial disponible para {nome}."
+
+msgid "Summary: the change of {nome} in {periodo} could not be calculated"
+msgstr "Resumen: no fue posible calcular la variación de {nome} en {periodo}"
+
+msgid "Summary: in {periodo}, {nome} {variacao}"
+msgstr "Resumen: en {periodo}, {nome} {variacao}"
+
+msgid "The highest price in this history was {preco}, on {data}"
+msgstr "El precio más alto de este historial fue {preco}, el {data}"
+
+msgid "The lowest was {preco}, on {data}"
+msgstr "El más bajo fue {preco}, el {data}"
+
+msgid "Open, high and low are approximate, because CoinGecko reports only one price per hour; the volume for each day is not available"
+msgstr "La apertura, el máximo y el mínimo son aproximados, porque CoinGecko informa solo de un precio por hora; el volumen de cada día no está disponible"
+
+msgid "Values converted with the exchange rate of each moment"
+msgstr "Valores convertidos con el tipo de cambio de cada momento"
+
+msgid "Source: {fonte}"
+msgstr "Fuente: {fonte}"
+
+msgid "No favorites yet. Open Market Tools and press Enter on a coin to add it."
+msgstr "Todavía no hay favoritos. Abre Market Tools y pulsa Intro en una moneda para añadirla."
+
+msgid "I could not update everything."
+msgstr "No pude actualizarlo todo."
+
+msgid "US dollar"
+msgstr "Dólar estadounidense"
+
+msgid "Euro"
+msgstr "Euro"
+
+msgid "Brazilian real"
+msgstr "Real brasileño"
+
+msgid "British pound"
+msgstr "Libra esterlina"
+
+msgid "Canadian dollar"
+msgstr "Dólar canadiense"
+
+msgid "Australian dollar"
+msgstr "Dólar australiano"
+
+msgid "Mexican peso"
+msgstr "Peso mexicano"
+
+msgid "Argentine peso"
+msgstr "Peso argentino"
+
+msgid "Colombian peso"
+msgstr "Peso colombiano"
+
+msgid "Chilean peso"
+msgstr "Peso chileno"
+
+msgid "Peruvian sol"
+msgstr "Sol peruano"
+
+msgid "Uruguayan peso"
+msgstr "Peso uruguayo"
+
+msgid "dollar"
+msgstr "dólar"
+
+msgid "dollars"
+msgstr "dólares"
+
+msgid "euro"
+msgstr "euro"
+
+msgid "euros"
+msgstr "euros"
+
+msgid "real"
+msgstr "real"
+
+msgid "reais"
+msgstr "reales"
+
+msgid "pound"
+msgstr "libra"
+
+msgid "pounds"
+msgstr "libras"
+
+msgid "Canadian dollars"
+msgstr "dólares canadienses"
+
+msgid "Australian dollars"
+msgstr "dólares australianos"
+
+msgid "Mexican pesos"
+msgstr "pesos mexicanos"
+
+msgid "Argentine pesos"
+msgstr "pesos argentinos"
+
+msgid "Colombian pesos"
+msgstr "pesos colombianos"
+
+msgid "Chilean pesos"
+msgstr "pesos chilenos"
+
+msgid "Peruvian soles"
+msgstr "soles peruanos"
+
+msgid "Uruguayan pesos"
+msgstr "pesos uruguayos"
+
+#. the language code of this translation, such as es or pt. It chooses the plural rule.
+msgid "en"
+msgstr "es"
+
+msgid "{n} trillion {moeda}"
+msgstr "{n} billón de {moeda}|{n} billones de {moeda}"
+
+msgid "{n} billion {moeda}"
+msgstr "{n} mil millones de {moeda}"
+
+msgid "{n} million {moeda}"
+msgstr "{n} millón de {moeda}|{n} millones de {moeda}"
+
+msgid "unchanged"
+msgstr "estable"
+
+msgid "up {n}%"
+msgstr "subió {n}%"
+
+msgid "down {n}%"
+msgstr "bajó {n}%"
+
+msgid "January"
+msgstr "enero"
+
+msgid "February"
+msgstr "febrero"
+
+msgid "March"
+msgstr "marzo"
+
+msgid "April"
+msgstr "abril"
+
+msgid "May"
+msgstr "mayo"
+
+msgid "June"
+msgstr "junio"
+
+msgid "July"
+msgstr "julio"
+
+msgid "August"
+msgstr "agosto"
+
+msgid "September"
+msgstr "septiembre"
+
+msgid "October"
+msgstr "octubre"
+
+msgid "November"
+msgstr "noviembre"
+
+msgid "December"
+msgstr "diciembre"
+
+msgid "Monday"
+msgstr "lunes"
+
+msgid "Tuesday"
+msgstr "martes"
+
+msgid "Wednesday"
+msgstr "miércoles"
+
+msgid "Thursday"
+msgstr "jueves"
+
+msgid "Friday"
+msgstr "viernes"
+
+msgid "Saturday"
+msgstr "sábado"
+
+msgid "Sunday"
+msgstr "domingo"
+
+#. a spoken date, for example "December 16"
+msgid "{mes} {dia}"
+msgstr "{dia} de {mes}"
+
+#. a date with the year, for example "December 16, 2025"
+msgid "{data}, {ano}"
+msgstr "{data} de {ano}"
+
+msgid "{hora} on {data}"
+msgstr "{hora} del {data}"
+
+#. a month in the one-year history, for example "March 2026"
+msgid "{mes} {ano}"
+msgstr "{mes} de {ano}"
+
+msgid "&Default currency for prices:"
+msgstr "&Moneda predeterminada de los precios:"
+
+msgid "&Update Kraken prices and check alerts every how many seconds:"
+msgstr "&Actualizar los precios de Kraken y comprobar las alertas cada cuántos segundos:"
+
+msgid "&Speak when the focused coin changes"
+msgstr "&Hablar cuando cambie la moneda enfocada"
+
+msgid "Minimum &change to speak:"
+msgstr "&Variación mínima para hablar:"
+
+msgid "&Play a short sound when an alert goes off"
+msgstr "&Tocar un sonido corto cuando salte una alerta"
+
+msgid "&Information in the lists..."
+msgstr "&Información de las listas..."
+
+msgid "CoinGecko free &key, optional (paste it with Control+V instead of typing):"
+msgstr "&Clave gratuita de CoinGecko, opcional (pégala con Control+V en vez de escribirla):"
+
+msgid "Central Bank of Brazil"
+msgstr "Banco Central de Brasil"
+
+msgid "No connection to {fonte}. Check your internet."
+msgstr "Sin conexión con {fonte}. Comprueba la conexión a Internet."
+
+msgid "{fonte} took too long to answer."
+msgstr "{fonte} tardó demasiado en responder."
+
+msgid "The secure connection to {fonte} failed. The cause may be the computer date, an antivirus or the network."
+msgstr "La conexión segura con {fonte} falló. Puede ser la fecha del ordenador, un antivirus o la red."
+
+msgid "The {fonte} query limit was reached. Wait about a minute."
+msgstr "Se alcanzó el límite de consultas de {fonte}. Espera alrededor de un minuto."
+
+msgid "{fonte} rejected the key. Check it in the NVDA settings, Market Tools category."
+msgstr "{fonte} rechazó la clave. Compruébala en las opciones de NVDA, categoría Market Tools."
+
+msgid "{fonte} is having problems right now. Try again later."
+msgstr "{fonte} tiene problemas en este momento. Inténtalo más tarde."
+
+msgid "{fonte} sent an answer I did not understand."
+msgstr "{fonte} envió una respuesta que no entendí."
+
+msgid "{fonte} does not have this data."
+msgstr "{fonte} no tiene ese dato."
+
+msgid "Alerts have no connection. {motivo} I will keep trying."
+msgstr "Las alertas están sin conexión. {motivo} Sigo intentándolo."
+
+msgid "{motivo} Prices may be out of date. I will keep trying."
+msgstr "{motivo} Los precios pueden estar desactualizados. Sigo intentándolo."
+
+msgid "The connection is back. Alerts are working again."
+msgstr "Volvió la conexión. Las alertas funcionan de nuevo."
+
+msgid "{fonte} is answering again."
+msgstr "{fonte} vuelve a responder."
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Could not copy"
+msgstr "No se pudo copiar"
+
+msgid "&Close"
+msgstr "&Cerrar"
+
+#. state of an information in the list settings. Example: "50-day average, shown"
+msgid "{informacao}, shown"
+msgstr "{informacao}, visible"
+
+#. state of an information in the list settings. Example: "50-day average, shown"
+msgid "{informacao}, hidden"
+msgstr "{informacao}, oculta"
+
+#. spoken after a change. Example: "50-day average, shown, position 4 of 15"
+msgid "{estado}, position {n} of {total}"
+msgstr "{estado}, posición {n} de {total}"
+
+msgid "Name, price and 24 hours always come first and cannot be hidden."
+msgstr "El nombre, el precio y las 24 horas van siempre primero y no se pueden ocultar."
+
+msgid "The source and time cannot be hidden. You can change their position."
+msgstr "La fuente y la hora no se pueden ocultar. Puedes cambiar su posición."
+
+msgid "It is already in the first position available."
+msgstr "Ya está en la primera posición posible."
+
+msgid "It is already in the last position."
+msgstr "Ya está en la última posición."
+
+msgid "Information in the lists"
+msgstr "Información de las listas"
+
+msgid "Space shows or hides. Alt+up arrow and Alt+down arrow change the order."
+msgstr "Espacio muestra u oculta. Alt+flecha arriba y Alt+flecha abajo cambian el orden."
+
+msgid "&Restore defaults"
+msgstr "&Restaurar valores predeterminados"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Defaults restored"
+msgstr "Valores predeterminados restaurados"
+
+#. title of the history window
+msgid "History: {nome}"
+msgstr "Historial: {nome}"
+
+msgid "&Period:"
+msgstr "&Periodo:"
+
+msgid "History"
+msgstr "Historial"
+
+msgid "Checking the history"
+msgstr "Consultando el historial"
+
+msgid "Compare {nome} with"
+msgstr "Comparar {nome} con"
+
+msgid "favorite"
+msgstr "favorito"
+
+msgid "&Search by name or symbol:"
+msgstr "&Buscar por nombre o sigla:"
+
+msgid "C&oins:"
+msgstr "M&onedas:"
+
+msgid "&Compare"
+msgstr "&Comparar"
+
+#. title of the comparison window
+msgid "{a} and {b}"
+msgstr "{a} y {b}"
+
+msgid "Comparison"
+msgstr "Comparación"
+
+msgid "Copy &all"
+msgstr "Copiar &todo"
+
+msgid "&Yes"
+msgstr "&Sí"
+
+msgid "&No"
+msgstr "&No"
+
+msgid "Edit alert: {nome}"
+msgstr "Editar alerta: {nome}"
+
+msgid "Create alert: {nome}"
+msgstr "Crear alerta: {nome}"
+
+msgid "Current price:"
+msgstr "Precio actual:"
+
+msgid "&Notify me when the price:"
+msgstr "&Avisar al:"
+
+msgid "rises to"
+msgstr "subir a"
+
+msgid "falls to"
+msgstr "bajar a"
+
+msgid "Alert &type:"
+msgstr "&Tipo de alerta:"
+
+msgid "by value"
+msgstr "por valor"
+
+msgid "by percentage"
+msgstr "por porcentaje"
+
+msgid "Starting price, kept when you edit:"
+msgstr "Precio de partida, se mantiene al editar:"
+
+msgid "Notify me &again if it happens again"
+msgstr "Avisar de &nuevo si vuelve a ocurrir"
+
+msgid "&Save"
+msgstr "&Guardar"
+
+msgid "&Create"
+msgstr "&Crear"
+
+msgid "&Percentage from the current price:"
+msgstr "&Porcentaje desde el precio actual:"
+
+msgid "&Value, in {moeda}:"
+msgstr "&Valor, en {moeda}:"
+
+msgid "In which currency do you want to hear prices? You can change it later in the NVDA settings, Market Tools category."
+msgstr "¿En qué moneda quieres oír los precios? Puedes cambiarla después en las opciones de NVDA, categoría Market Tools."
+
+msgid "Market Tools: default currency"
+msgstr "Market Tools: moneda predeterminada"
+
+msgid "Sources and notices"
+msgstr "Fuentes y avisos"
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "Crypto"
+msgstr "Criptos"
+
+msgid "Search &all coins"
+msgstr "Buscar en &todas las monedas"
+
+msgid "S&how:"
+msgstr "&Mostrar:"
+
+msgid "The largest"
+msgstr "Las mayores"
+
+msgid "Biggest gains in 24 hours"
+msgstr "Las que más subieron en 24 horas"
+
+msgid "Biggest losses in 24 hours"
+msgstr "Las que más bajaron en 24 horas"
+
+msgid "Mi&nimum price:"
+msgstr "Precio mí&nimo:"
+
+msgid "Ma&ximum price:"
+msgstr "Precio má&ximo:"
+
+msgid "Clear search and &filters"
+msgstr "&Limpiar búsqueda y filtros"
+
+msgid "Currencies"
+msgstr "Divisas"
+
+msgid "Amount to con&vert:"
+msgstr "Importe para con&vertir:"
+
+msgid "&From:"
+msgstr "&De:"
+
+msgid "&To:"
+msgstr "&A:"
+
+msgid "Co&nvert"
+msgstr "C&onvertir"
+
+msgid "Result:"
+msgstr "Resultado:"
+
+msgid "Tracking"
+msgstr "Seguimiento"
+
+msgid "&Pause all"
+msgstr "&Pausar todas"
+
+msgid "C&lear history"
+msgstr "&Vaciar historial"
+
+msgid "No alerts. In Favorites or Crypto, press Enter on a coin and choose Create alert."
+msgstr "Ninguna alerta. En Favoritos o en Criptos, pulsa Intro en una moneda y elige Crear alerta."
+
+msgid "&Resume all"
+msgstr "&Reanudar todas"
+
+msgid "No favorites yet. Use Control+Tab to go to Crypto or Currencies, and press Enter on a coin to add it."
+msgstr "Todavía no hay favoritos. Usa Control+Tab para ir a Criptos o Divisas y pulsa Intro en una moneda para añadirla."
+
+msgid "No coins found."
+msgstr "No se encontró ninguna moneda."
+
+msgid "Press F5 to try again."
+msgstr "F5 lo intenta de nuevo."
+
+msgid "Checking CoinGecko"
+msgstr "Consultando CoinGecko"
+
+msgid "None of the top 100 matches the search and filters. To look for others, use the Search all coins button."
+msgstr "Ninguna de las 100 mayores coincide con la búsqueda y los filtros. Para buscar otras, usa el botón Buscar en todas las monedas."
+
+msgid "Search and filters cleared"
+msgstr "Búsqueda y filtros limpios"
+
+msgid "Type a name or a symbol to search."
+msgstr "Escribe un nombre o una sigla para buscar."
+
+msgid "Searching"
+msgstr "Buscando"
+
+msgid "Type a number, for example 100 or 12.50."
+msgstr "Escribe un número, por ejemplo 100 o 12,50."
+
+msgid "The rates have not arrived yet. Try again in a few seconds."
+msgstr "Las cotizaciones todavía no han llegado. Inténtalo en unos segundos."
+
+msgid "{valor}: both currencies are the same"
+msgstr "{valor}: las dos monedas son iguales"
+
+msgid "{valor}: {resultado}, reference rate of {data}, Frankfurter"
+msgstr "{valor}: {resultado}, cotización de referencia del {data}, Frankfurter"
+
+msgid "Updating"
+msgstr "Actualizando"
+
+msgid "Updated"
+msgstr "Actualizado"
+
+msgid "&Resume"
+msgstr "&Reanudar"
+
+msgid "&Pause"
+msgstr "&Pausar"
+
+msgid "&Edit"
+msgstr "&Editar"
+
+msgid "&Delete"
+msgstr "E&liminar"
+
+msgid "&Copy this information"
+msgstr "&Copiar esta información"
+
+msgid "Copy all &information"
+msgstr "Copiar &toda la información"
+
+msgid "&Delete from history"
+msgstr "E&liminar del historial"
+
+msgid "Remove from &favorites"
+msgstr "&Quitar de favoritos"
+
+msgid "Add to &favorites"
+msgstr "&Añadir a favoritos"
+
+msgid "Create &alert"
+msgstr "Crear a&lerta"
+
+msgid "View &history"
+msgstr "Ver &historial"
+
+msgid "Co&mpare with..."
+msgstr "Co&mparar con..."
+
+msgid "Calculate &7 days"
+msgstr "Calcular &7 días"
+
+msgid "&What is this?"
+msgstr "¿Qué &es esto?"
+
+msgid "{nome} added to favorites"
+msgstr "{nome} se añadió a favoritos"
+
+msgid "{nome} removed from favorites"
+msgstr "{nome} se quitó de favoritos"
+
+msgid "What is this? {nome}"
+msgstr "¿Qué es esto? {nome}"
+
+msgid "Alert paused"
+msgstr "Alerta en pausa"
+
+msgid "Alert resumed"
+msgstr "Alerta reanudada"
+
+msgid "Checking the price"
+msgstr "Consultando el precio"
+
+msgid "Alert created: {nome}, {condicao}"
+msgstr "Alerta creada: {nome}, {condicao}"
+
+msgid "Alert saved: {nome}, {condicao}"
+msgstr "Alerta guardada: {nome}, {condicao}"
+
+msgid "This alert has already gone off or was deleted."
+msgstr "Esta alerta ya saltó o fue eliminada."
+
+msgid "Delete alert"
+msgstr "Eliminar alerta"
+
+msgid "Delete from history"
+msgstr "Eliminar del historial"
+
+msgid "Delete {nome}, {condicao}?"
+msgstr "¿Eliminar {nome}, {condicao}?"
+
+msgid "Deleted"
+msgstr "Eliminada"
+
+msgid "There are no alerts."
+msgstr "No hay alertas."
+
+msgid "All alerts were resumed"
+msgstr "Se reanudaron todas las alertas"
+
+msgid "Pause all"
+msgstr "Pausar todas"
+
+msgid "Pause all alerts? None of them will notify you until you resume them."
+msgstr "¿Pausar todas las alertas? Ninguna avisará hasta que las reanudes."
+
+msgid "All alerts were paused"
+msgstr "Se pausaron todas las alertas"
+
+msgid "The history is already empty."
+msgstr "El historial ya está vacío."
+
+msgid "Clear history"
+msgstr "Vaciar historial"
+
+msgid "Delete all the alerts that have already gone off? The active ones stay."
+msgstr "¿Eliminar todas las alertas que ya saltaron? Las activas se mantienen."
+
+msgid "History cleared"
+msgstr "Historial vacío"
+
+msgid "Calculating"
+msgstr "Calculando"
+
+msgid "{nome}, in 7 days: {valor}"
+msgstr "{nome}, en 7 días: {valor}"
+
+msgid "There is no other coin to compare yet. Wait for the Crypto list to load, or add another favorite."
+msgstr "Todavía no hay otra moneda para comparar. Espera a que cargue la lista Criptos o añade otro favorito."
+
+msgid "This is a stablecoin: it was made to always be worth about 1 dollar. People use it to keep or send value without the ups and downs of Bitcoin. The risk is that the company or system behind it fails and it stops being worth 1 dollar."
+msgstr "Es una moneda estable, o stablecoin: se creó para valer siempre cerca de 1 dólar. Sirve para guardar o enviar valor sin las subidas y bajadas de Bitcoin. El riesgo es que falle la empresa o el sistema que hay detrás y deje de valer 1 dólar."
+
+msgid "This is a digital coin tied to gold: each unit represents about 31 grams of gold stored by a company. Its price follows the price of gold, and it depends on trusting whoever stores it."
+msgstr "Es una moneda digital ligada al oro: cada unidad representa unos 31 gramos de oro guardado por una empresa. El precio sigue al del oro, y depende de confiar en quien lo guarda."
+
+msgid "This is the coin of a cryptocurrency exchange or of its group. It usually gives discounts and benefits to people who use the exchange. Its value depends heavily on the success of that company."
+msgstr "Es la moneda de una casa de cambio de criptomonedas o de su grupo. Suele dar descuentos y ventajas a quien la usa. Su valor depende mucho del éxito de esa empresa."
+
+msgid "This is a meme coin: it started as an internet joke. Its price depends almost entirely on trends and enthusiasm, and it can soar or crash very quickly."
+msgstr "Es una moneda meme: nació de una broma de internet. El precio depende casi solo de la moda y del entusiasmo, y puede subir o desplomarse muy rápido."
+
+msgid "This is the first cryptocurrency, created in 2009 by someone using the name Satoshi Nakamoto. It works without a bank and without an owner: thousands of computers check the transactions. Only 21 million units will ever exist, which is why many people compare it to gold."
+msgstr "Es la primera criptomoneda, creada en 2009 por alguien que usó el nombre Satoshi Nakamoto. Funciona sin banco y sin dueño: miles de ordenadores comprueban las transacciones. Solo existirán 21 millones de unidades, y por eso mucha gente la compara con el oro."
+
+msgid "This is the second best-known cryptocurrency, running since 2015. Besides digital money, its network runs programs called smart contracts. Many other coins and apps work on top of it."
+msgstr "Es la segunda criptomoneda más conocida, en marcha desde 2015. Además de dinero digital, su red ejecuta programas llamados contratos inteligentes. Muchas otras monedas y aplicaciones funcionan sobre ella."
+
+msgid "XRP was made to send money between countries quickly and cheaply. It is linked to the company Ripple, which works with banks and payment companies."
+msgstr "XRP se creó para enviar dinero entre países de forma rápida y barata. Está ligada a la empresa Ripple, que trabaja con bancos y empresas de pago."
+
+msgid "This is the coin of a network known for fast and very cheap transactions. Many apps and meme coins use it. The network has had some outages in the past."
+msgstr "Es la moneda de una red conocida por sus transacciones rápidas y muy baratas. Muchas aplicaciones y monedas meme usan esa red. En el pasado sufrió algunas interrupciones."
+
+msgid "This is the coin of a network similar to Ethereum, developed on the basis of academic research. Its symbol, ADA, honors Ada Lovelace, a programming pioneer."
+msgstr "Es la moneda de una red parecida a Ethereum, desarrollada a partir de investigación académica. Su sigla, ADA, es un homenaje a Ada Lovelace, pionera de la programación."
+
+msgid "It started in 2013 as a joke, with the picture of a dog famous on the internet, and ended up among the largest. There is no limit on the number of units. Its price reacts strongly to trends and to comments by famous people."
+msgstr "Nació en 2013 como una broma, con la imagen de un perro famoso en internet, y acabó entre las mayores. No tiene límite de unidades. El precio reacciona mucho a la moda y a los comentarios de famosos."
+
+msgid "This is the coin of the TRON network, widely used to send digital dollars, such as Tether, with low fees."
+msgstr "Es la moneda de la red TRON, muy usada para enviar dólares digitales, como Tether, con comisiones bajas."
+
+msgid "This is the coin of a service that brings real-world information, such as prices, into the programs that run on cryptocurrency networks."
+msgstr "Es la moneda de un servicio que lleva información del mundo real, como precios, a los programas que funcionan en las redes de criptomonedas."
+
+msgid "This is the coin of a network made to send money between countries with very small fees, including to people without a bank account."
+msgstr "Es la moneda de una red hecha para enviar dinero entre países con comisiones muy pequeñas, incluso a personas sin cuenta bancaria."
+
+msgid "It was created in 2011 from the Bitcoin code, with transactions confirmed faster. At most 84 million units will exist."
+msgstr "Se creó en 2011 a partir del código de Bitcoin, con transacciones que se confirman más rápido. Existirán como máximo 84 millones de unidades."
+
+msgid "It was born in 2017 from a split of Bitcoin. The group that created it wanted larger and cheaper transactions for everyday use. It is not Bitcoin: they are different coins with different prices."
+msgstr "Nació en 2017 de una división de Bitcoin. El grupo que la creó quería transacciones mayores y más baratas para el día a día. No es Bitcoin: son monedas distintas, con precios distintos."
+
+msgid "This is the continuation of the original Ethereum network, after a split in 2016. It is not Ethereum: they are different coins with different prices."
+msgstr "Es la continuación de la red Ethereum original, después de una división en 2016. No es Ethereum: son monedas distintas, con precios distintos."
+
+msgid "This coin focuses on privacy: it hides who sent, who received and how much. For that reason some exchanges stopped offering it."
+msgstr "Es una moneda centrada en la privacidad: oculta quién envió, quién recibió y cuánto. Por eso algunas casas de cambio dejaron de ofrecerla."
+
+msgid "This coin has optional privacy: people can choose to hide the details of a transaction."
+msgstr "Es una moneda con privacidad opcional: cada persona puede elegir ocultar los datos de la transacción."
+
+msgid "This is the coin of a network created to connect several different networks so they can talk to each other."
+msgstr "Es la moneda de una red creada para conectar varias redes distintas, para que se comuniquen entre sí."
+
+msgid "This is the coin of a fast network that lets companies and projects create their own networks."
+msgstr "Es la moneda de una red rápida, que permite a empresas y proyectos crear sus propias redes."
+
+msgid "This is the coin of a project that helps different networks exchange information and value."
+msgstr "Es la moneda de un proyecto que ayuda a distintas redes a intercambiar información y valor."
+
+msgid "This is the coin of a network for apps that tries to be simple to use and cheap."
+msgstr "Es la moneda de una red para aplicaciones, que intenta ser fácil de usar y barata."
+
+msgid "This is the coin of a new network for apps, created by former employees of Meta, the owner of Facebook."
+msgstr "Es la moneda de una red nueva para aplicaciones, creada por antiguos empleados de Meta, dueña de Facebook."
+
+msgid "This is the coin of a network aimed at companies, run by a council of large organizations."
+msgstr "Es la moneda de una red orientada a empresas, dirigida por un consejo de grandes organizaciones."
+
+msgid "This is the coin of a network created by the professor and cryptographer Silvio Micali, made to be fast and use little energy."
+msgstr "Es la moneda de una red creada por el profesor y criptógrafo Silvio Micali, hecha para ser rápida y gastar poca energía."
+
+msgid "This is the coin of a network that wants to host websites and apps without the traditional server companies."
+msgstr "Es la moneda de una red que quiere alojar sitios web y aplicaciones sin las empresas de servidores tradicionales."
+
+msgid "This is the coin of a service for swapping cryptocurrencies directly between people, without an exchange. Holders can vote on the project's decisions."
+msgstr "Es la moneda de un servicio para cambiar criptomonedas directamente entre personas, sin casa de cambio. Quien la tiene puede votar en las decisiones del proyecto."
+
+msgid "This is the coin of a cryptocurrency lending service that runs on programs, without a bank."
+msgstr "Es la moneda de un servicio de préstamos de criptomonedas que funciona con programas, sin banco."
+
+msgid "This is the coin of a service for swapping cryptocurrencies without an exchange, widely used on the BNB network."
+msgstr "Es la moneda de un servicio de cambio de criptomonedas sin casa de cambio, muy usado en la red BNB."
+
+msgid "This is the coin of a helper network for Ethereum that makes transactions cheaper and faster."
+msgstr "Es la moneda de una red auxiliar de Ethereum, que hace las transacciones más baratas y rápidas."
+
+msgid "This is the coin of Polygon, a network linked to Ethereum with low fees. It replaced the old MATIC coin."
+msgstr "Es la moneda de Polygon, una red ligada a Ethereum con comisiones bajas. Sustituyó a la antigua moneda MATIC."
+
+msgid "This is the coin of the World project, which identifies people by scanning their iris. The project has been questioned in several countries over privacy."
+msgstr "Es la moneda del proyecto World, que identifica a las personas mediante la lectura del iris. El proyecto fue cuestionado en varios países por la privacidad."
+
+msgid "This is the coin of a service where people rent out their computer's graphics card for image and artificial intelligence work."
+msgstr "Es la moneda de un servicio en el que la gente alquila la tarjeta gráfica de su ordenador para trabajos de imagen y de inteligencia artificial."
+
+msgid "This is the coin of a network that rewards computers for helping with artificial intelligence tasks."
+msgstr "Es la moneda de una red que premia a los ordenadores que colaboran en tareas de inteligencia artificial."
+
+msgid "This is the coin of a network used to trade cryptocurrencies, including high-risk bets on their future price."
+msgstr "Es la moneda de una red usada para negociar criptomonedas, incluidas apuestas de alto riesgo sobre su precio futuro."
+
+msgid "This is the coin of a project that brings traditional investments, such as United States government bonds, to cryptocurrency networks."
+msgstr "Es la moneda de un proyecto que lleva inversiones tradicionales, como bonos del gobierno de Estados Unidos, a las redes de criptomonedas."
+
+msgid "This is a mined coin, like Bitcoin, that aims to confirm transactions in a few seconds."
+msgstr "Es una moneda minada, como Bitcoin, que intenta confirmar las transacciones en pocos segundos."
+
+msgid "This is the coin linked to Binance, one of the largest exchanges in the world. It pays the fees of the BNB network and gives discounts on the exchange. Its value depends heavily on that company."
+msgstr "Es la moneda ligada a Binance, una de las mayores casas de cambio del mundo. Paga las comisiones de la red BNB y da descuentos en Binance. Su valor depende mucho de esa empresa."
+
+msgid "This is the coin of a project that connects bank and company systems to several cryptocurrency networks."
+msgstr "Es la moneda de un proyecto que conecta sistemas de bancos y empresas con varias redes de criptomonedas."
+
+msgid "This is the coin of the project that created the digital dollar USDe. It is not worth 1 dollar: its price goes up and down."
+msgstr "Es la moneda del proyecto que creó el dólar digital USDe. No vale 1 dólar: su precio sube y baja."
+
+msgid "This is the coin of a project that became known for being obtained on a phone. It is disputed: many people question how it is distributed and what it is really worth."
+msgstr "Es la moneda de un proyecto que se hizo conocido por obtenerse en el móvil. Es discutida: mucha gente cuestiona cómo se distribuye y cuánto vale de verdad."
+
+msgid "This is the coin of a website where anyone can create meme coins in minutes. Its price can change a lot and quickly."
+msgstr "Es la moneda de un sitio web donde cualquiera crea monedas meme en minutos. El precio puede variar mucho y rápido."
+
+msgid "This is the coin of a service that looks for the best price to swap cryptocurrencies on the Solana network."
+msgstr "Es la moneda de un servicio que busca el mejor precio para cambiar criptomonedas en la red Solana."
+
+msgid "This is the coin of a company that offers loans and returns on cryptocurrencies. Its value depends heavily on that company."
+msgstr "Es la moneda de una empresa que ofrece préstamos y rendimientos con criptomonedas. Su valor depende mucho de esa empresa."
+
+msgid "This is the voting coin of the Sky project, formerly called Maker, which created the digital dollars DAI and USDS. It is not worth 1 dollar: its price goes up and down."
+msgstr "Es la moneda de votación del proyecto Sky, antes llamado Maker, que creó los dólares digitales DAI y USDS. No vale 1 dólar: su precio sube y baja."
+
+msgid "This is the coin of a network made for financial apps, such as swapping and trading cryptocurrencies."
+msgstr "Es la moneda de una red hecha para aplicaciones financieras, como el cambio y la negociación de criptomonedas."
+
+msgid "This is the coin of a service that carries messages and value from one cryptocurrency network to another."
+msgstr "Es la moneda de un servicio que lleva mensajes y valor de una red de criptomonedas a otra."
+
+msgid "This is the coin of the MemeCore project, linked to meme coins. Its price can change a lot and quickly."
+msgstr "Es la moneda del proyecto MemeCore, ligado a las monedas meme. El precio puede variar mucho y rápido."
+
+msgid "This is a stablecoin made to always be worth about 1 euro. The risk is that the company behind it fails and it stops being worth 1 euro."
+msgstr "Es una moneda estable, o stablecoin, hecha para valer siempre cerca de 1 euro. El riesgo es que falle la empresa que hay detrás y deje de valer 1 euro."
+
+msgid "This is the currency of the United States and the most used in trade between countries. Many world prices, such as oil and cryptocurrencies, are calculated in dollars."
+msgstr "Es la moneda de Estados Unidos y la más usada en el comercio entre países. Muchos precios del mundo, como el del petróleo y los de las criptomonedas, se calculan en dólares."
+
+msgid "This is the currency of more than 20 European countries, such as Spain, Portugal, France and Germany."
+msgstr "Es la moneda de más de 20 países de Europa, como España, Portugal, Francia y Alemania."
+
+msgid "This has been the currency of Brazil since 1994."
+msgstr "Es la moneda de Brasil desde 1994."
+
+msgid "This is the currency of the United Kingdom."
+msgstr "Es la moneda del Reino Unido."
+
+msgid "This is the currency of Canada. It is not the same as the US dollar."
+msgstr "Es la moneda de Canadá. No es igual que el dólar estadounidense."
+
+msgid "This is the currency of Australia. It is not the same as the US dollar."
+msgstr "Es la moneda de Australia. No es igual que el dólar estadounidense."
+
+msgid "This is the currency of Mexico."
+msgstr "Es la moneda de México."
+
+msgid "This is the currency of Argentina."
+msgstr "Es la moneda de Argentina."
+
+msgid "This is the currency of Colombia."
+msgstr "Es la moneda de Colombia."
+
+msgid "This is the currency of Chile."
+msgstr "Es la moneda de Chile."
+
+msgid "This is the currency of Peru."
+msgstr "Es la moneda de Perú."
+
+msgid "This is the currency of Uruguay."
+msgstr "Es la moneda de Uruguay."
+
+msgid "Price and change"
+msgstr "Precio y variación"
+
+msgid "The price is what one whole unit costs, but you can usually buy just a small piece. \"Up\" or \"down\" compares with the price 24 hours ago."
+msgstr "El precio es lo que cuesta una unidad entera, pero normalmente se puede comprar solo un trocito. \"Subió\" o \"bajó\" compara con el precio de hace 24 horas."
+
+msgid "Change in 7 days"
+msgstr "Variación en 7 días"
+
+msgid "Compares the price now with the price 7 days ago, in the same currency. It helps you see whether today's change is only from today or comes from the whole week."
+msgstr "Compara el precio de ahora con el de hace 7 días, en la misma moneda. Ayuda a ver si el cambio de hoy es solo de hoy o viene de toda la semana."
+
+msgid "Change in 1 hour, 30 days, 90 days and 1 year"
+msgstr "Variación en 1 hora, 30 días, 90 días y 1 año"
+
+msgid "The same calculation for other periods: the price now compared with the price at that time, in the same currency. Short periods show the mood of the moment; long ones show the bigger picture. A coin that is too new says not available."
+msgstr "El mismo cálculo para otros periodos: el precio de ahora comparado con el de aquel momento, en la misma moneda. Los periodos cortos muestran el ánimo del momento; los largos muestran el panorama general. Una moneda demasiado nueva dice no disponible."
+
+msgid "Moving average"
+msgstr "Media móvil"
+
+msgid "The average of the closing prices of the last 20, 50 or 200 days, without today. It smooths the daily ups and downs and shows whether the price now is above or below its usual level. It describes the past and does not predict the future."
+msgstr "La media de los precios de cierre de los últimos 20, 50 o 200 días, sin contar hoy. Suaviza las subidas y bajadas de cada día y muestra si el precio de ahora está por encima o por debajo de lo habitual. Describe el pasado y no predice el futuro."
+
+msgid "High in 24 hours"
+msgstr "Máximo en 24 horas"
+
+msgid "The highest price in the last 24 hours."
+msgstr "El precio más alto de las últimas 24 horas."
+
+msgid "Low in 24 hours"
+msgstr "Mínimo en 24 horas"
+
+msgid "The lowest price in the last 24 hours. The further it is from the high, the more the coin swung."
+msgstr "El precio más bajo de las últimas 24 horas. Cuanto más lejos del máximo, más se movió la moneda."
+
+msgid "Volume in 24 hours"
+msgstr "Volumen en 24 horas"
+
+msgid "How much money was traded in 24 hours. High volume means many people are buying and selling. With low volume, the price changes easily and it can be hard to sell. \"On Kraken\" counts only the trades made on that exchange."
+msgstr "Cuánto dinero se negoció en 24 horas. Un volumen alto quiere decir que mucha gente compra y vende. Con un volumen bajo, el precio cambia con facilidad y puede ser difícil vender. \"En Kraken\" cuenta solo las operaciones hechas en esa casa de cambio."
+
+msgid "Market cap"
+msgstr "Capitalización de mercado"
+
+msgid "The price multiplied by all the units in circulation. It is used to compare the size of coins: a coin that costs 1 euro can be larger than one that costs 100 euros."
+msgstr "El precio multiplicado por todas las unidades en circulación. Sirve para comparar el tamaño de las monedas: una moneda de 1 euro puede ser mayor que una de 100 euros."
+
+msgid "Ranking position"
+msgstr "Posición en la clasificación"
+
+msgid "The coin's place in the list by market cap. Number 1 is the largest. Being near the top does not mean it is a good deal."
+msgstr "El lugar de la moneda en la lista por capitalización. La número 1 es la mayor. Estar arriba no quiere decir que sea un buen negocio."
+
+msgid "Source and time"
+msgstr "Fuente y hora"
+
+msgid "Where the price came from and when. Different sources show slightly different prices, because each exchange has its own trades. \"Converted\" means the price came in another currency and was calculated with the exchange rate."
+msgstr "De dónde vino el precio y cuándo. Fuentes distintas muestran precios un poco distintos, porque cada casa de cambio tiene sus propias operaciones. \"Convertido\" quiere decir que el precio vino en otra moneda y se calculó con el tipo de cambio."
+
+msgid "Reference rate"
+msgstr "Cotización de referencia"
+
+msgid "An average value calculated once per business day. It is not live. Currency exchange offices, banks and cards charge more, because they add fees."
+msgstr "Un valor medio calculado una vez por día hábil. No es en vivo. Las oficinas de cambio, los bancos y las tarjetas cobran más, porque suman comisiones."
+
+msgid "The value the other way around"
+msgstr "El valor al revés"
+
+msgid "How much of the other currency you get for one unit of your default currency."
+msgstr "Cuánto recibes de la otra moneda por una unidad de tu moneda predeterminada."
+
+msgid "Official rate, or PTAX"
+msgstr "Valor oficial, o PTAX"
+
+msgid "The rate that the Central Bank of Brazil calculates on business days. It is used in contracts and taxes in Brazil. It exists only against the real."
+msgstr "La tasa que el Banco Central de Brasil calcula en los días hábiles. Se usa en contratos e impuestos en Brasil. Solo existe respecto al real."
+
+msgid "Source"
+msgstr "Fuente"
+
+msgid "Where the value came from and which day it is from. On weekends and holidays, the last business day applies."
+msgstr "De dónde vino el valor y de qué día es. En fines de semana y festivos vale el último día hábil."
+
+msgid "Cryptocurrency"
+msgstr "Criptomoneda"
+
+msgid "Digital money that does not depend on a bank. Transactions are checked by a network of computers."
+msgstr "Dinero digital que no depende de un banco. Una red de ordenadores comprueba las transacciones."
+
+msgid "Blockchain, or network"
+msgstr "Cadena de bloques, o red"
+
+msgid "The public record of all transactions, copied on many computers so that nobody can change the past alone."
+msgstr "El registro público de todas las transacciones, copiado en muchos ordenadores, para que nadie pueda cambiar el pasado por su cuenta."
+
+msgid "I do not have my own text about this coin yet. Be wary of little-known coins: find out who is behind them and whether they are easy to sell later."
+msgstr "Todavía no tengo un texto propio sobre esta moneda. Desconfía de las monedas poco conocidas: averigua quién está detrás y si es fácil venderla después."
+
+msgid "The information you were on:"
+msgstr "La información en la que estabas:"
+
+msgid "Other terms:"
+msgstr "Otros términos:"
+
+msgid "Cryptocurrencies can lose a lot of value in a short time. This text explains; it does not recommend buying or selling."
+msgstr "Las criptomonedas pueden perder mucho valor en poco tiempo. Este texto explica, no recomienda comprar ni vender."
+
+msgid "Reference exchange rates: Frankfurter. https://frankfurter.dev"
+msgstr "Cambio de referencia: Frankfurter. https://frankfurter.dev"
+
+msgid "Official rate for the Brazilian real: Central Bank of Brazil, PTAX, ODbL license."
+msgstr "Valor oficial del real: Banco Central de Brasil, PTAX, licencia ODbL."
+
+msgid "The data is for information only. CoinGecko and the other sources are not responsible for financial decisions made with it, and they did not create and do not endorse this add-on."
+msgstr "Los datos sirven solo como información. CoinGecko y las demás fuentes no responden por decisiones financieras tomadas con ellos, y no crearon ni respaldan este complemento."
+
+msgid "Terms of use and disclaimer"
+msgstr "Términos de uso y aviso de responsabilidad"
+
+msgid "By using Market Tools you accept these terms. If you do not agree, do not use it."
+msgstr "Al usar Market Tools aceptas estos términos. Si no estás de acuerdo, no lo uses."
+
+msgid "The add-on only gives information. It is not financial, investment, legal or tax advice, and it does not recommend buying, selling or keeping anything."
+msgstr "El complemento solo informa. No es asesoramiento financiero, de inversión, legal ni fiscal, y no recomienda comprar, vender ni conservar nada."
+
+msgid "Prices, changes, averages, history and alerts may be wrong, late, incomplete or unavailable. An alert may go off late or not at all. Check the value with your exchange or bank before making a decision."
+msgstr "Los precios, las variaciones, las medias, los historiales y las alertas pueden tener errores o retrasos, estar incompletos o faltar. Una alerta puede saltar tarde o no saltar. Comprueba el valor en tu plataforma de compraventa o en tu banco antes de decidir."
+
+msgid "Cryptocurrencies are very volatile, and you can lose all the money you put into them. Your decisions and their results are your responsibility."
+msgstr "Las criptomonedas son muy volátiles y puedes perder todo el dinero que pongas en ellas. Tus decisiones y sus resultados son responsabilidad tuya."
+
+msgid "The add-on is provided as is, without warranty of any kind. To the extent the law allows, the author is not liable for losses or damage caused by using it or by not being able to use it. Rights that the law does not let you give up still apply."
+msgstr "El complemento se ofrece tal cual, sin garantía de ningún tipo. Hasta donde lo permite la ley, el autor no responde por pérdidas o daños causados por usarlo o por no poder usarlo. Siguen vigentes los derechos a los que la ley no permite renunciar."
+
+msgid "The CoinGecko API and its data belong to CoinGecko. By using this data you agree to respect the CoinGecko API terms: https://www.coingecko.com/en/api_terms. To the extent the law allows, CoinGecko has no liability to you. The author, and not CoinGecko, is responsible for this add-on, within the limits above."
+msgstr "La API de CoinGecko y sus datos pertenecen a CoinGecko. Al usar estos datos aceptas respetar los términos de la API de CoinGecko: https://www.coingecko.com/en/api_terms. Hasta donde lo permite la ley, CoinGecko no tiene ninguna responsabilidad ante ti. El responsable de este complemento es el autor, y no CoinGecko, dentro de los límites anteriores."
+
+msgid "The data is for your own information. Do not resell it, republish it or collect it in bulk without permission from the source."
+msgstr "Los datos son para tu propia información. No los revendas, no los republiques ni los recopiles en masa sin permiso de la fuente."
+
+msgid "These terms cover the information and the data services. They do not limit the rights that the GPL license gives you over the program code."
+msgstr "Estos términos tratan de la información y de los servicios de datos. No limitan los derechos que la licencia GPL te da sobre el código del programa."
+
+msgid "Privacy"
+msgstr "Privacidad"
+
+msgid "The add-on has no server and no account, and the author receives no data from you. Each source you use sees your IP address, as any website does, and what was requested from it. The settings, favorites and alerts stay on your computer. The details are in the manual."
+msgstr "El complemento no tiene servidor ni cuenta, y el autor no recibe ningún dato tuyo. Cada fuente consultada ve tu dirección IP, como cualquier sitio web, y lo que se le pidió. Las opciones, los favoritos y las alertas se quedan en tu ordenador. Los detalles están en el manual."
+
+#. item in the NVDA Tools menu
+msgid "Market Tools..."
+msgstr "Market Tools..."
+
+#. command description in the NVDA Input Gestures dialog
+msgid "Opens Market Tools"
+msgstr "Abre Market Tools"
+
+#. command description in the NVDA Input Gestures dialog
+msgid "Speaks the Market Tools favorites without opening anything"
+msgstr "Verbaliza los favoritos de Market Tools sin abrir nada"
+
+#. command description in the NVDA Input Gestures dialog
+msgid "Speaks the active Market Tools alerts"
+msgstr "Verbaliza las alertas activas de Market Tools"
+
+msgid "Open Market Tools once to choose the default currency."
+msgstr "Abre Market Tools una vez para elegir la moneda predeterminada."
+
+msgid "Checking"
+msgstr "Consultando"

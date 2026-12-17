@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><title>Market Tools para NVDA 0.3.1</title></head>
+<body>
+<h1>Market Tools para NVDA 0.3.1</h1>
+<p>Cotações de criptomoedas e moedas pelo teclado. O complemento só informa: não compra, não vende e não recomenda nada.</p>
+
+<h2>Atalhos</h2>
+<ul>
+<li>NVDA+Alt+P: abre o Market Tools. Ele também está no menu do NVDA, em Ferramentas.</li>
+<li>NVDA+Alt+F: fala os favoritos sem abrir nada.</li>
+<li>Falar os alertas ativos: sem tecla padrão. Você pode escolher uma.</li>
+</ul>
+<p>Para trocar os atalhos, abra o menu do NVDA, Preferências, Definir comandos, e procure a categoria Market Tools. Use o Alt da esquerda: em teclados espanhóis e portugueses, o da direita é o AltGr.</p>
+
+<h2>Dentro da janela</h2>
+<ul>
+<li>Seta para cima e para baixo: troca de moeda.</li>
+<li>Seta para a direita e para a esquerda: outras informações da mesma moeda. Ao trocar de moeda, você continua na mesma informação.</li>
+<li>Espaço: fala o valor deste momento da informação em que você está, com a fonte e o horário.</li>
+<li>Enter, tecla Aplicativos ou Shift+F10: ações, como favoritar, criar alerta, ver o histórico, comparar com outra moeda, copiar e "O que é isto?".</li>
+<li>Control+C: copia a linha em que você está, com tudo o que a seta para a direita diz.</li>
+<li>Control+Tab e Control+Shift+Tab: trocam entre Favoritos, Criptos, Moedas e Acompanhamento.</li>
+<li>F5: atualiza tudo agora.</li>
+<li>Escape: fecha a janela atual.</li>
+</ul>
+<p>O botão "Fontes e avisos", antes de Fechar, abre os créditos completos. Escape volta para o botão.</p>
+
+<h2>De quanto em quanto tempo os preços se atualizam</h2>
+<p>Com a janela aberta, a atualização é automática e silenciosa. F5 só serve para não esperar. Com a janela fechada, o complemento não consulta nada, a não ser quando você usa o atalho que fala os favoritos ou tem algum alerta ativo.</p>
+<ul>
+<li>Favoritos: as criptomoedas que a Kraken tem, a cada 30 segundos. As que só a CoinGecko tem, a cada 2 minutos. Moedas comuns, a cada hora.</li>
+<li>Criptos: as moedas que a Kraken tem, a cada 30 segundos, enquanto esta aba estiver aberta. As outras, a cada 2 minutos.</li>
+<li>Moedas: a cada hora. Mas a cotação de referência só muda uma vez por dia útil, e a do Banco Central, algumas vezes por dia útil.</li>
+</ul>
+<p>Os 30 segundos podem ser mudados nas Preferências, de 10 a 600. Com uma chave da CoinGecko, os 2 minutos viram 1.</p>
+<p>Cada moeda tem uma cotação só: preço, variação, fonte e horário são os mesmos em Favoritos, em Criptos, na barra de espaço e no atalho que fala os favoritos.</p>
+<p>Ao abrir a aba Criptos, os preços vêm primeiro da CoinGecko. Cada moeda passa para a Kraken quando a variação de 24 horas dela também está pronta, começando perto de onde você está. As favoritas que já estão prontas aparecem com a Kraken desde o início. A lista toda leva cerca de um minuto e meio. Assim, o preço e a variação são sempre da mesma fonte.</p>
+<p>A linha em que você está não é falada de novo quando o preço muda. Aperte Espaço para ouvir o valor novo. Se preferir um aviso automático, ligue "Falar quando a moeda em foco mudar" nas Preferências. A variação mínima conta desde o último preço que você ouviu, e o aviso espera a fala atual terminar.</p>
+
+<h2>Criptos</h2>
+<p>As 100 maiores. Com Shift+Tab a partir da lista, você chega aos filtros e à busca. Enter na busca leva à lista; se nenhuma das 100 combinar, o complemento procura em todas as moedas da CoinGecko.</p>
+<p>A variação de 7 dias é calculada aos poucos, começando perto da moeda em que você está. As moedas que a Kraken não tem dizem "não calculado": use Enter e "Calcular 7 dias".</p>
+
+<h2>Moedas e conversor</h2>
+<p>As cotações são de referência, do dia útil indicado, e não ao vivo. Bancos, cartões e casas de câmbio cobram mais caro. Abaixo da lista, com Tab, fica o conversor.</p>
+
+<h2>Escolher as informações das listas</h2>
+<p>Por padrão, a seta para a direita mostra poucas informações. Há outras, escondidas: variação em 1 hora, 30 dias, 90 dias e 1 ano, e médias de 20, 50 e 200 dias.</p>
+<p>Para mudar, abra o menu do NVDA, Preferências, Configurações, categoria Market Tools, botão "Informações das listas". Espaço mostra ou esconde a informação. Alt+seta para cima e Alt+seta para baixo mudam a ordem. "Restaurar padrão" volta ao começo. As mudanças valem quando você confirma as Configurações do NVDA.</p>
+<ul>
+<li>Nome, preço e 24 horas vêm sempre em primeiro. A fonte com o horário pode mudar de lugar, mas não pode ser escondida.</li>
+<li>Essas informações vêm só da Kraken. Uma moeda que ela não tem, ou nova demais para o período, diz "não disponível".</li>
+<li>As médias usam os dias já encerrados, sem contar hoje. O dia da Kraken termina à meia-noite do horário mundial, UTC.</li>
+<li>Enquanto carrega, a lista diz "calculando", começando perto de onde você está. Quanto mais informações você mostrar, mais demora: com todas, a lista Criptos inteira leva alguns minutos. Os preços e os alertas não esperam por isso.</li>
+</ul>
+
+<h2>Histórico</h2>
+<p>Aperte Enter na moeda e escolha "Ver histórico". Ele abre em 7 dias. Com Shift+Tab você chega ao campo Período: 7 dias, 30 dias, 90 dias ou 1 ano. Em 7 e 30 dias há uma linha por dia; em 90 dias, por semana; em 1 ano, por mês. A primeira linha é um resumo. A seta para a direita diz abertura, máxima, mínima e volume.</p>
+<p>As semanas e os meses seguem os dias da Kraken, no horário mundial, UTC. Moedas que a Kraken não tem só têm o histórico de 7 dias.</p>
+
+<h2>Comparar duas moedas</h2>
+<p>Aperte Enter na moeda e escolha "Comparar com". Busque a segunda moeda pelo nome ou pela sigla; os favoritos vêm primeiro. O resultado é uma lista com uma informação por linha, com as duas moedas, e quanto uma vale na outra. Se faltar algum dado, a linha diz de qual moeda. O complemento não diz qual é melhor.</p>
+
+<h2>Alertas</h2>
+<p>Em Favoritos ou em Criptos, aperte Enter na moeda e escolha "Criar alerta". Escolha "subir até" ou "cair até", escreva o valor e confirme. Marque "Avisar de novo se voltar a acontecer" se quiser um alerta que se repete.</p>
+<p>Em "Tipo de alerta" você também pode escolher "por porcentagem": por exemplo, cair 5% a partir do preço atual. O complemento guarda o preço de partida, calcula o alvo e fala os dois. Se você editar o alerta, o preço de partida continua o mesmo.</p>
+<ul>
+<li>O alerta fala o aviso, sem abrir janela nem tirar você de onde está.</li>
+<li>Um alerta comum avisa uma vez e vai para o histórico. O que se repete só avisa de novo depois que o preço se afastar 0,5% do alvo.</li>
+<li>Os alertas usam só preços da Kraken. Uma moeda que ela não tem não aceita alerta.</li>
+<li>O alerta guarda a moeda em que foi criado, mesmo que você troque a moeda padrão.</li>
+<li>Em reais, o valor usa o câmbio do dia. O aviso pode sair um pouco antes ou depois do valor real.</li>
+</ul>
+<h3>Quando os alertas funcionam</h3>
+<p>A janela do Market Tools pode estar fechada, mas o NVDA precisa estar aberto e o computador, ligado e acordado. Com o computador suspenso ou desligado, ou com o NVDA fechado, nenhum aviso é falado na hora.</p>
+<p>O preço é verificado a cada 30 segundos, ou no intervalo que você escolher. Uma subida que dure menos que isso pode passar sem aviso.</p>
+<p>Depois de uma pausa de mais de 5 minutos, o complemento consulta o histórico da Kraken. Se o alvo foi atingido nesse tempo, ele avisa uma vez e deixa claro que já passou. Se os dados deixarem dúvida, ele não afirma nada. Um alerta que você mesmo pausou não entra nessa conferência.</p>
+<p>Sem internet, o complemento avisa uma vez que os alertas estão sem conexão, e uma vez quando ela volta.</p>
+<h3>A aba Acompanhamento</h3>
+<p>Primeiro vêm os alertas ativos, depois os que já dispararam, até 100. Com a seta para a direita você ouve o preço atual, quanto falta e quando foi criado. Enter pausa, retoma, edita, exclui ou copia. Delete exclui, depois de perguntar. Os botões "Pausar todos" e "Limpar histórico" ficam depois da lista.</p>
+
+<h2>Preferências</h2>
+<p>Menu do NVDA, Preferências, Configurações, categoria Market Tools: moeda padrão, intervalo de atualização dos preços da Kraken, aviso quando a moeda em foco mudar, variação mínima para esse aviso, som curto quando um alerta disparar, informações das listas e chave gratuita da CoinGecko, que é opcional. Cole a chave em vez de digitar.</p>
+
+<h2>Se uma fonte falhar</h2>
+<p>Abra o menu do NVDA, Ferramentas, Ver log, e procure com Control+F por "Market Tools: source". A linha diz a fonte, o tipo de erro e o endereço consultado. A chave da CoinGecko nunca aparece no registro.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li>Powered by <a href="https://www.coingecko.com">CoinGecko</a>.</li>
+<li>Market Data: Kraken.</li>
+<li>Câmbio de referência: <a href="https://frankfurter.dev">Frankfurter</a>.</li>
+<li>Valor oficial do real: Banco Central do Brasil, PTAX, licença ODbL.</li>
+</ul>
+<p>A CoinGecko e as outras fontes não respondem por decisões financeiras tomadas com estes dados e não criaram nem apoiam este complemento.</p>
+
+<h2>Privacidade</h2>
+<p>O complemento não tem servidor nem conta, não mede o uso e não mostra anúncios. O autor não recebe nenhum dado seu.</p>
+<h3>O que fica salvo no seu computador</h3>
+<p>Tudo fica na pasta marketTools, dentro da pasta de configuração do NVDA, no arquivo dados.json:</p>
+<ul>
+<li>As preferências: moeda padrão, intervalo de atualização, avisos, som e informações das listas.</li>
+<li>Os favoritos: nome, sigla, identificador e pares na Kraken de cada moeda.</li>
+<li>Os alertas e os 100 últimos que dispararam: moeda, alvo, preço de partida, preço atingido e horários.</li>
+<li>Os últimos preços dos seus favoritos na Kraken e o último câmbio da Frankfurter. Os preços da CoinGecko ficam só na memória.</li>
+<li>A chave da CoinGecko, se você usar uma. Ela fica sem criptografia.</li>
+</ul>
+<p>Quem tiver acesso a essa pasta pode ler o arquivo, e as cópias da sua configuração do NVDA, como uma cópia portátil, podem incluí-lo. Se o arquivo estiver danificado, o complemento guarda uma cópia dele na mesma pasta. Remover o complemento não apaga a pasta: para apagar tudo, exclua a pasta marketTools com o NVDA fechado.</p>
+<h3>Quem recebe pedidos</h3>
+<p>O complemento consulta estes serviços diretamente, com conexão criptografada (HTTPS). Cada um vê o seu endereço IP, que pode mostrar a sua localização aproximada, o horário do pedido e o nome e a versão do complemento. E recebe também:</p>
+<ul>
+<li>Kraken: os pares das moedas dos seus favoritos, dos seus alertas e das listas que você abre.</li>
+<li>CoinGecko: a moeda padrão, as moedas consultadas, o texto que você procura em todas as moedas e, se você usar, a sua chave. <a href="https://www.coingecko.com/en/privacy">Política de privacidade da CoinGecko, em inglês</a>.</li>
+<li>Frankfurter: sempre a mesma lista de moedas e, para os históricos, uma data inicial.</li>
+<li>Banco Central do Brasil: uma moeda e uma data.</li>
+</ul>
+<p>Cada serviço trata esses dados conforme a própria política. Com a janela fechada, só há pedidos quando você usa o atalho que fala os favoritos ou quando existe um alerta ativo. Os alertas começam a funcionar junto com o NVDA.</p>
+<h3>O log do NVDA e a área de transferência</h3>
+<p>Se uma fonte falhar, o log do NVDA, no seu computador, registra o endereço consultado, que pode ter moedas ou o texto que você procurou, mas nunca a chave. O log também pode ter o seu nome de usuário do Windows e coisas de outros programas: revise antes de enviar a alguém. Um texto só vai para a área de transferência quando você pede para copiar.</p>
+
+<h2>Termos de uso e aviso de responsabilidade</h2>
+<p>Ao usar o Market Tools, você aceita estes termos. Se não concordar, não use.</p>
+<p>O complemento só informa. Ele não é recomendação financeira, de investimento, jurídica nem de impostos, e não recomenda comprar, vender nem guardar nada.</p>
+<p>Preços, variações, médias, históricos e alertas podem ter erro ou atraso, estar incompletos ou faltar. Um alerta pode sair atrasado ou não sair. Confira o valor na sua corretora ou no seu banco antes de decidir.</p>
+<p>Criptomoedas variam muito, e você pode perder todo o dinheiro que puser nelas. As suas decisões e os resultados delas são responsabilidade sua.</p>
+<p>O complemento é oferecido como está, sem garantia de nenhum tipo. Até onde a lei permite, o autor não responde por perdas ou danos causados pelo uso ou pela impossibilidade de uso. Continuam valendo os direitos de que a lei não permite abrir mão.</p>
+<p>A API da CoinGecko e os dados dela pertencem à CoinGecko. Ao usar esses dados, você concorda em respeitar os termos da API da CoinGecko: <a href="https://www.coingecko.com/en/api_terms">https://www.coingecko.com/en/api_terms</a>. Até onde a lei permite, a CoinGecko não tem nenhuma responsabilidade perante você. O responsável por este complemento é o autor, e não a CoinGecko, dentro dos limites acima.</p>
+<p>Os dados são para a sua própria informação. Não revenda, não republique nem colete em massa sem permissão da fonte.</p>
+<p>Estes termos tratam das informações e dos serviços de dados. Eles não limitam os direitos que a licença GPL dá a você sobre o código do programa.</p>
+
+<h2>Relatar problemas</h2>
+<p>Esta é uma versão de teste. Relate problemas em <a href="https://github.com/Guilhermeirm/nvda-market-tools/issues">Issues, no GitHub</a>, com a versão do NVDA, os passos, o que você ouviu e o que esperava. Nunca envie a sua chave nem o arquivo dados.json.</p>
+</body>
+</html>
