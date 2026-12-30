@@ -4,7 +4,7 @@
 
 Precios de criptomonedas y divisas desde el teclado, para quienes usan el lector de pantalla [NVDA](https://www.nvaccess.org/).
 
-Versión 1.0.0, la primera estable.
+Versión 1.0.1, estable.
 
 **El complemento solo informa.** No es asesoramiento financiero, no compra ni vende, los precios pueden tener errores o retrasos, y no hay garantía. Lee los términos completos en el manual del complemento o en el botón "Fuentes y avisos".
 

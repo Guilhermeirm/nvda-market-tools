@@ -4,7 +4,7 @@
 
 Cotações de criptomoedas e moedas pelo teclado, para quem usa o leitor de tela [NVDA](https://www.nvaccess.org/).
 
-Versão 1.0.0, a primeira estável.
+Versão 1.0.1, estável.
 
 **O complemento só informa.** Não é recomendação financeira, não compra nem vende, os preços podem ter erro ou atraso, e não há garantia. Leia os termos completos no manual do complemento ou no botão "Fontes e avisos".
 

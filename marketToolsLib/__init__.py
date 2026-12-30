@@ -18,4 +18,4 @@
 # textos    "O que e isto?"
 # telas     janelas
 # painel    Preferencias do NVDA
-VERSAO = "1.0.0"
+VERSAO = "1.0.1"

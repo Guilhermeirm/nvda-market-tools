@@ -173,6 +173,22 @@ class Catalogos(unittest.TestCase):
 		self.assertEqual(estruturas["en"], estruturas["pt_BR"])
 		self.assertEqual(estruturas["en"], estruturas["es"])
 
+	def test_manual_cita_todas_as_abas_e_as_acoes_principais(self):
+		with open(os.path.join(sim.RAIZ, "marketToolsLib", "telas.py"), encoding="utf-8") as f:
+			abas = re.findall(r'self\._pagina\(_\("(.+?)"\)\)', f.read())
+		self.assertEqual(len(abas), 5)
+		acoes = ["Create &alert", "View &history", "Co&mpare with...", "What if I had &bought?", "Simulate &monthly purchases",
+			"&Sell...", "&Compare with a single purchase", "&Export as CSV...", "&Buy...", "&Start over..."]
+		self.assertEqual([t for t in acoes if t not in self.textos], [])
+		for idioma in ("en",) + idiomas.IDIOMAS:
+			po = idiomas.ler_po(idiomas.caminho_po(idioma)) if idioma != "en" else {}
+			with open(os.path.join(sim.RAIZ, "doc", idioma, "readme.html"), encoding="utf-8") as f:
+				manual = f.read()
+			linha = next(l for l in manual.splitlines() if l.startswith("<li>Control+Tab"))
+			self.assertEqual([a for a in abas if po.get(a, a) not in linha], [], idioma)
+			nomes = [po.get(t, t).replace("&", "").replace("...", "") for t in acoes]
+			self.assertEqual([n for n in nomes if '"%s"' % n not in manual], [], idioma)
+
 	def test_termos_no_manual_e_no_leia_me(self):
 		"""Cada linha de "Fontes e avisos", dos termos em diante, esta no manual do mesmo idioma."""
 		ingles = [t for t in self.textos]

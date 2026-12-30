@@ -4,7 +4,7 @@
 
 Cryptocurrency and currency prices from the keyboard, for people who use the [NVDA](https://www.nvaccess.org/) screen reader.
 
-Version 1.0.0, the first stable version.
+Version 1.0.1, stable.
 
 **The add-on only gives information.** It is not financial advice, it does not buy or sell, prices may be wrong or late, and there is no warranty. Read the full terms in the add-on manual or in the "Sources and notices" button.
 
