@@ -195,6 +195,43 @@ class Historicos(Base):
 		dez, nov = calc.agrupar(dias, calc.primeiro_do_mes, d(2026, 12, 17), "mes")
 		self.assertEqual((dez["dia"], dez["inteiro"], nov["inteiro"], nov["volume"]), (d(2026, 12, 1), True, False, None))
 
+	def test_agrupar_por_trimestre(self):
+		d = dt.date
+		dias = [(d(2026, 9, 29), D(1), D(2), D(1), D(2), None), (d(2026, 10, 1), D(2), D(5), D(2), D(4), D(1))]
+		q4, q3 = calc.agrupar(dias, calc.primeiro_do_trimestre, d(2026, 12, 17), "trimestre")
+		self.assertEqual((q4["dia"], q4["inteiro"], q3["inteiro"], q3["volume"]), (d(2026, 10, 1), True, False, None))
+
+	def test_agrupar_por_ano(self):
+		d = dt.date
+		dias = [(d(2025, 12, 30), D(1), D(2), D(1), D(2), None), (d(2026, 1, 1), D(2), D(5), D(2), D(4), D(1))]
+		ano26, ano25 = calc.agrupar(dias, calc.primeiro_do_ano, d(2026, 12, 17), "ano")
+		self.assertEqual((ano26["dia"], ano26["inteiro"], ano25["inteiro"], ano25["volume"]), (d(2026, 1, 1), True, False, None))
+
+	def test_pior_queda(self):
+		# Preco: 100 (oldest), sobe para 300 e flutua ali, cai para 50, sobe para 200 (newest).
+		dias = [{"maxima": D(200), "minima": D(50)}, {"maxima": D(300), "minima": D(50)},
+			{"maxima": D(300), "minima": D(300)}, {"maxima": D(100), "minima": D(100)}]
+		self.assertAlmostEqual(float(calc.pior_queda(dias)), -250 / 3, places=4)
+		# So sobe, sem nenhuma vela com minima abaixo da maxima: nunca ha queda.
+		sobe = [{"maxima": D(150), "minima": D(150)}, {"maxima": D(100), "minima": D(100)}]
+		self.assertEqual(calc.pior_queda(sobe), 0)
+		self.assertIsNone(calc.pior_queda([]))
+
+	def test_resultado_de_compra(self):
+		# 1000, com 10% de taxa na compra e na venda: 900 / 100 = 9 moedas; 9 * 200 * 0,9 = 1620.
+		self.assertEqual(calc.resultado_de_compra(D(1000), D(100), D(200), D("0.1")), D(1620))
+		self.assertEqual(calc.resultado_de_compra(D(1000), D(100), D(100), D(0)), D(1000))
+
+	def test_resultado_de_compras_mensais(self):
+		# Duas compras de 90, com 10% de taxa: 81 em cada uma; 81/9 + 81/18 = 9 + 4,5 = 13,5 moedas.
+		dias = [{"abertura": D(9)}, {"abertura": D(18)}]
+		investido, preco_medio, resultado = calc.resultado_de_compras_mensais(D(90), dias, D(20), D("0.1"))
+		self.assertEqual(investido, D(180))
+		self.assertAlmostEqual(float(preco_medio), 180 / 13.5, places=6)
+		# Vendendo as 13,5 moedas a 20, com mais 10% de taxa: 13,5 * 20 * 0,9 = 243.
+		self.assertEqual(resultado, D("243.0"))
+		self.assertIsNone(calc.resultado_de_compras_mensais(D(90), [], D(20), D(0))[1])
+
 	def test_90_dias_por_semana_e_1_ano_por_mes(self):
 		# 100 ha mais de 40 dias, 300 durante um dia, 200 desde entao.
 		alto = MEIA_NOITE - 40 * DIA  # 7 de novembro
@@ -246,6 +283,171 @@ class Historicos(Base):
 			[linhas.LinhaDia(d, "EUR", h).campos() for d in h["dias"]]
 		h = self.pedir(s, cripto("lighter", "LIT", "Lighter"), 90)
 		self.assertIn("só há histórico de 7 dias", linhas.resumo_do_historico("Lighter", h, "EUR"))
+
+	def test_2_anos_por_mes(self):
+		# 100 ate 719 dias atras (fora da janela de 2 anos); 300 desde entao.
+		self.passos("XBTUSD", (None, "100"), (719, "300"))
+		s = self.abrir()
+		h = self.pedir(s, BTC, srv.per.DOIS_ANOS)
+		self.assertEqual(h["dias"][0]["tipo"], "mes")
+		self.assertTrue(h["dias"][0]["hoje"])
+		self.assertGreater(len(h["dias"]), 20)
+		self.assertEqual(float(h["var"]), 0.0)  # 300 o tempo todo dentro da janela pedida
+
+	def test_5_anos_por_trimestre(self):
+		# 500 ate 1800 dias atras (dentro da janela de 5 anos); 1000 desde entao.
+		self.passos("XBTUSD", (None, "500"), (1800, "1000"))
+		s = self.abrir()
+		h = self.pedir(s, BTC, 1825)
+		self.assertEqual(h["dias"][0]["tipo"], "trimestre")
+		self.assertGreater(len(h["dias"]), 10)
+		self.assertEqual(float(h["var"]), 100.0)  # ha 1825 dias ainda valia 500
+
+	def test_tudo_por_ano(self):
+		self.passos("XBTUSD", (None, "100"))
+		s = self.abrir()
+		h = self.pedir(s, BTC, srv.per.TUDO)
+		self.assertEqual(h["dias"][0]["tipo"], "ano")
+		self.assertTrue(h["dias"][0]["hoje"])
+		self.assertGreater(len(h["dias"]), 5)
+		self.assertEqual(float(h["var"]), 0.0)
+
+	def test_periodos_longos_so_com_a_kraken(self):
+		s = self.abrir("BRL")
+		for periodo in (srv.per.DOIS_ANOS, 1825, srv.per.TUDO):
+			h = self.pedir(s, BTC, periodo)
+			self.assertEqual(h["dias"], [])
+			self.assertIn("não há histórico disponível", linhas.resumo_do_historico("Bitcoin", h, "BRL").lower())
+			h = self.pedir(s, {"tipo": "moeda", "id": "USD"}, periodo)
+			self.assertEqual(h["dias"], [])
+		s = self.abrir("USD")
+		h = self.pedir(s, cripto("lighter", "LIT", "Lighter"), srv.per.TUDO)
+		self.assertEqual(h["dias"], [])
+		self.assertIn("não tem Lighter", linhas.resumo_do_historico("Lighter", h, "USD"))
+
+
+class Simulacao(Base):
+	def simular(self, s, item, periodo, investido, taxa):
+		saida = []
+		s.simular(item, periodo, investido, taxa, lambda r, m: saida.append((r, m)))
+		return saida[0]
+
+	def test_resultado_com_taxa(self):
+		# Comprou ha 7 dias por 100; agora vale 200. 10% de taxa na compra e na venda.
+		self.passos("XBTUSD", (7, "100"), (0, "200"))
+		s = self.abrir()
+		r, motivo = self.simular(s, BTC, 7, D(1000), D("0.1"))
+		self.assertIsNone(motivo)
+		self.assertEqual(r["investido"], D(1000))
+		self.assertEqual(r["preco_compra"], D(100))
+		self.assertEqual(r["preco_venda"], D(200))
+		# 1000 * 0,9 / 100 = 9 moedas; 9 * 200 * 0,9 = 1620
+		self.assertEqual(r["resultado"], D(1620))
+		# O dia do pulo tem minima 100 e maxima 200: o calculo, por grupo, assume o pior caso.
+		self.assertEqual(r["pior_queda"], D(-50))
+		texto = linhas.texto_da_simulacao(r)
+		self.assertIn("620,00 dólares a mais do que você investiu, subiu 62,0%", texto)
+		self.assertIn("maior queda no caminho foi de 50,0%", texto)
+
+	def test_linha_simulacao_campos(self):
+		self.passos("XBTUSD", (7, "100"), (0, "200"))
+		s = self.abrir()
+		r, _motivo = self.simular(s, BTC, 7, D(1000), D("0.1"))
+		linha = linhas.LinhaSimulacao(r)
+		self.assertEqual(linha.nome, "Bitcoin")
+		campos = {c: v for c, _r, v in linha.campos()}
+		self.assertEqual(campos["curta"], linhas.texto_da_simulacao(r))
+		self.assertEqual(campos["investido"], "1.000,00 dólares")
+		self.assertEqual(campos["preco_compra"], "100,00 dólares")
+		self.assertEqual(campos["preco_venda"], "200,00 dólares")
+		self.assertEqual(campos["resultado"], "1.620,00 dólares")
+		self.assertIn("620,00 dólares a mais do que você investiu", campos["ganho"])
+		self.assertIn("50,0%", campos["pior_queda"])
+
+	def test_texto_da_simulacao_sem_queda_e_com_perda(self):
+		sem_queda = linhas.texto_da_simulacao({"nome": "Bitcoin", "moeda": "USD", "data_compra": dt.date(2026, 1, 1),
+			"investido": D(100), "resultado": D(100), "pior_queda": D(0)})
+		self.assertIn("nunca caiu abaixo", sem_queda)
+		com_perda = linhas.texto_da_simulacao({"nome": "Bitcoin", "moeda": "USD", "data_compra": dt.date(2026, 1, 1),
+			"investido": D(100), "resultado": D(80), "pior_queda": D(-30)})
+		self.assertIn("20,00 dólares a menos do que você investiu, caiu 20,0%", com_perda)
+
+	def test_sem_par_na_kraken_recusa(self):
+		s = self.abrir()
+		r, motivo = self.simular(s, cripto("lighter", "LIT", "Lighter"), 7, D(100), D(0))
+		self.assertIsNone(r)
+		self.assertIn("Lighter", motivo)
+
+	def test_moeda_comum_nao_simula(self):
+		s = self.abrir()
+		r, motivo = self.simular(s, {"tipo": "moeda", "id": "USD"}, 7, D(100), D(0))
+		self.assertIsNone(r)
+
+	def test_periodo_longo_em_reais_nao_simula(self):
+		s = self.abrir("BRL")
+		r, motivo = self.simular(s, BTC, srv.per.TUDO, D(100), D(0))
+		self.assertIsNone(r)
+		self.assertIn("Bitcoin", motivo)
+
+	def simular_mensal(self, s, item, periodo, mensal, taxa):
+		saida = []
+		s.simular_mensal(item, periodo, mensal, taxa, lambda r, m: saida.append((r, m)))
+		return saida[0]
+
+	def test_mensal_com_preco_constante(self):
+		# Preco parado em 100 o tempo todo: toda compra sai pelo mesmo preco.
+		# 1 ano comeca no meio de um mes (17 de dezembro de 2026 menos 364 dias): o mes cortado
+		# no inicio nao vira compra, so os 12 meses inteiros ate hoje.
+		self.passos("XBTUSD", (None, "100"))
+		s = self.abrir()
+		r, motivo = self.simular_mensal(s, BTC, 365, D(100), D(0))
+		self.assertIsNone(motivo)
+		self.assertEqual(r["compras"], 12)
+		self.assertEqual(r["investido"], D(1200))
+		self.assertEqual(r["preco_medio"], D(100))
+		self.assertEqual(r["preco_venda"], D(100))
+		self.assertEqual(r["resultado"], r["investido"])
+		self.assertEqual(r["pior_queda"], 0)
+		texto = linhas.texto_da_simulacao_mensal(r)
+		self.assertIn("preço médio pago foi de 100,00 dólares", texto)
+		self.assertIn("nunca caiu abaixo", texto)
+
+	def test_linha_simulacao_mensal_campos(self):
+		self.passos("XBTUSD", (None, "100"))
+		s = self.abrir()
+		r, _motivo = self.simular_mensal(s, BTC, 365, D(100), D(0))
+		linha = linhas.LinhaSimulacaoMensal(r)
+		self.assertEqual(linha.nome, "Bitcoin")
+		campos = {c: v for c, _r, v in linha.campos()}
+		self.assertEqual(campos["curta"], linhas.texto_da_simulacao_mensal(r))
+		self.assertEqual(campos["mensal"], "100,00 dólares")
+		self.assertEqual(campos["compras"], "12")
+		self.assertEqual(campos["investido"], "1.200,00 dólares")
+		self.assertEqual(campos["preco_medio"], "100,00 dólares")
+		self.assertEqual(campos["preco_venda"], "100,00 dólares")
+		self.assertEqual(campos["resultado"], "1.200,00 dólares")
+		self.assertIn("nunca caiu abaixo", campos["pior_queda"])
+
+	def test_mensal_moeda_mais_nova_que_o_periodo_conta_o_mes_cortado(self):
+		# A moeda so existe ha 100 dias: o primeiro mes, incompleto, e o unico comeco possivel,
+		# e por isso conta como compra (ao contrario de um periodo que corta uma moeda mais velha).
+		self.passos("XBTUSD", (100, "100"))
+		s = self.abrir()
+		r, motivo = self.simular_mensal(s, BTC, 365, D(100), D(0))
+		self.assertIsNone(motivo)
+		self.assertEqual(r["compras"], 4)  # o mes cortado ha 100 dias, mais 3 meses inteiros
+
+	def test_mensal_sem_par_na_kraken_recusa(self):
+		s = self.abrir()
+		r, motivo = self.simular_mensal(s, cripto("lighter", "LIT", "Lighter"), 365, D(100), D(0))
+		self.assertIsNone(r)
+		self.assertIn("Lighter", motivo)
+
+	def test_mensal_periodo_longo_em_reais_nao_simula(self):
+		s = self.abrir("BRL")
+		r, motivo = self.simular_mensal(s, BTC, srv.per.TUDO, D(100), D(0))
+		self.assertIsNone(r)
+		self.assertIn("Bitcoin", motivo)
 
 
 class Porcentagem(Base):

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><title>Market Tools para NVDA 0.3.1</title></head>
+<head><meta charset="UTF-8"><title>Market Tools para NVDA 1.0.0</title></head>
 <body>
-<h1>Market Tools para NVDA 0.3.1</h1>
+<h1>Market Tools para NVDA 1.0.0</h1>
 <p>Cotações de criptomoedas e moedas pelo teclado. O complemento só informa: não compra, não vende e não recomenda nada.</p>
 
 <h2>Atalhos</h2>
@@ -18,7 +18,7 @@
 <li>Seta para cima e para baixo: troca de moeda.</li>
 <li>Seta para a direita e para a esquerda: outras informações da mesma moeda. Ao trocar de moeda, você continua na mesma informação.</li>
 <li>Espaço: fala o valor deste momento da informação em que você está, com a fonte e o horário.</li>
-<li>Enter, tecla Aplicativos ou Shift+F10: ações, como favoritar, criar alerta, ver o histórico, comparar com outra moeda, copiar e "O que é isto?".</li>
+<li>Enter, tecla Aplicativos ou Shift+F10: ações, como favoritar, criar alerta, ver o histórico, a simulação "E se eu tivesse comprado?", comparar com outra moeda, copiar e "O que é isto?".</li>
 <li>Control+C: copia a linha em que você está, com tudo o que a seta para a direita diz.</li>
 <li>Control+Tab e Control+Shift+Tab: trocam entre Favoritos, Criptos, Moedas e Acompanhamento.</li>
 <li>F5: atualiza tudo agora.</li>
@@ -56,8 +56,16 @@
 </ul>
 
 <h2>Histórico</h2>
-<p>Aperte Enter na moeda e escolha "Ver histórico". Ele abre em 7 dias. Com Shift+Tab você chega ao campo Período: 7 dias, 30 dias, 90 dias ou 1 ano. Em 7 e 30 dias há uma linha por dia; em 90 dias, por semana; em 1 ano, por mês. A primeira linha é um resumo. A seta para a direita diz abertura, máxima, mínima e volume.</p>
-<p>As semanas e os meses seguem os dias da Kraken, no horário mundial, UTC. Moedas que a Kraken não tem só têm o histórico de 7 dias.</p>
+<p>Aperte Enter na moeda e escolha "Ver histórico". Ele abre em 7 dias. Com Shift+Tab você chega ao campo Período: 7 dias, 30 dias, 90 dias, 1 ano, 2 anos, 5 anos ou todo o histórico disponível. Em 7 e 30 dias há uma linha por dia; em 90 dias, por semana; em 1 ano e 2 anos, por mês; em 5 anos, por trimestre; em todo o histórico, por ano. A primeira linha é um resumo. A seta para a direita diz abertura, máxima, mínima e volume.</p>
+<p>As semanas, os meses, os trimestres e os anos seguem os dias da Kraken, no horário mundial, UTC. Moedas que a Kraken não tem só têm o histórico de 7 dias. Em reais, o histórico vai só até 1 ano: 2 anos, 5 anos e tudo precisam de um câmbio que a Frankfurter não cobre por tanto tempo.</p>
+<p>Para salvar o período da tela como um arquivo CSV, que abre numa planilha como o Excel, aperte Tab até o botão "Exportar como CSV" e escolha a pasta. O arquivo tem data, abertura, máxima, mínima, preço de fechamento e volume, com "Market Data: Kraken" no fim. Só o histórico que vem da Kraken pode ser exportado. O arquivo é para o seu uso pessoal: não republique.</p>
+
+<h2>E se eu tivesse comprado?</h2>
+<p>Só para uma moeda com par conferido na Kraken. Aperte Enter na moeda e escolha "E se eu tivesse comprado?". Digite quanto você teria investido, escolha desde quando (os mesmos períodos do histórico) e, se quiser, uma taxa de 0% até menos de 100%, descontada na compra e na venda. O resultado diz quanto você teria investido, quanto teria hoje, o ganho ou a perda em porcentagem e em valor, e a pior queda no caminho. É uma simulação com preços reais do passado: não prevê o futuro e não inclui impostos.</p>
+<p>Aperte Enter na moeda e escolha "Simular compras mensais" para a mesma simulação, mas comprando um valor fixo no primeiro dia de cada mês, em vez de uma vez só. Só funciona em 90 dias, 1 ano, 2 anos, 5 anos ou todo o histórico disponível, porque num período mais curto não cabe mais de uma compra. O resultado também diz o preço médio pago.</p>
+
+<h2>Carteira de treino</h2>
+<p>Vá para a aba Carteira. Na primeira vez, digite um saldo inicial. Aperte "Comprar" para escolher uma moeda com par confirmado na Kraken e quanto gastar; a tela mostra o preço de compra de agora, a taxa e quanto você receberia, antes de confirmar. Numa moeda que você já tem, aperte Enter e escolha "Vender" para vender tudo ou uma parte, com o mesmo resumo antes de confirmar. Comprar e vender sempre usam um preço da Kraken ao vivo, nunca um guardado. O preço e a data da compra ficam salvos; o valor de agora é pedido de novo a cada vez. Esses preços valem para quantias pequenas: uma compra grande de verdade sairia mais cara. Aperte "Recomeçar" para apagar a carteira inteira e começar de novo com outro saldo. É uma simulação com dinheiro fictício: nunca se liga a uma corretora.</p>
 
 <h2>Comparar duas moedas</h2>
 <p>Aperte Enter na moeda e escolha "Comparar com". Busque a segunda moeda pelo nome ou pela sigla; os favoritos vêm primeiro. O resultado é uma lista com uma informação por linha, com as duas moedas, e quanto uma vale na outra. Se faltar algum dado, a linha diz de qual moeda. O complemento não diz qual é melhor.</p>
@@ -103,6 +111,7 @@
 <li>As preferências: moeda padrão, intervalo de atualização, avisos, som e informações das listas.</li>
 <li>Os favoritos: nome, sigla, identificador e pares na Kraken de cada moeda.</li>
 <li>Os alertas e os 100 últimos que dispararam: moeda, alvo, preço de partida, preço atingido e horários.</li>
+<li>A carteira de treino: saldo, cada moeda comprada, quantidade, preço médio pago e data da compra.</li>
 <li>Os últimos preços dos seus favoritos na Kraken e o último câmbio da Frankfurter. Os preços da CoinGecko ficam só na memória.</li>
 <li>A chave da CoinGecko, se você usar uma. Ela fica sem criptografia.</li>
 </ul>
@@ -110,7 +119,7 @@
 <h3>Quem recebe pedidos</h3>
 <p>O complemento consulta estes serviços diretamente, com conexão criptografada (HTTPS). Cada um vê o seu endereço IP, que pode mostrar a sua localização aproximada, o horário do pedido e o nome e a versão do complemento. E recebe também:</p>
 <ul>
-<li>Kraken: os pares das moedas dos seus favoritos, dos seus alertas e das listas que você abre.</li>
+<li>Kraken: os pares das moedas dos seus favoritos, dos seus alertas, da carteira de treino e das listas que você abre.</li>
 <li>CoinGecko: a moeda padrão, as moedas consultadas, o texto que você procura em todas as moedas e, se você usar, a sua chave. <a href="https://www.coingecko.com/en/privacy">Política de privacidade da CoinGecko, em inglês</a>.</li>
 <li>Frankfurter: sempre a mesma lista de moedas e, para os históricos, uma data inicial.</li>
 <li>Banco Central do Brasil: uma moeda e uma data.</li>
@@ -118,6 +127,7 @@
 <p>Cada serviço trata esses dados conforme a própria política. Com a janela fechada, só há pedidos quando você usa o atalho que fala os favoritos ou quando existe um alerta ativo. Os alertas começam a funcionar junto com o NVDA.</p>
 <h3>O log do NVDA e a área de transferência</h3>
 <p>Se uma fonte falhar, o log do NVDA, no seu computador, registra o endereço consultado, que pode ter moedas ou o texto que você procurou, mas nunca a chave. O log também pode ter o seu nome de usuário do Windows e coisas de outros programas: revise antes de enviar a alguém. Um texto só vai para a área de transferência quando você pede para copiar.</p>
+<p>Um arquivo CSV do histórico só é criado quando você pede para exportar, na pasta que você escolher. Ele fica fora da pasta marketTools: para apagar, exclua você mesmo o arquivo.</p>
 
 <h2>Termos de uso e aviso de responsabilidade</h2>
 <p>Ao usar o Market Tools, você aceita estes termos. Se não concordar, não use.</p>
@@ -130,6 +140,6 @@
 <p>Estes termos tratam das informações e dos serviços de dados. Eles não limitam os direitos que a licença GPL dá a você sobre o código do programa.</p>
 
 <h2>Relatar problemas</h2>
-<p>Esta é uma versão de teste. Relate problemas em <a href="https://github.com/Guilhermeirm/nvda-market-tools/issues">Issues, no GitHub</a>, com a versão do NVDA, os passos, o que você ouviu e o que esperava. Nunca envie a sua chave nem o arquivo dados.json.</p>
+<p>Relate problemas em <a href="https://github.com/Guilhermeirm/nvda-market-tools/issues">Issues, no GitHub</a>, com a versão do NVDA, os passos, o que você ouviu e o que esperava. Nunca envie a sua chave nem o arquivo dados.json.</p>
 </body>
 </html>

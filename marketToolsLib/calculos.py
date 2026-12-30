@@ -131,6 +131,51 @@ def primeiro_do_mes(dia):
 	return dia.replace(day=1)
 
 
+def primeiro_do_trimestre(dia):
+	return dia.replace(month=(dia.month - 1) // 3 * 3 + 1, day=1)
+
+
+def primeiro_do_ano(dia):
+	return dia.replace(month=1, day=1)
+
+
+def pior_queda(dias):
+	"""Maior queda de um pico para um vale seguinte, em %: sempre <= 0, e 0 se o preco so
+	subiu. `dias` vem de por_dia() ou agrupar(), do mais novo para o mais antigo."""
+	if not dias:
+		return None
+	ordenados = list(reversed(dias))  # do mais antigo para o mais novo
+	pico, queda = ordenados[0]["maxima"], 0
+	for d in ordenados:
+		pico = max(pico, d["maxima"])
+		queda = min(queda, variacao(d["minima"], pico))
+	return queda
+
+
+def preco_em(velas, quando):
+	"""Abertura da vela vigente em `quando` (unix), ou None se nao tiver vela ate la. `velas`
+	vem de fontes.Kraken.velas(), ja ordenadas por inicio."""
+	anteriores = [v for v in velas if v[0] <= quando]
+	return anteriores[-1][1] if anteriores else None
+
+
+def resultado_de_compra(investido, preco_compra, preco_venda, taxa):
+	"""Quanto sobraria comprando com `investido` e vendendo tudo, com `taxa` (fracao de 0 a 1)
+	descontada na compra e na venda."""
+	quantidade = investido * (1 - taxa) / preco_compra
+	return quantidade * preco_venda * (1 - taxa)
+
+
+def resultado_de_compras_mensais(mensal, dias, preco_venda, taxa):
+	"""Uma compra de `mensal` no primeiro dia de cada mes ja agrupado, pela abertura de cada
+	um, com `taxa` (fracao de 0 a 1) descontada em cada compra e na venda final.
+	(investido no total, preco medio pago, resultado vendendo tudo agora)."""
+	quantidade = sum(mensal * (1 - taxa) / d["abertura"] for d in dias)
+	investido = mensal * len(dias)
+	preco_medio = investido / quantidade if quantidade else None
+	return investido, preco_medio, quantidade * preco_venda * (1 - taxa)
+
+
 def agrupar(dias, comeco_do_grupo, hoje, tipo):
 	"""Junta dias [(data, abertura, maxima, minima, fechamento, volume)] por semana ou por mes,
 	do mais novo para o mais antigo. Guarda em que dia foram a maxima e a minima."""

@@ -119,6 +119,76 @@ msgstr "sobre las {hora}"
 msgid "at {hora}"
 msgstr "a las {hora}"
 
+msgid "Create the wallet first, with an initial balance."
+msgstr "Crea la cartera primero, con un saldo inicial."
+
+msgid "This wallet was created in another currency. Change the default currency back, in the NVDA settings, Market Tools category, or start over."
+msgstr "Esta cartera fue creada en otra moneda. Vuelve a la moneda predeterminada en la configuración de NVDA, categoría Market Tools, o reinicia."
+
+msgid "{nome} cannot be bought. This only works with coins that have a verified pair on Kraken."
+msgstr "{nome} no se puede comprar. Esto solo funciona con monedas que tienen un par confirmado en Kraken."
+
+msgid "You do not have {saldo} in your balance."
+msgstr "No tienes {saldo} en el saldo."
+
+msgid "You do not have this coin in your wallet anymore."
+msgstr "Ya no tienes esta moneda en la cartera."
+
+msgid "Type a quantity greater than zero, up to how much you have, {quantidade} {sigla}."
+msgstr "Escribe una cantidad mayor que cero, hasta lo que tienes, {quantidade} {sigla}."
+
+msgid "There is no history to export yet."
+msgstr "Todavía no hay historial para exportar."
+
+msgid "Only the history that comes from Kraken can be exported."
+msgstr "Solo se puede exportar el historial que viene de Kraken."
+
+msgid "There is no history to export in this period."
+msgstr "No hay historial para exportar en este periodo."
+
+#. column titles of the exported file
+msgid "date"
+msgstr "fecha"
+
+#. column titles of the exported file
+msgid "open"
+msgstr "apertura"
+
+#. column titles of the exported file
+msgid "high"
+msgstr "máximo"
+
+#. column titles of the exported file
+msgid "low"
+msgstr "mínimo"
+
+#. column titles of the exported file
+msgid "closing price"
+msgstr "precio de cierre"
+
+#. column titles of the exported file
+msgid "volume on Kraken"
+msgstr "volumen en Kraken"
+
+#. a note in the exported file. {moeda} is a code such as EUR
+msgid "History: {nome}"
+msgstr "Historial: {nome}"
+
+msgid "Values in {moeda}"
+msgstr "Valores en {moeda}"
+
+msgid "Each line covers a period that starts on its date"
+msgstr "Cada línea cubre un periodo que empieza en su fecha"
+
+msgid "The first line has not ended yet: its closing price is the latest price"
+msgstr "La primera línea todavía no ha terminado: su cierre es el precio más reciente"
+
+msgid "Values converted with the exchange rate of each moment"
+msgstr "Valores convertidos con el tipo de cambio de cada momento"
+
+msgid "Reference exchange rates: Frankfurter. https://frankfurter.dev"
+msgstr "Cambio de referencia: Frankfurter. https://frankfurter.dev"
+
 msgid "price and 24 hours"
 msgstr "precio y 24 horas"
 
@@ -257,6 +327,48 @@ msgstr "1 {moeda} vale"
 msgid "official rate from the Central Bank of Brazil"
 msgstr "valor oficial del Banco Central de Brasil"
 
+msgid "Cash balance"
+msgstr "Saldo en efectivo"
+
+msgid "{valor} more than what you paid"
+msgstr "{valor} más de lo que pagaste"
+
+msgid "{valor} less than what you paid"
+msgstr "{valor} menos de lo que pagaste"
+
+msgid "{quantidade}, bought for {custo}, worth {valor} now, {ganho}"
+msgstr "{quantidade}, comprado por {custo}, vale {valor} ahora, {ganho}"
+
+msgid "quantity"
+msgstr "cantidad"
+
+msgid "total paid"
+msgstr "total pagado"
+
+msgid "average price paid"
+msgstr "precio medio pagado"
+
+msgid "worth now"
+msgstr "vale ahora"
+
+msgid "gain or loss"
+msgstr "ganancia o pérdida"
+
+msgid "bought at"
+msgstr "comprada el"
+
+msgid "Bought {quantidade} {sigla} of {nome}, for {total}, at {preco} each."
+msgstr "Compraste {quantidade} {sigla} de {nome}, por {total}, a {preco} cada una."
+
+msgid "a gain of {valor}"
+msgstr "una ganancia de {valor}"
+
+msgid "a loss of {valor}"
+msgstr "una pérdida de {valor}"
+
+msgid "Sold {quantidade} {sigla} of {nome}, for {total}, at {preco} each: {diferenca}."
+msgstr "Vendiste {quantidade} {sigla} de {nome}, por {total}, a {preco} cada una: {diferenca}."
+
 #. a week in the 90-day history. Example: "December 7 to December 13"
 msgid "{inicio} to {fim}"
 msgstr "{inicio} a {fim}"
@@ -269,6 +381,18 @@ msgstr "{mes}, hasta ahora"
 
 msgid "{mes}, from {data}"
 msgstr "{mes}, desde el {data}"
+
+msgid "{trimestre}, until now"
+msgstr "{trimestre}, hasta ahora"
+
+msgid "{trimestre}, from {data}"
+msgstr "{trimestre}, desde el {data}"
+
+msgid "{ano}, until now"
+msgstr "{ano}, hasta ahora"
+
+msgid "{ano}, from {data}"
+msgstr "{ano}, desde el {data}"
 
 msgid "today, {data}"
 msgstr "hoy, {data}"
@@ -284,6 +408,18 @@ msgstr "ahora {preco}, {variacao} desde el comienzo del mes"
 
 msgid "closed at {preco}, {variacao} on the month"
 msgstr "cerró en {preco}, {variacao} en el mes"
+
+msgid "now {preco}, {variacao} since the start of the quarter"
+msgstr "ahora {preco}, {variacao} desde el comienzo del trimestre"
+
+msgid "closed at {preco}, {variacao} on the quarter"
+msgstr "cerró en {preco}, {variacao} en el trimestre"
+
+msgid "now {preco}, {variacao} since the start of the year"
+msgstr "ahora {preco}, {variacao} desde el comienzo del año"
+
+msgid "closed at {preco}, {variacao} on the year"
+msgstr "cerró en {preco}, {variacao} en el año"
 
 msgid "now {preco}, {variacao} since the start of the day"
 msgstr "ahora {preco}, {variacao} desde el comienzo del día"
@@ -301,26 +437,14 @@ msgstr "{preco}, el {data}"
 msgid "approximate open"
 msgstr "apertura aproximada"
 
-msgid "open"
-msgstr "apertura"
-
 msgid "approximate high"
 msgstr "máximo aproximado"
-
-msgid "high"
-msgstr "máximo"
 
 msgid "approximate low"
 msgstr "mínimo aproximado"
 
-msgid "low"
-msgstr "mínimo"
-
 msgid "volume"
 msgstr "volumen"
-
-msgid "volume on Kraken"
-msgstr "volumen en Kraken"
 
 msgid "nothing, the price is already at the target"
 msgstr "nada, el precio ya está en el objetivo"
@@ -389,6 +513,15 @@ msgstr "90 días"
 msgid "1 year"
 msgstr "1 año"
 
+msgid "2 years"
+msgstr "2 años"
+
+msgid "5 years"
+msgstr "5 años"
+
+msgid "all available history"
+msgstr "todo el historial disponible"
+
 msgid "price"
 msgstr "precio"
 
@@ -429,11 +562,89 @@ msgstr "El más bajo fue {preco}, el {data}"
 msgid "Open, high and low are approximate, because CoinGecko reports only one price per hour; the volume for each day is not available"
 msgstr "La apertura, el máximo y el mínimo son aproximados, porque CoinGecko informa solo de un precio por hora; el volumen de cada día no está disponible"
 
-msgid "Values converted with the exchange rate of each moment"
-msgstr "Valores convertidos con el tipo de cambio de cada momento"
-
 msgid "Source: {fonte}"
 msgstr "Fuente: {fonte}"
+
+msgid "{valor} more than you invested"
+msgstr "{valor} más de lo que invirtió"
+
+msgid "{valor} less than you invested"
+msgstr "{valor} menos de lo que invirtió"
+
+msgid "That is {diferenca}, {variacao}"
+msgstr "Eso es {diferenca}, {variacao}"
+
+msgid "The worst drop along the way was {queda}%"
+msgstr "La mayor caída en el camino fue del {queda}%"
+
+msgid "The price never dropped below what you would have paid"
+msgstr "El precio nunca cayó por debajo de lo que habría pagado"
+
+msgid "Simulation with {nome}'s real past prices. It does not predict the future and does not include taxes"
+msgstr "Simulación con los precios reales pasados de {nome}. No predice el futuro ni incluye impuestos"
+
+msgid "If you had invested {investido} on {data} and sold everything now, you would have {resultado}"
+msgstr "Si hubiera invertido {investido} el {data} y vendido todo ahora, tendría {resultado}"
+
+msgid "Simulation with {nome}'s real past prices, investing {mensal} on the first day of each month since {data}, in {compras} purchases. It does not predict the future and does not include taxes"
+msgstr "Simulación con los precios reales pasados de {nome}, invirtiendo {mensal} el primer día de cada mes desde {data}, en {compras} compras. No predice el futuro ni incluye impuestos"
+
+msgid "You would have invested {investido} in total and, selling everything now, you would have {resultado}"
+msgstr "Habrías invertido {investido} en total y, vendiendo todo ahora, tendrías {resultado}"
+
+msgid "The average price paid was {preco}"
+msgstr "El precio medio pagado fue de {preco}"
+
+msgid "amount invested"
+msgstr "importe invertido"
+
+msgid "purchase date"
+msgstr "fecha de compra"
+
+msgid "price then"
+msgstr "precio en la fecha"
+
+msgid "price now"
+msgstr "precio de ahora"
+
+msgid "would be worth now"
+msgstr "valdría ahora"
+
+msgid "worst drop"
+msgstr "peor caída"
+
+msgid "monthly amount"
+msgstr "importe mensual"
+
+msgid "number of purchases"
+msgstr "número de compras"
+
+msgid "first purchase date"
+msgstr "fecha de la primera compra"
+
+msgid "{valor} more than a single purchase on {data} would be worth now"
+msgstr "{valor} más de lo que valdría una compra única el {data}"
+
+msgid "{valor} less than a single purchase on {data} would be worth now"
+msgstr "{valor} menos de lo que valdría una compra única el {data}"
+
+msgid "That is {diferenca}"
+msgstr "Eso es {diferenca}"
+
+msgid "Comparing with {nome}'s real past prices. It does not predict the future and does not include taxes"
+msgstr "Comparando con los precios reales y pasados de {nome}. No predice el futuro y no incluye comisiones"
+
+msgid "If you had invested the same {custo}, all at once, on {data}, at {preco} each, you would have {resultado} now"
+msgstr "Si hubiera invertido los mismos {custo}, de una sola vez, el {data}, a {preco} cada una, tendría {resultado} ahora"
+
+msgid "Buying little by little, your real position is worth {valor} now"
+msgstr "Comprando poco a poco, su posición real vale {valor} ahora"
+
+msgid "worth now, as a single purchase"
+msgstr "valdría ahora, en una compra única"
+
+msgid "difference"
+msgstr "diferencia"
 
 msgid "No favorites yet. Open Market Tools and press Enter on a coin to add it."
 msgstr "Todavía no hay favoritos. Abre Market Tools y pulsa Intro en una moneda para añadirla."
@@ -619,6 +830,10 @@ msgstr "{hora} del {data}"
 msgid "{mes} {ano}"
 msgstr "{mes} de {ano}"
 
+#. a quarter in the 5-year history, for example "January to March 2026"
+msgid "{inicio} to {fim} {ano}"
+msgstr "{inicio} a {fim} de {ano}"
+
 msgid "&Default currency for prices:"
 msgstr "&Moneda predeterminada de los precios:"
 
@@ -679,6 +894,18 @@ msgstr "Volvió la conexión. Las alertas funcionan de nuevo."
 msgid "{fonte} is answering again."
 msgstr "{fonte} vuelve a responder."
 
+msgid "Regular currencies cannot be simulated. This only works with cryptocurrencies."
+msgstr "Las monedas comunes no aceptan esta simulación. Solo funciona con criptomonedas."
+
+msgid "{nome} cannot be simulated. This only works with coins that have a verified pair on Kraken."
+msgstr "{nome} no acepta esta simulación. Solo funciona con monedas que tienen un par verificado en Kraken."
+
+msgid "There is not enough Kraken history for {nome} in this period."
+msgstr "No hay suficiente historial de Kraken para {nome} en este período."
+
+msgid "I do not have the Kraken price from that date anymore."
+msgstr "Ya no tengo el precio de Kraken de esa fecha."
+
 msgid "Copied"
 msgstr "Copiado"
 
@@ -730,21 +957,27 @@ msgstr "Cancelar"
 msgid "Defaults restored"
 msgstr "Valores predeterminados restaurados"
 
-#. title of the history window
-msgid "History: {nome}"
-msgstr "Historial: {nome}"
-
 msgid "&Period:"
 msgstr "&Periodo:"
 
 msgid "History"
 msgstr "Historial"
 
+msgid "&Export as CSV..."
+msgstr "&Exportar como CSV..."
+
 msgid "Checking the history"
 msgstr "Consultando el historial"
 
-msgid "Compare {nome} with"
-msgstr "Comparar {nome} con"
+#. title of the window that asks where to save the history
+msgid "Export history"
+msgstr "Exportar historial"
+
+msgid "Could not save the file. Choose another folder, or close the file if it is open in another program."
+msgstr "No se pudo guardar el archivo. Elige otra carpeta o cierra el archivo, si está abierto en otro programa."
+
+msgid "History saved in {arquivo}"
+msgstr "Historial guardado en {arquivo}"
 
 msgid "favorite"
 msgstr "favorito"
@@ -819,6 +1052,57 @@ msgstr "&Porcentaje desde el precio actual:"
 msgid "&Value, in {moeda}:"
 msgstr "&Valor, en {moeda}:"
 
+msgid "How &long ago:"
+msgstr "&Desde cuándo:"
+
+msgid "&Fee, in percent:"
+msgstr "C&omisión, en porcentaje:"
+
+msgid "&Simulate"
+msgstr "&Simular"
+
+msgid "Type a fee of 0% or more, below 100%, for example 0 or 1.5."
+msgstr "Escriba una comisión de 0% o más, menor que 100%, por ejemplo 0 o 1,5."
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "&Starting balance, in {moeda}:"
+msgstr "&Saldo inicial, en {moeda}:"
+
+msgid "Buy: {nome}"
+msgstr "Comprar: {nome}"
+
+msgid "Buy price now:"
+msgstr "Precio de compra ahora:"
+
+msgid "&How much to spend, in {moeda}:"
+msgstr "&Importe a gastar, en {moeda}:"
+
+msgid "You would get approximately:"
+msgstr "Recibirías aproximadamente:"
+
+msgid "&Buy"
+msgstr "&Comprar"
+
+msgid "Sell: {nome}"
+msgstr "Vender: {nome}"
+
+msgid "Sell price now:"
+msgstr "Precio de venta ahora:"
+
+msgid "You have {quantidade} {sigla}."
+msgstr "Tienes {quantidade} {sigla}."
+
+msgid "Sell &all of it"
+msgstr "Vender &todo"
+
+msgid "&Quantity to sell, in {sigla}:"
+msgstr "&Cantidad a vender, en {sigla}:"
+
+msgid "&Sell"
+msgstr "&Vender"
+
 msgid "In which currency do you want to hear prices? You can change it later in the NVDA settings, Market Tools category."
 msgstr "¿En qué moneda quieres oír los precios? Puedes cambiarla después en las opciones de NVDA, categoría Market Tools."
 
@@ -885,8 +1169,20 @@ msgstr "&Pausar todas"
 msgid "C&lear history"
 msgstr "&Vaciar historial"
 
+msgid "Wallet"
+msgstr "Cartera"
+
+msgid "&Buy..."
+msgstr "Co&mprar..."
+
+msgid "&Start over..."
+msgstr "&Reiniciar..."
+
 msgid "No alerts. In Favorites or Crypto, press Enter on a coin and choose Create alert."
 msgstr "Ninguna alerta. En Favoritos o en Criptos, pulsa Intro en una moneda y elige Crear alerta."
+
+msgid "No wallet yet. Press the Buy button to create one, with an initial balance."
+msgstr "Todavía no hay cartera. Pulsa el botón Comprar para crear una, con un saldo inicial."
 
 msgid "&Resume all"
 msgstr "&Reanudar todas"
@@ -933,6 +1229,12 @@ msgstr "Actualizando"
 msgid "Updated"
 msgstr "Actualizado"
 
+msgid "&Sell..."
+msgstr "&Vender..."
+
+msgid "&Compare with a single purchase"
+msgstr "&Comparar con una compra única"
+
 msgid "&Resume"
 msgstr "&Reanudar"
 
@@ -965,6 +1267,12 @@ msgstr "Crear a&lerta"
 
 msgid "View &history"
 msgstr "Ver &historial"
+
+msgid "What if I had &bought?"
+msgstr "¿&Y si hubiera comprado?"
+
+msgid "Simulate &monthly purchases"
+msgstr "&Simular compras mensuales"
 
 msgid "Co&mpare with..."
 msgstr "Co&mparar con..."
@@ -1049,6 +1357,51 @@ msgstr "{nome}, en 7 días: {valor}"
 
 msgid "There is no other coin to compare yet. Wait for the Crypto list to load, or add another favorite."
 msgstr "Todavía no hay otra moneda para comparar. Espera a que cargue la lista Criptos o añade otro favorito."
+
+msgid "Compare {nome} with"
+msgstr "Comparar {nome} con"
+
+msgid "What if I had bought? {nome}"
+msgstr "¿Y si hubiera comprado? {nome}"
+
+msgid "&How much would you have invested, in {moeda}:"
+msgstr "&Cuánto habría invertido, en {moeda}:"
+
+msgid "Monthly purchases: {nome}"
+msgstr "Compras mensuales: {nome}"
+
+msgid "&Monthly amount, in {moeda}:"
+msgstr "&Monto mensual, en {moeda}:"
+
+msgid "Create wallet"
+msgstr "Crear cartera"
+
+msgid "Wallet created"
+msgstr "Cartera creada"
+
+msgid "There is no wallet yet."
+msgstr "Todavía no hay cartera."
+
+msgid "Start over"
+msgstr "Reiniciar"
+
+msgid "Delete the whole wallet and start over with a new initial balance? This cannot be undone."
+msgstr "¿Borrar toda la cartera y empezar de nuevo con otro saldo inicial? Esto no se puede deshacer."
+
+msgid "&Start over"
+msgstr "&Reiniciar"
+
+msgid "Wallet reset"
+msgstr "Cartera reiniciada"
+
+msgid "There is no coin with a verified Kraken pair to buy yet. Wait for the Crypto list to load, or add one to favorites."
+msgstr "Todavía no hay ninguna moneda con par confirmado en Kraken para comprar. Espera a que cargue la lista de Criptomonedas, o añade una a favoritos."
+
+msgid "Buy"
+msgstr "Comprar"
+
+msgid "Compare with a single purchase: {nome}"
+msgstr "Comparar con una compra única: {nome}"
 
 msgid "This is a stablecoin: it was made to always be worth about 1 dollar. People use it to keep or send value without the ups and downs of Bitcoin. The risk is that the company or system behind it fails and it stops being worth 1 dollar."
 msgstr "Es una moneda estable, o stablecoin: se creó para valer siempre cerca de 1 dólar. Sirve para guardar o enviar valor sin las subidas y bajadas de Bitcoin. El riesgo es que falle la empresa o el sistema que hay detrás y deje de valer 1 dólar."
@@ -1341,9 +1694,6 @@ msgstr "Otros términos:"
 msgid "Cryptocurrencies can lose a lot of value in a short time. This text explains; it does not recommend buying or selling."
 msgstr "Las criptomonedas pueden perder mucho valor en poco tiempo. Este texto explica, no recomienda comprar ni vender."
 
-msgid "Reference exchange rates: Frankfurter. https://frankfurter.dev"
-msgstr "Cambio de referencia: Frankfurter. https://frankfurter.dev"
-
 msgid "Official rate for the Brazilian real: Central Bank of Brazil, PTAX, ODbL license."
 msgstr "Valor oficial del real: Banco Central de Brasil, PTAX, licencia ODbL."
 
@@ -1380,8 +1730,8 @@ msgstr "Estos términos tratan de la información y de los servicios de datos. N
 msgid "Privacy"
 msgstr "Privacidad"
 
-msgid "The add-on has no server and no account, and the author receives no data from you. Each source you use sees your IP address, as any website does, and what was requested from it. The settings, favorites and alerts stay on your computer. The details are in the manual."
-msgstr "El complemento no tiene servidor ni cuenta, y el autor no recibe ningún dato tuyo. Cada fuente consultada ve tu dirección IP, como cualquier sitio web, y lo que se le pidió. Las opciones, los favoritos y las alertas se quedan en tu ordenador. Los detalles están en el manual."
+msgid "The add-on has no server and no account, and the author receives no data from you. Each source you use sees your IP address, as any website does, and what was requested from it. The settings, favorites, alerts and training wallet stay on your computer. The details are in the manual."
+msgstr "El complemento no tiene servidor ni cuenta, y el autor no recibe ningún dato tuyo. Cada fuente consultada ve tu dirección IP, como cualquier sitio web, y lo que se le pidió. Las opciones, los favoritos, las alertas y la cartera de entrenamiento se quedan en tu ordenador. Los detalles están en el manual."
 
 #. item in the NVDA Tools menu
 msgid "Market Tools..."

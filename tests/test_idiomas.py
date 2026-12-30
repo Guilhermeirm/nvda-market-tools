@@ -137,7 +137,7 @@ class Catalogos(unittest.TestCase):
 			["&Notify me when the price:", "Alert &type:", "&Value, in {moeda}:", "Notify me &again if it happens again", "&Save"],
 			["&Notify me when the price:", "Alert &type:", "&Value, in {moeda}:", "Notify me &again if it happens again", "&Create"],
 			["&Notify me when the price:", "Alert &type:", "&Percentage from the current price:", "Notify me &again if it happens again",
-			"&Create"], ["&Search by name or symbol:", "C&oins:", "&Compare"], ["&Period:", "&Close"], ["Copy &all", "&Close"],
+			"&Create"], ["&Search by name or symbol:", "C&oins:", "&Compare"], ["&Period:", "&Export as CSV...", "&Close"], ["Copy &all", "&Close"],
 			["&Default currency for prices:", "&Update Kraken prices and check alerts every how many seconds:",
 			"&Speak when the focused coin changes", "Minimum &change to speak:", "&Play a short sound when an alert goes off",
 			"&Information in the lists...", "CoinGecko free &key, optional (paste it with Control+V instead of typing):"]]

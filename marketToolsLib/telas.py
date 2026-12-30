@@ -4,7 +4,9 @@
 import addonHandler
 addonHandler.initTranslation()
 
+import os
 import unicodedata
+from decimal import Decimal
 
 import api
 import ui
@@ -12,6 +14,7 @@ import wx
 
 from . import alertas as ale
 from . import calculos as calc
+from . import exportar as exp
 from . import fontes as fon
 from . import informacoes as inf
 from . import linhas as lin
@@ -445,14 +448,21 @@ class HistoricoDialog(_DialogoComLista):
 		# Translators: title of the history window
 		super().__init__(pai, _("History: {nome}").format(nome=nome))
 		self._s, self._item, self._nome, self._moeda, self._pedido = servico, item, nome, moeda, None
+		self._h = historico  # o que esta na lista agora, ou None
 		caixa = wx.BoxSizer(wx.VERTICAL)
 		self.c_periodo = self._rotulado(caixa, _("&Period:"), lambda: wx.Choice(self,
 			choices=[lin.NOMES_DOS_PERIODOS[p] for p in per.PERIODOS]))
 		self.c_periodo.SetSelection(per.PERIODOS.index(historico["periodo"]))
 		self.c_periodo.Bind(wx.EVT_CHOICE, lambda e: self._trocar())
 		self.lista = self._rotulado(caixa, _("History"), lambda: ListaLateral(self, self._linhas(historico)), 1)
-		# Sem "Copiar tudo": a Kraken pede consulta previa para exportar dados. Control+C copia uma linha.
-		caixa.Add(wx.Button(self, wx.ID_CANCEL, _("&Close")), 0, wx.ALIGN_CENTER | wx.BOTTOM, 8)
+		# Sem "Copiar tudo": a Kraken autorizou salvar em CSV, mas nao falou da area de
+		# transferencia. Control+C copia uma linha.
+		botoes = wx.BoxSizer(wx.HORIZONTAL)
+		self.b_exportar = wx.Button(self, label=_("&Export as CSV..."))
+		self.b_exportar.Bind(wx.EVT_BUTTON, lambda e: self._exportar())
+		botoes.Add(self.b_exportar, 0, wx.RIGHT, 8)
+		botoes.Add(wx.Button(self, wx.ID_CANCEL, _("&Close")))
+		caixa.Add(botoes, 0, wx.ALIGN_CENTER | wx.BOTTOM, 8)
 		self.SetSizerAndFit(caixa)
 		self.lista.SetFocus()
 
@@ -463,12 +473,14 @@ class HistoricoDialog(_DialogoComLista):
 	def _trocar(self):
 		"""Outro periodo. Enquanto a resposta nao vem, a lista antiga nao pode passar por ela."""
 		periodo = per.PERIODOS[self.c_periodo.GetSelection()]
+		self._h = None  # nem exportar o periodo antigo com o nome do novo
 		self._pedido = pedido = object()  # quem desce rapido pelas opcoes so ouve a ultima
 		self.lista.definir([lin.LinhaTexto(_("Checking the history"))])
 
 		def fim(h, erro, fonte):
 			if not self or self.IsBeingDeleted() or self._pedido is not pedido or self._moeda != self._s.moeda:
 				return
+			self._h = None if erro else h
 			linhas = [lin.LinhaTexto(mensagem_de_erro(fonte, erro))] if erro else self._linhas(h)
 			self.lista.campo = "curta"
 			self.lista.definir(linhas)
@@ -476,12 +488,38 @@ class HistoricoDialog(_DialogoComLista):
 				falar_depois(linhas[0].nome)
 		self._s.historico(self._item, periodo, fim)
 
+	def _exportar(self):
+		"""Salva o periodo que esta na lista. O botao nunca fica desativado, porque assim sumiria
+		do Tab sem explicacao: quando nao da, ele diz por que."""
+		h = self._h
+		motivo = exp.motivo_para_nao_exportar(h)
+		if motivo:
+			ui.message(motivo)
+			return
+		# Translators: title of the window that asks where to save the history
+		d = wx.FileDialog(self, _("Export history"), wx.StandardPaths.Get().GetDocumentsDir(),
+			exp.nome_do_arquivo(self._item["sigla"], h, self._moeda), "CSV (*.csv)|*.csv",
+			wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT)
+		try:
+			caminho = d.GetPath() if d.ShowModal() == wx.ID_OK else ""
+		finally:
+			d.Destroy()
+		if not caminho:
+			return
+		try:
+			exp.gravar(caminho, exp.texto(self._nome, h, self._moeda))
+		except OSError:
+			falar_depois(_("Could not save the file. Choose another folder, or close the file if it is open in another program."))
+		else:
+			falar_depois(_("History saved in {arquivo}").format(arquivo=os.path.basename(caminho)))
+
 
 class EscolherMoedaDialog(wx.Dialog):
-	"""A segunda moeda da comparacao: busca e lista, com os favoritos primeiro."""
+	"""Busca e lista de moedas, com os favoritos marcados. Usada pela comparacao e pela compra
+	na carteira de treino."""
 
-	def __init__(self, pai, nome, itens, favoritos):
-		super().__init__(pai, title=_("Compare {nome} with").format(nome=nome))
+	def __init__(self, pai, titulo, itens, favoritos, rotulo_ok=None):
+		super().__init__(pai, title=titulo)
 		self._todos = [(i, "%s, %s%s" % (moedas.nome_falavel(i["nome"], i["sigla"], i["id"]), i["sigla"],
 			", " + _("favorite") if i["id"] in favoritos else "")) for i in itens]
 		caixa = wx.BoxSizer(wx.VERTICAL)
@@ -492,7 +530,7 @@ class EscolherMoedaDialog(wx.Dialog):
 		self.l_moedas = wx.ListBox(self, size=(420, 260))
 		caixa.Add(self.l_moedas, 1, wx.EXPAND | wx.ALL, 8)
 		botoes = wx.StdDialogButtonSizer()
-		self.b_ok = wx.Button(self, wx.ID_OK, _("&Compare"))
+		self.b_ok = wx.Button(self, wx.ID_OK, rotulo_ok or _("&Compare"))
 		self.b_ok.SetDefault()
 		botoes.AddButton(self.b_ok)
 		botoes.AddButton(wx.Button(self, wx.ID_CANCEL, _("Cancel")))
@@ -644,6 +682,291 @@ class AlertaDialog(wx.Dialog):
 			self.EndModal(wx.ID_OK)
 
 
+class SimularDialog(wx.Dialog):
+	"""Pergunta quanto, desde quando e com que taxa, para "E se eu tivesse comprado?" ou para
+	"Simular compras mensais". So fecha com OK se os campos derem um numero valido."""
+
+	def __init__(self, pai, titulo, moeda, periodos, rotulo_valor):
+		super().__init__(pai, title=titulo)
+		self._periodos = periodos
+		caixa = wx.BoxSizer(wx.VERTICAL)
+
+		def campo(rotulo, controle):
+			caixa.Add(wx.StaticText(self, label=rotulo), 0, wx.LEFT | wx.TOP, 8)
+			c = controle()
+			caixa.Add(c, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+			return c
+		self.c_valor = campo(rotulo_valor.format(moeda=moedas.UNIDADES[moeda][1]), lambda: wx.TextCtrl(self))
+		self.c_periodo = campo(_("How &long ago:"), lambda: wx.Choice(self,
+			choices=[lin.NOMES_DOS_PERIODOS[p] for p in periodos]))
+		self.c_periodo.SetSelection(0)
+		self.c_taxa = campo(_("&Fee, in percent:"), lambda: wx.TextCtrl(self, value="0"))
+		botoes = wx.StdDialogButtonSizer()
+		ok = wx.Button(self, wx.ID_OK, _("&Simulate"))
+		ok.SetDefault()
+		ok.Bind(wx.EVT_BUTTON, self._ok)
+		botoes.AddButton(ok)
+		botoes.AddButton(wx.Button(self, wx.ID_CANCEL, _("Cancel")))
+		botoes.Realize()
+		caixa.Add(botoes, 0, wx.ALIGN_CENTER | wx.ALL, 8)
+		self.SetSizerAndFit(caixa)
+		self.c_valor.SetFocus()
+
+	def _ok(self, evento):
+		if self._validar():
+			self.EndModal(wx.ID_OK)
+
+	def _validar(self):
+		investido = num.ler(self.c_valor.GetValue())
+		if not investido or investido <= 0:
+			self.c_valor.SetFocus()
+			falar_depois(_("Type a value greater than zero, for example 100 or 12.50."))
+			return False
+		bruto = self.c_taxa.GetValue().strip().rstrip("%")
+		taxa = Decimal(0) if not bruto else num.ler(bruto)
+		if taxa is None or taxa < 0 or taxa >= 100:
+			self.c_taxa.SetFocus()
+			falar_depois(_("Type a fee of 0% or more, below 100%, for example 0 or 1.5."))
+			return False
+		self._valores = (investido, self._periodos[self.c_periodo.GetSelection()], taxa / 100)
+		return True
+
+	def valores(self):
+		"""(investido, periodo, taxa de 0 a 1), valido depois de um OK."""
+		return self._valores
+
+
+class SimulacaoDialog(_DialogoComLista):
+	"""Mostra o resultado de "E se eu tivesse comprado?" ou de "Simular compras mensais": a
+	linha curta fala tudo, e a seta direita leva a cada numero em separado, para ouvir de novo
+	sem reler o resultado inteiro."""
+
+	def __init__(self, pai, titulo, linha):
+		super().__init__(pai, titulo)
+		caixa = wx.BoxSizer(wx.VERTICAL)
+		self.lista = self._rotulado(caixa, _("Result"), lambda: ListaLateral(self, [linha]), 1)
+		caixa.Add(wx.Button(self, wx.ID_CANCEL, _("&Close")), 0, wx.ALIGN_CENTER | wx.BOTTOM, 8)
+		self.SetSizerAndFit(caixa)
+		self.lista.SetFocus()
+
+
+class SaldoDialog(wx.Dialog):
+	"""Pede o saldo inicial da carteira de treino, ao criar ou ao recomecar."""
+
+	def __init__(self, pai, titulo, moeda, rotulo_ok):
+		super().__init__(pai, title=titulo)
+		caixa = wx.BoxSizer(wx.VERTICAL)
+		caixa.Add(wx.StaticText(self, label=_("&Starting balance, in {moeda}:").format(
+			moeda=moedas.UNIDADES[moeda][1])), 0, wx.LEFT | wx.TOP, 8)
+		self.c_saldo = wx.TextCtrl(self)
+		caixa.Add(self.c_saldo, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+		botoes = wx.StdDialogButtonSizer()
+		ok = wx.Button(self, wx.ID_OK, rotulo_ok)
+		ok.SetDefault()
+		ok.Bind(wx.EVT_BUTTON, self._ok)
+		botoes.AddButton(ok)
+		botoes.AddButton(wx.Button(self, wx.ID_CANCEL, _("Cancel")))
+		botoes.Realize()
+		caixa.Add(botoes, 0, wx.ALIGN_CENTER | wx.ALL, 8)
+		self.SetSizerAndFit(caixa)
+		self.c_saldo.SetFocus()
+
+	def _ok(self, evento):
+		saldo = num.ler(self.c_saldo.GetValue())
+		if not saldo or saldo <= 0:
+			self.c_saldo.SetFocus()
+			falar_depois(_("Type a value greater than zero, for example 100 or 12.50."))
+			return
+		self._saldo = saldo
+		self.EndModal(wx.ID_OK)
+
+	def saldo(self):
+		"""O saldo digitado, valido depois de um OK."""
+		return self._saldo
+
+
+def _taxa_de(controle):
+	"""Taxa digitada, de 0 a 1, ou None se o campo estiver invalido."""
+	bruto = controle.GetValue().strip().rstrip("%")
+	taxa = Decimal(0) if not bruto else num.ler(bruto)
+	return None if taxa is None or taxa < 0 or taxa >= 100 else taxa / 100
+
+
+class ComprarDialog(wx.Dialog):
+	"""Comprar uma criptomoeda na carteira de treino. O preco segue ao vivo, como no alerta,
+	enquanto a tela estiver aberta."""
+
+	def __init__(self, pai, servico, item):
+		self._s, self._item = servico, item
+		super().__init__(pai, title=_("Buy: {nome}").format(
+			nome=moedas.nome_falavel(item["nome"], item["sigla"], item["id"])))
+		caixa = wx.BoxSizer(wx.VERTICAL)
+
+		def campo(rotulo, controle):
+			caixa.Add(wx.StaticText(self, label=rotulo), 0, wx.LEFT | wx.TOP, 8)
+			c = controle()
+			caixa.Add(c, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+			return c
+		self._preco = campo(_("Buy price now:"), lambda: wx.TextCtrl(self, style=wx.TE_READONLY, size=(420, -1)))
+		self.c_valor = campo(_("&How much to spend, in {moeda}:").format(moeda=moedas.UNIDADES[servico.moeda][1]),
+			lambda: wx.TextCtrl(self))
+		self.c_taxa = campo(_("&Fee, in percent:"), lambda: wx.TextCtrl(self, value="0"))
+		self._receberia = campo(_("You would get approximately:"), lambda: wx.TextCtrl(
+			self, style=wx.TE_READONLY, size=(420, -1)))
+		self.c_valor.Bind(wx.EVT_TEXT, lambda e: self._calcular())
+		self.c_taxa.Bind(wx.EVT_TEXT, lambda e: self._calcular())
+		botoes = wx.StdDialogButtonSizer()
+		ok = wx.Button(self, wx.ID_OK, _("&Buy"))
+		ok.SetDefault()
+		ok.Bind(wx.EVT_BUTTON, self._ok)
+		botoes.AddButton(ok)
+		botoes.AddButton(wx.Button(self, wx.ID_CANCEL, _("Cancel")))
+		botoes.Realize()
+		caixa.Add(botoes, 0, wx.ALIGN_CENTER | wx.ALL, 8)
+		self._mostrar_preco()
+		self.SetSizerAndFit(caixa)
+		self._relogio = wx.Timer(self)
+		self.Bind(wx.EVT_TIMER, lambda e: self._mostrar_preco(), self._relogio)
+		self._relogio.Start(1000)
+		self.c_valor.SetFocus()
+
+	def _mostrar_preco(self):
+		preco = self._s.carteira.preco_compra(self._item)
+		texto = _("not available") if preco is None else num.preco(preco, self._s.moeda)
+		if texto != self._preco.GetValue() and not self._preco.HasFocus():
+			self._preco.ChangeValue(texto)
+		self._calcular()
+
+	def _calcular(self):
+		preco, valor, taxa = self._s.carteira.preco_compra(self._item), num.ler(self.c_valor.GetValue()), _taxa_de(self.c_taxa)
+		if preco and valor and taxa is not None:
+			texto = "%s %s" % (num.razao(valor * (1 - taxa) / preco), self._item["sigla"])
+		else:
+			texto = _("not available")
+		if not self._receberia.HasFocus():
+			self._receberia.ChangeValue(texto)
+
+	def Destroy(self):
+		self._relogio.Stop()
+		return super().Destroy()
+
+	def _ok(self, evento):
+		valor = num.ler(self.c_valor.GetValue())
+		if not valor or valor <= 0:
+			self.c_valor.SetFocus()
+			falar_depois(_("Type a value greater than zero, for example 100 or 12.50."))
+			return
+		taxa = _taxa_de(self.c_taxa)
+		if taxa is None:
+			self.c_taxa.SetFocus()
+			falar_depois(_("Type a fee of 0% or more, below 100%, for example 0 or 1.5."))
+			return
+		self._valores = (valor, taxa)
+		self.EndModal(wx.ID_OK)
+
+	def valores(self):
+		"""(quanto gastar, taxa de 0 a 1), validos depois de um OK."""
+		return self._valores
+
+
+class VenderDialog(wx.Dialog):
+	"""Vender uma posicao da carteira de treino, tudo ou uma parte. O preco segue ao vivo
+	enquanto a tela estiver aberta."""
+
+	def __init__(self, pai, servico, posicao):
+		self._s, self._posicao = servico, posicao
+		item = posicao["item"]
+		super().__init__(pai, title=_("Sell: {nome}").format(nome=moedas.nome_falavel(item["nome"], item["sigla"], item["id"])))
+		caixa = wx.BoxSizer(wx.VERTICAL)
+
+		def campo(rotulo, controle):
+			caixa.Add(wx.StaticText(self, label=rotulo), 0, wx.LEFT | wx.TOP, 8)
+			c = controle()
+			caixa.Add(c, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+			return c
+		self._preco = campo(_("Sell price now:"), lambda: wx.TextCtrl(self, style=wx.TE_READONLY, size=(420, -1)))
+		texto_tem = wx.StaticText(self, label=_("You have {quantidade} {sigla}.").format(
+			quantidade=num.razao(posicao["quantidade"]), sigla=item["sigla"]))
+		caixa.Add(texto_tem, 0, wx.LEFT | wx.TOP, 8)
+		self.c_tudo = wx.CheckBox(self, label=_("Sell &all of it"))
+		self.c_tudo.SetValue(True)
+		caixa.Add(self.c_tudo, 0, wx.ALL, 8)
+		self.c_quantidade = campo(_("&Quantity to sell, in {sigla}:").format(sigla=item["sigla"]),
+			lambda: wx.TextCtrl(self, value=num.razao(posicao["quantidade"])))
+		self.c_quantidade.Enable(False)
+		self.c_taxa = campo(_("&Fee, in percent:"), lambda: wx.TextCtrl(self, value="0"))
+		self._receberia = campo(_("You would get approximately:"), lambda: wx.TextCtrl(
+			self, style=wx.TE_READONLY, size=(420, -1)))
+		self.c_tudo.Bind(wx.EVT_CHECKBOX, self._mudou_tudo)
+		self.c_quantidade.Bind(wx.EVT_TEXT, lambda e: self._calcular())
+		self.c_taxa.Bind(wx.EVT_TEXT, lambda e: self._calcular())
+		botoes = wx.StdDialogButtonSizer()
+		ok = wx.Button(self, wx.ID_OK, _("&Sell"))
+		ok.SetDefault()
+		ok.Bind(wx.EVT_BUTTON, self._ok)
+		botoes.AddButton(ok)
+		botoes.AddButton(wx.Button(self, wx.ID_CANCEL, _("Cancel")))
+		botoes.Realize()
+		caixa.Add(botoes, 0, wx.ALIGN_CENTER | wx.ALL, 8)
+		self._mostrar_preco()
+		self.SetSizerAndFit(caixa)
+		self._relogio = wx.Timer(self)
+		self.Bind(wx.EVT_TIMER, lambda e: self._mostrar_preco(), self._relogio)
+		self._relogio.Start(1000)
+		self.c_tudo.SetFocus()
+
+	def _mudou_tudo(self, evento):
+		self.c_quantidade.Enable(not self.c_tudo.GetValue())
+		if self.c_tudo.GetValue():
+			self.c_quantidade.ChangeValue(num.razao(self._posicao["quantidade"]))
+		self._calcular()
+
+	def _quantidade(self):
+		if self.c_tudo.GetValue():
+			return self._posicao["quantidade"]
+		return num.ler(self.c_quantidade.GetValue())
+
+	def _mostrar_preco(self):
+		preco = self._s.carteira.preco_venda(self._posicao["item"])
+		texto = _("not available") if preco is None else num.preco(preco, self._s.moeda)
+		if texto != self._preco.GetValue() and not self._preco.HasFocus():
+			self._preco.ChangeValue(texto)
+		self._calcular()
+
+	def _calcular(self):
+		preco, quantidade, taxa = self._s.carteira.preco_venda(self._posicao["item"]), self._quantidade(), _taxa_de(self.c_taxa)
+		if preco and quantidade and taxa is not None:
+			texto = num.preco(quantidade * preco * (1 - taxa), self._s.moeda)
+		else:
+			texto = _("not available")
+		if not self._receberia.HasFocus():
+			self._receberia.ChangeValue(texto)
+
+	def Destroy(self):
+		self._relogio.Stop()
+		return super().Destroy()
+
+	def _ok(self, evento):
+		tudo = self.c_tudo.GetValue()
+		quantidade = None if tudo else num.ler(self.c_quantidade.GetValue())
+		if not tudo and (not quantidade or quantidade <= 0 or quantidade > self._posicao["quantidade"]):
+			self.c_quantidade.SetFocus()
+			falar_depois(_("Type a quantity greater than zero, up to how much you have, {quantidade} {sigla}.").format(
+				quantidade=num.razao(self._posicao["quantidade"]), sigla=self._posicao["item"]["sigla"]))
+			return
+		taxa = _taxa_de(self.c_taxa)
+		if taxa is None:
+			self.c_taxa.SetFocus()
+			falar_depois(_("Type a fee of 0% or more, below 100%, for example 0 or 1.5."))
+			return
+		self._valores = (quantidade, taxa)
+		self.EndModal(wx.ID_OK)
+
+	def valores(self):
+		"""(quantidade ou None para tudo, taxa de 0 a 1), validos depois de um OK."""
+		return self._valores
+
+
 def escolher_moeda_padrao(pai):
 	"""Primeira abertura. Devolve o codigo, ou "" se a pessoa desistir."""
 	codigos = moedas.MOEDAS_PADRAO
@@ -653,7 +976,7 @@ def escolher_moeda_padrao(pai):
 
 
 class Janela(wx.Dialog):
-	ABAS = ("favoritos", "criptos", "moedas", "alertas")
+	ABAS = ("favoritos", "criptos", "moedas", "alertas", "carteira")
 
 	def __init__(self, pai, servico):
 		super().__init__(pai, title="Market Tools", style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
@@ -668,8 +991,9 @@ class Janela(wx.Dialog):
 		self._criar_criptos()
 		self._criar_moedas()
 		self._criar_acompanhamento()
+		self._criar_carteira()
 		self.listas = {"favoritos": self.l_favoritos, "criptos": self.l_criptos, "moedas": self.l_moedas,
-			"alertas": self.l_alertas}
+			"alertas": self.l_alertas, "carteira": self.l_carteira}
 		# Sem letra de atalho: ela levaria o foco da lista para o botao.
 		self.b_fontes = wx.Button(self, label=_("Sources and notices"))
 		self.b_fontes.Bind(wx.EVT_BUTTON, lambda e: self._mostrar(
@@ -789,12 +1113,32 @@ class Janela(wx.Dialog):
 		caixa.Add(linha, 0, wx.BOTTOM, 8)
 		self._rotular_pausar()
 
+	def _criar_carteira(self):
+		painel, caixa = self._pagina(_("Wallet"))
+		self.l_carteira = self._lista(painel, caixa, _("Wallet"), self._linhas_carteira())
+		linha = wx.BoxSizer(wx.HORIZONTAL)
+		self.b_comprar = wx.Button(painel, label=_("&Buy..."))
+		self.b_comprar.Bind(wx.EVT_BUTTON, lambda e: self._comprar())
+		self.b_recomecar = wx.Button(painel, label=_("&Start over..."))
+		self.b_recomecar.Bind(wx.EVT_BUTTON, lambda e: self._recomecar_carteira())
+		linha.Add(self.b_comprar, 0, wx.LEFT, 8)
+		linha.Add(self.b_recomecar, 0, wx.LEFT, 8)
+		caixa.Add(linha, 0, wx.BOTTOM, 8)
+
 	# ---- Linhas --------------------------------------------------------------
 
 	def _linhas_alertas(self):
 		a = self.s.alertas
 		return [lin.LinhaAlerta(self.s, x) for x in a.lista] + [lin.LinhaDisparo(self.s, x) for x in a.disparos] or [
 			lin.LinhaTexto(_("No alerts. In Favorites or Crypto, press Enter on a coin and choose Create alert."))]
+
+	def _linhas_carteira(self):
+		c = self.s.carteira
+		if not c.criada():
+			return [lin.LinhaTexto(_("No wallet yet. Press the Buy button to create one, with an initial balance."))]
+		if c.moeda_diferente():
+			return [lin.LinhaTexto(c.motivo_sem_operar())]
+		return [lin.LinhaSaldo(self.s)] + [lin.LinhaPosicao(self.s, i, p) for i, p in c.posicoes()]
 
 	def _todos_pausados(self):
 		return bool(self.s.alertas.lista) and not self.s.alertas.ligados()
@@ -889,13 +1233,20 @@ class Janela(wx.Dialog):
 		self.l_criptos.definir(self._linhas_criptos())
 		self.l_moedas.definir(self._linhas_moedas())
 		self.l_alertas.definir(self._linhas_alertas())
+		self.l_carteira.definir(self._linhas_carteira())
 		self._rotular_pausar()
+
+	def _entrou_na_carteira(self):
+		"""Primeira vez que a aba Carteira abre sem carteira criada: pergunta o saldo inicial."""
+		if self._aba() == "carteira" and not self.s.carteira.criada():
+			wx.CallAfter(self._criar_carteira_dialog)
 
 	def _trocou_aba(self, evento):
 		self.s.aba = self._aba()
 		self.s.tique()
 		self._redesenhar()
 		evento.Skip()
+		self._entrou_na_carteira()
 
 	def _mudar_aba(self, passo):
 		self.abas.ChangeSelection((self.abas.GetSelection() + passo) % len(self.ABAS))
@@ -904,6 +1255,7 @@ class Janela(wx.Dialog):
 		self._redesenhar()  # a aba que entra mostra exatamente o que a outra mostrava
 		# O nome da lista e o nome da aba: o NVDA diz os dois de uma vez.
 		self.lista_atual().SetFocus()
+		self._entrou_na_carteira()
 
 	# ---- Busca, filtros e conversor ------------------------------------------
 
@@ -1006,6 +1358,8 @@ class Janela(wx.Dialog):
 
 	def acoes_de(self, linha):
 		"""[(codigo, rotulo)] do menu de acoes."""
+		if isinstance(linha, lin.LinhaPosicao):
+			return [("vender", _("&Sell...")), ("comparar_posicao", _("&Compare with a single purchase"))]
 		if isinstance(linha, lin.LinhaAlerta):
 			return [("pausar", _("&Resume") if linha.registro["pausado"] else _("&Pause")), ("editar", _("&Edit")),
 				("excluir", _("&Delete")), ("copiar", _("&Copy this information")),
@@ -1020,6 +1374,9 @@ class Janela(wx.Dialog):
 		if item["tipo"] == "cripto" or self._aba() == "favoritos":
 			acoes.append(("alerta", _("Create &alert")))
 		acoes.append(("historico", _("View &history")))
+		if item["tipo"] == "cripto" and self.s.par(item):
+			acoes.append(("simular", _("What if I had &bought?")))
+			acoes.append(("simular_mensal", _("Simulate &monthly purchases")))
 		if item["tipo"] == "cripto":
 			acoes.append(("comparar", _("Co&mpare with...")))
 		if item["tipo"] == "cripto" and not self.s.par(item) and self.s.ficha(item)["var7"] == NAO_CALCULADO:
@@ -1063,6 +1420,10 @@ class Janela(wx.Dialog):
 			self._calcular_semana(linha)
 		elif acao == "historico":
 			self._historico(linha)
+		elif acao == "simular":
+			self._simular(linha)
+		elif acao == "simular_mensal":
+			self._simular_mensal(linha)
 		elif acao == "alerta":
 			self._criar_alerta(item)
 		elif acao == "comparar":
@@ -1075,6 +1436,10 @@ class Janela(wx.Dialog):
 			falar_depois(_("Alert paused") if a["pausado"] else _("Alert resumed"))
 		elif acao == "excluir":
 			self._excluir(linha)
+		elif acao == "vender":
+			self._vender(linha.registro)
+		elif acao == "comparar_posicao":
+			self._comparar_posicao(linha.registro)
 
 	# ---- Alertas ---------------------------------------------------------------
 
@@ -1226,7 +1591,7 @@ class Janela(wx.Dialog):
 		if not itens:
 			falar_depois(_("There is no other coin to compare yet. Wait for the Crypto list to load, or add another favorite."))
 			return
-		escolha, d = None, EscolherMoedaDialog(self, linha.nome, itens, ids)
+		escolha, d = None, EscolherMoedaDialog(self, _("Compare {nome} with").format(nome=linha.nome), itens, ids)
 		self._ocupada = True
 		try:
 			d.CentreOnParent()
@@ -1249,11 +1614,251 @@ class Janela(wx.Dialog):
 		finally:
 			self._comparacao, s.periodos.comparando = None, []
 
+	def _abrir_simulacao(self, linha, titulo, periodos, rotulo_valor, simular, linha_do_resultado):
+		"""Pergunta quanto, desde quando e com que taxa, roda `simular` e mostra o resultado numa
+		lista, com `linha_do_resultado`. Usado por "E se eu tivesse comprado?" e "Simular compras
+		mensais"."""
+		if self._ocupada:
+			return
+		item = linha.item
+		motivo = self.s.motivo_sem_simulacao(item)
+		if motivo:
+			falar_depois(motivo)
+			return
+		d, escolha = SimularDialog(self, titulo, self.s.moeda, periodos, rotulo_valor), None
+		self._ocupada = True
+		try:
+			d.CentreOnParent()
+			if d.ShowModal() == wx.ID_OK:
+				escolha = d.valores()
+		finally:
+			d.Destroy()
+			self._ocupada = False
+		if not escolha:
+			self.lista_atual().SetFocus()
+			return
+		valor, periodo, taxa = escolha
+		moeda = self.s.moeda
+		falar_depois(_("Calculating"))
+		self._ocupada = True
+
+		def fim(resultado, motivo):
+			if not self or self.IsBeingDeleted():
+				return
+			self._ocupada = False
+			if resultado is None:
+				falar_depois(motivo)
+			elif moeda == self.s.moeda:
+				wx.CallAfter(lambda: self and self._mostrar(SimulacaoDialog(self, titulo, linha_do_resultado(resultado))))
+		simular(item, periodo, valor, taxa, fim)
+
+	def _simular(self, linha):
+		"""Pergunta quanto, desde quando e com que taxa, e mostra "E se eu tivesse comprado?"."""
+		self._abrir_simulacao(linha, _("What if I had bought? {nome}").format(nome=linha.nome), per.PERIODOS,
+			_("&How much would you have invested, in {moeda}:"), self.s.simular, lin.LinhaSimulacao)
+
+	def _simular_mensal(self, linha):
+		"""Pergunta quanto por mes, desde quando e com que taxa, e mostra "Simular compras mensais"."""
+		self._abrir_simulacao(linha, _("Monthly purchases: {nome}").format(nome=linha.nome), per.PERIODOS_MENSAIS,
+			_("&Monthly amount, in {moeda}:"), self.s.simular_mensal, lin.LinhaSimulacaoMensal)
+
+	# ---- Carteira de treino ----------------------------------------------------
+
+	def _criar_carteira_dialog(self):
+		"""Pergunta o saldo inicial. True se criou a carteira."""
+		if not self or self.IsBeingDeleted() or self._ocupada:
+			return False
+		d, saldo = SaldoDialog(self, _("Create wallet"), self.s.moeda, _("&Create")), None
+		self._ocupada = True
+		try:
+			d.CentreOnParent()
+			if d.ShowModal() == wx.ID_OK:
+				saldo = d.saldo()
+		finally:
+			d.Destroy()
+			self._ocupada = False
+		if saldo is None:
+			if self._aba() == "carteira":
+				self.l_carteira.SetFocus()
+			return False
+		self.s.carteira.criar(saldo)
+		self._redesenhar()
+		falar_depois(_("Wallet created"))
+		self.l_carteira.SetFocus()
+		return True
+
+	def _recomecar_carteira(self):
+		if self._ocupada:
+			return
+		if not self.s.carteira.criada():
+			falar_depois(_("There is no wallet yet."))
+			return
+		if not self._confirmar(_("Start over"), _("Delete the whole wallet and start over with a new initial "
+				"balance? This cannot be undone.")):
+			self.l_carteira.SetFocus()
+			return
+		d, saldo = SaldoDialog(self, _("Start over"), self.s.moeda, _("&Start over")), None
+		self._ocupada = True
+		try:
+			d.CentreOnParent()
+			if d.ShowModal() == wx.ID_OK:
+				saldo = d.saldo()
+		finally:
+			d.Destroy()
+			self._ocupada = False
+		if saldo is not None:
+			self.s.carteira.recomecar(saldo)
+			self._redesenhar()
+			falar_depois(_("Wallet reset"))
+		self.l_carteira.SetFocus()
+
+	def _com_preco_carteira(self, par, abrir):
+		"""Garante um preco novo da Kraken antes de abrir a compra ou a venda."""
+		if self._ocupada:
+			return
+		self.s.carteira.em_operacao = par
+		self._ocupada = True
+
+		def fim(erro=None):
+			if not self or self.IsBeingDeleted():
+				return
+			self._ocupada = False
+			if self.s.ticker.get(par[1]) is None:
+				self.s.carteira.em_operacao = None
+				falar_depois(mensagem_de_erro("Kraken", erro) if erro else
+					_("I do not have the current Kraken price yet. Try again in a few seconds."))
+				self.l_carteira.SetFocus()
+			else:
+				wx.CallAfter(lambda: self and abrir())
+		if self.s.ticker.get(par[1]) is not None:
+			fim()
+		else:
+			falar_depois(_("Checking the price"))
+			self.s.preparar_carteira(fim)
+
+	def _comprar(self):
+		if self._ocupada:
+			return
+		c = self.s.carteira
+		if not c.criada():
+			if not self._criar_carteira_dialog():
+				return
+		elif c.moeda_diferente():
+			falar_depois(c.motivo_sem_operar())
+			return
+		favoritos = [f for f in self.s.favoritos if f["tipo"] == "cripto"]
+		ids = {f["id"] for f in favoritos}
+		itens = [i for i in favoritos + [self.s.item_cripto(x) for x in self.s.maiores if x not in ids] if self.s.par(i)]
+		if not itens:
+			falar_depois(_("There is no coin with a verified Kraken pair to buy yet. Wait for the Crypto list to "
+				"load, or add one to favorites."))
+			return
+		d, escolha = EscolherMoedaDialog(self, _("Buy"), itens, ids, _("&Buy")), None
+		self._ocupada = True
+		try:
+			d.CentreOnParent()
+			if d.ShowModal() == wx.ID_OK:
+				escolha = d.escolhida()
+		finally:
+			d.Destroy()
+			self._ocupada = False
+		if not escolha:
+			self.l_carteira.SetFocus()
+			return
+		self._com_preco_carteira(self.s.par(escolha), lambda: self._comprar_dialogo(escolha))
+
+	def _comprar_dialogo(self, item):
+		d, escolha = ComprarDialog(self, self.s, item), None
+		self._ocupada = True
+		try:
+			d.CentreOnParent()
+			if d.ShowModal() == wx.ID_OK:
+				escolha = d.valores()
+		finally:
+			d.Destroy()
+			self._ocupada = False
+			self.s.carteira.em_operacao = None
+		if not escolha:
+			self.l_carteira.SetFocus()
+			return
+		gastar, taxa = escolha
+		motivo, resultado = self.s.carteira.comprar(item, gastar, taxa)
+		if motivo:
+			falar_depois(motivo)
+		else:
+			nome = moedas.nome_falavel(item["nome"], item["sigla"], item["id"])
+			self._redesenhar()
+			falar_depois(lin.texto_de_compra(nome, item["sigla"], self.s.moeda, resultado))
+		self.l_carteira.SetFocus()
+
+	def _vender(self, posicao):
+		if self._ocupada:
+			return
+		item = posicao["item"]
+		motivo = self.s.carteira.motivo_sem_operar(item)
+		if motivo:
+			falar_depois(motivo)
+			return
+		self._com_preco_carteira(self.s.par(item), lambda: self._vender_dialogo(posicao))
+
+	def _vender_dialogo(self, posicao):
+		d, escolha = VenderDialog(self, self.s, posicao), None
+		self._ocupada = True
+		try:
+			d.CentreOnParent()
+			if d.ShowModal() == wx.ID_OK:
+				escolha = d.valores()
+		finally:
+			d.Destroy()
+			self._ocupada = False
+			self.s.carteira.em_operacao = None
+		if not escolha:
+			self.l_carteira.SetFocus()
+			return
+		quantidade, taxa = escolha
+		item = posicao["item"]
+		motivo, resultado = self.s.carteira.vender(item["id"], quantidade, taxa)
+		if motivo:
+			falar_depois(motivo)
+		else:
+			nome = moedas.nome_falavel(item["nome"], item["sigla"], item["id"])
+			self._redesenhar()
+			falar_depois(lin.texto_de_venda(nome, item["sigla"], self.s.moeda, resultado))
+		self.l_carteira.SetFocus()
+
+	def _comparar_posicao(self, posicao):
+		if self._ocupada:
+			return
+		item = posicao["item"]
+		motivo = self.s.carteira.motivo_sem_operar(item)
+		if motivo:
+			falar_depois(motivo)
+			return
+		self._com_preco_carteira(self.s.par(item), lambda: self._comparar_posicao_resultado(posicao))
+
+	def _comparar_posicao_resultado(self, posicao):
+		item = posicao["item"]
+		self._ocupada = True
+		falar_depois(_("Calculating"))
+
+		def fim(resultado, motivo):
+			if not self or self.IsBeingDeleted():
+				return
+			self._ocupada = False
+			if resultado is None:
+				falar_depois(motivo)
+				self.l_carteira.SetFocus()
+			else:
+				nome = moedas.nome_falavel(item["nome"], item["sigla"], item["id"])
+				titulo = _("Compare with a single purchase: {nome}").format(nome=nome)
+				wx.CallAfter(lambda: self and self._mostrar(SimulacaoDialog(self, titulo, lin.LinhaComparacaoUnica(resultado))))
+		self.s.comparar_posicao(item["id"], fim)
+
 	def _fechar(self, evento):
 		self.relogio.Stop()
 		for lista in self.listas.values():
 			lista.parar()
 		self.s.ao_mudar, self.s.vizinhanca, self.s.aba = None, lambda: [], ""
-		self.s.alertas.em_edicao, self.s.periodos.comparando = None, []
+		self.s.alertas.em_edicao, self.s.periodos.comparando, self.s.carteira.em_operacao = None, [], None
 		self.s.dados.gravar()
 		self.Destroy()

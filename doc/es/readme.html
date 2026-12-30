@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><title>Market Tools para NVDA 0.3.1</title></head>
+<head><meta charset="UTF-8"><title>Market Tools para NVDA 1.0.0</title></head>
 <body>
-<h1>Market Tools para NVDA 0.3.1</h1>
+<h1>Market Tools para NVDA 1.0.0</h1>
 <p>Precios de criptomonedas y divisas desde el teclado. El complemento solo informa: no compra, no vende y no recomienda nada.</p>
 
 <h2>Atajos</h2>
@@ -18,7 +18,7 @@
 <li>Flechas arriba y abajo: cambian de moneda.</li>
 <li>Flechas derecha e izquierda: otra información de la misma moneda. Al cambiar de moneda, sigues en la misma información.</li>
 <li>Espacio: dice el valor de este momento de la información en la que estás, con la fuente y la hora.</li>
-<li>Intro, tecla Aplicaciones o Mayúsculas+F10: acciones, como añadir a favoritos, crear una alerta, ver el historial, comparar con otra moneda, copiar y "¿Qué es esto?".</li>
+<li>Intro, tecla Aplicaciones o Mayúsculas+F10: acciones, como añadir a favoritos, crear una alerta, ver el historial, la simulación "¿Y si hubiera comprado?", comparar con otra moneda, copiar y "¿Qué es esto?".</li>
 <li>Control+C: copia la línea en la que estás, con todo lo que dice la flecha derecha.</li>
 <li>Control+Tab y Control+Mayúsculas+Tab: cambian entre Favoritos, Criptos, Divisas y Seguimiento.</li>
 <li>F5: actualiza todo ahora.</li>
@@ -56,8 +56,16 @@
 </ul>
 
 <h2>Historial</h2>
-<p>Pulsa Intro en la moneda y elige "Ver historial". Se abre con 7 días. Con Mayúsculas+Tab llegas al campo Periodo: 7 días, 30 días, 90 días o 1 año. En 7 y 30 días hay una línea por día; en 90 días, por semana; en 1 año, por mes. La primera línea es un resumen. La flecha derecha dice la apertura, el máximo, el mínimo y el volumen.</p>
-<p>Las semanas y los meses siguen los días de Kraken, en hora universal, UTC. Las monedas que Kraken no tiene solo tienen el historial de 7 días.</p>
+<p>Pulsa Intro en la moneda y elige "Ver historial". Se abre con 7 días. Con Mayúsculas+Tab llegas al campo Periodo: 7 días, 30 días, 90 días, 1 año, 2 años, 5 años o todo el historial disponible. En 7 y 30 días hay una línea por día; en 90 días, por semana; en 1 año y 2 años, por mes; en 5 años, por trimestre; en todo el historial, por año. La primera línea es un resumen. La flecha derecha dice la apertura, el máximo, el mínimo y el volumen.</p>
+<p>Las semanas, los meses, los trimestres y los años siguen los días de Kraken, en hora universal, UTC. Las monedas que Kraken no tiene solo tienen el historial de 7 días. En reales brasileños, el historial llega solo hasta 1 año: 2 años, 5 años y todo el historial necesitan un tipo de cambio que Frankfurter no cubre por tanto tiempo.</p>
+<p>Para guardar el periodo de la pantalla como un archivo CSV, que se abre en una hoja de cálculo como Excel, pulsa Tab hasta el botón "Exportar como CSV" y elige la carpeta. El archivo tiene la fecha, la apertura, el máximo, el mínimo, el precio de cierre y el volumen, con "Market Data: Kraken" al final. Solo se puede exportar el historial que viene de Kraken. El archivo es para tu uso personal: no lo republiques.</p>
+
+<h2>¿Y si hubiera comprado?</h2>
+<p>Solo para una moneda con par verificado en Kraken. Pulsa Intro en la moneda y elige "¿Y si hubiera comprado?". Escribe cuánto habrías invertido, elige desde cuándo (los mismos periodos del historial) y, si quieres, una comisión de 0% hasta menos de 100%, descontada en la compra y en la venta. El resultado dice cuánto habrías invertido, cuánto tendrías ahora, la ganancia o la pérdida en porcentaje y en valor, y la mayor caída en el camino. Es una simulación con precios reales del pasado: no predice el futuro ni incluye impuestos.</p>
+<p>Pulsa Intro en la moneda y elige "Simular compras mensuales" para la misma simulación, pero comprando un monto fijo el primer día de cada mes, en vez de una sola vez. Solo funciona en 90 días, 1 año, 2 años, 5 años o todo el historial disponible, porque en un periodo más corto no cabe más de una compra. El resultado también dice el precio medio pagado.</p>
+
+<h2>Cartera de entrenamiento</h2>
+<p>Ve a la pestaña Cartera. La primera vez, escribe un saldo inicial. Pulsa "Comprar" para elegir una moneda con par confirmado en Kraken y cuánto gastar; la pantalla muestra el precio de compra de ahora, la comisión y cuánto recibirías, antes de confirmar. En una moneda que ya tienes, pulsa Intro y elige "Vender" para vender todo o una parte, con el mismo resumen antes de confirmar. Comprar y vender siempre usan un precio de Kraken en vivo, nunca uno guardado. El precio y la fecha de la compra se guardan; el valor de ahora se pide de nuevo cada vez. Estos precios valen para cantidades pequeñas: una compra grande de verdad saldría más cara. Pulsa "Reiniciar" para borrar toda la cartera y empezar de nuevo con otro saldo. Es una simulación con dinero ficticio: nunca se conecta a una casa de cambio.</p>
 
 <h2>Comparar dos monedas</h2>
 <p>Pulsa Intro en la moneda y elige "Comparar con". Busca la segunda moneda por nombre o sigla; los favoritos van primero. El resultado es una lista con una información por línea, con las dos monedas, y cuánto vale una en la otra. Si falta algún dato, la línea dice de qué moneda. El complemento no dice cuál es mejor.</p>
@@ -103,6 +111,7 @@
 <li>Las opciones: moneda predeterminada, intervalo de actualización, avisos, sonido e información de las listas.</li>
 <li>Los favoritos: nombre, sigla, identificador y pares en Kraken de cada moneda.</li>
 <li>Las alertas y las 100 últimas que saltaron: moneda, objetivo, precio de partida, precio alcanzado y horas.</li>
+<li>La cartera de entrenamiento: saldo, cada moneda comprada, cantidad, precio medio pagado y fecha de compra.</li>
 <li>Los últimos precios de tus favoritos en Kraken y el último cambio de Frankfurter. Los precios de CoinGecko se quedan solo en la memoria.</li>
 <li>La clave de CoinGecko, si usas una. Se guarda sin cifrar.</li>
 </ul>
@@ -110,7 +119,7 @@
 <h3>Quién recibe peticiones</h3>
 <p>El complemento consulta estos servicios directamente, con conexión cifrada (HTTPS). Cada uno ve tu dirección IP, que puede mostrar tu ubicación aproximada, la hora de la petición y el nombre y la versión del complemento. Además recibe:</p>
 <ul>
-<li>Kraken: los pares de las monedas de tus favoritos, de tus alertas y de las listas que abres.</li>
+<li>Kraken: los pares de las monedas de tus favoritos, de tus alertas, de la cartera de entrenamiento y de las listas que abres.</li>
 <li>CoinGecko: la moneda predeterminada, las monedas consultadas, el texto que buscas en todas las monedas y, si la usas, tu clave. <a href="https://www.coingecko.com/en/privacy">Política de privacidad de CoinGecko, en inglés</a>.</li>
 <li>Frankfurter: siempre la misma lista de divisas y, para los historiales, una fecha inicial.</li>
 <li>Banco Central de Brasil: una divisa y una fecha.</li>
@@ -118,6 +127,7 @@
 <p>Cada servicio trata estos datos según su propia política. Con la ventana cerrada, solo hay peticiones cuando usas el atajo que verbaliza los favoritos o cuando existe una alerta activa. Las alertas empiezan a funcionar junto con NVDA.</p>
 <h3>El registro de NVDA y el portapapeles</h3>
 <p>Si una fuente falla, el registro de NVDA, en tu ordenador, guarda la dirección consultada, que puede contener monedas o el texto que buscaste, pero nunca la clave. El registro también puede contener tu nombre de usuario de Windows y cosas de otros programas: revísalo antes de enviarlo. Un texto solo va al portapapeles cuando pides copiarlo.</p>
+<p>Un archivo CSV del historial solo se crea cuando pides exportarlo, en la carpeta que elijas. Queda fuera de la carpeta marketTools: para borrarlo, elimínalo tú mismo.</p>
 
 <h2>Términos de uso y aviso de responsabilidad</h2>
 <p>Al usar Market Tools aceptas estos términos. Si no estás de acuerdo, no lo uses.</p>
@@ -130,6 +140,6 @@
 <p>Estos términos tratan de la información y de los servicios de datos. No limitan los derechos que la licencia GPL te da sobre el código del programa.</p>
 
 <h2>Informar de problemas</h2>
-<p>Esta es una versión de prueba. Informa de los problemas en <a href="https://github.com/Guilhermeirm/nvda-market-tools/issues">Issues, en GitHub</a>, con la versión de NVDA, los pasos, lo que oíste y lo que esperabas. No envíes nunca tu clave ni el archivo dados.json.</p>
+<p>Informa de los problemas en <a href="https://github.com/Guilhermeirm/nvda-market-tools/issues">Issues, en GitHub</a>, con la versión de NVDA, los pasos, lo que oíste y lo que esperabas. No envíes nunca tu clave ni el archivo dados.json.</p>
 </body>
 </html>

@@ -11,6 +11,7 @@ import os
 from decimal import Decimal, InvalidOperation
 
 from . import alertas as ale
+from . import carteira as car
 from . import informacoes as inf
 from .moedas import MOEDAS_PADRAO
 from .rede import log
@@ -36,6 +37,7 @@ class Dados:
 		self.favoritos = []    # [{"tipo": "cripto"|"moeda", "id", "sigla", "nome", "kraken"?}]
 		self.precos = {}       # {id: {"valor", "moeda", "momento"}} so da Kraken
 		self.taxas = {}        # {moeda: (taxa, data)} da Frankfurter
+		self.carteira = None   # ver carteira.py; None ate a pessoa criar
 		self._ler()
 
 	def _ler(self):
@@ -77,6 +79,7 @@ class Dados:
 			self.taxas = {k: (Decimal(v[0]), str(v[1])) for k, v in (d.get("taxas") or {}).items()}
 		except (InvalidOperation, KeyError, TypeError, ValueError, AttributeError):
 			self.precos, self.taxas = {}, {}
+		self.carteira = car.do_disco(d.get("carteira"))
 
 	def gravar(self):
 		"""Grava de uma vez so: uma queda de energia nao deixa o arquivo pela metade."""
@@ -88,7 +91,8 @@ class Dados:
 			"favoritos": self.favoritos,
 			"alertas": ale.para_disco(self.alertas), "disparos": ale.para_disco(self.disparos),
 			"precos": {k: dict(v, valor=str(v["valor"])) for k, v in self.precos.items() if k in ids},
-			"taxas": {k: [str(v[0]), v[1]] for k, v in self.taxas.items()}}
+			"taxas": {k: [str(v[0]), v[1]] for k, v in self.taxas.items()},
+			"carteira": car.para_disco(self.carteira)}
 		try:
 			os.makedirs(os.path.dirname(self.caminho), exist_ok=True)
 			with open(self.caminho + ".tmp", "w", encoding="utf-8") as f:

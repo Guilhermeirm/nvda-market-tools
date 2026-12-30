@@ -34,6 +34,10 @@ def _separadores():
 	return (".", ",") if _idioma() in COM_VIRGULA else (",", ".")
 
 
+def separador_decimal():
+	return _separadores()[1]
+
+
 def _um(valor):
 	"""Vale o singular? Em portugues o plural comeca em 2: "1,50 euro"."""
 	return abs(valor) < 2 if IDIOMA_DOS_TEXTOS == "pt" else valor == 1
@@ -153,6 +157,17 @@ def momento(segundos, agora=None):
 def mes(dia):
 	# Translators: a month in the one-year history, for example "March 2026"
 	return _("{mes} {ano}").format(mes=_MESES[dia.month - 1], ano=dia.year)
+
+
+def trimestre(dia):
+	inicio = (dia.month - 1) // 3 * 3
+	# Translators: a quarter in the 5-year history, for example "January to March 2026"
+	return _("{inicio} to {fim} {ano}").format(inicio=_MESES[inicio], fim=_MESES[inicio + 2], ano=dia.year)
+
+
+def ano(dia):
+	"""So o numero do ano: nao precisa de traducao."""
+	return str(dia.year)
 
 
 def ler(texto):

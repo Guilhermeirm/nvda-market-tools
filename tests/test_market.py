@@ -74,6 +74,11 @@ class Numeros(Base):
 		self.assertEqual(num.variacao(D("-3.41")), "caiu 3,4%")
 		self.assertEqual(num.variacao(D("0.04")), "estável")
 
+	def test_trimestre_e_ano(self):
+		self.assertEqual(num.trimestre(dt.date(2026, 11, 7)), "outubro a dezembro de 2026")
+		self.assertEqual(num.trimestre(dt.date(2026, 1, 15)), "janeiro a março de 2026")
+		self.assertEqual(num.ano(dt.date(2026, 11, 7)), "2026")
+
 	def test_ler(self):
 		for texto, esperado in [("12,50", "12.50"), ("12.50", "12.50"), ("1.234", "1234"), ("1.234,5", "1234.5"),
 				("1,234.5", "1234.5"), ("0.005", "0.005"), (",5", "0.5"), ("100", "100"), ("1.000.000", "1000000"), ("5,", "5")]:
@@ -423,6 +428,14 @@ class Falhas(Base):
 		r = fontes.Kraken().ticker(["XBTEUR", "MORTOEUR", "ETHEUR"])
 		self.assertEqual(set(r), {"XXBTZEUR", "XETHZEUR"})
 
+	def test_compra_e_venda_do_preco(self):
+		# "b" e o preco de quem compra: ao vender, e o que eu recebo. "a" e o de quem vende:
+		# ao comprar, e o que eu pago.
+		p = {"c": ["100", "1"], "b": ["99", "1"], "a": ["101", "1"], "h": ["1", "102"], "l": ["1", "98"],
+			"v": ["1", "10"], "p": ["1", "100"]}
+		r = fontes.Kraken._preco(p)
+		self.assertEqual((r["compra"], r["venda"]), (D("99"), D("101")))
+
 	def test_resposta_estranha(self):
 		for lixo in ({}, [], None, {"error": []}, {"error": [], "result": []}):
 			with mock.patch.object(rede, "baixar_json", lambda *a, lixo=lixo: lixo):
@@ -507,7 +520,7 @@ class Disco(Base):
 			d = json.load(f)
 		self.assertEqual(list(d["precos"]), ["bitcoin"])
 		self.assertEqual(set(d), {"moeda", "intervalo", "chave", "falar_foco", "minima", "som", "informacoes", "favoritos", "precos",
-			"taxas", "alertas", "disparos"})
+			"taxas", "alertas", "disparos", "carteira"})
 		self.assertEqual(set(d["favoritos"][1]), {"tipo", "id", "sigla", "nome"})
 
 	def test_arquivo_estragado(self):

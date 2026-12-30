@@ -10,10 +10,12 @@
 # periodos  variacoes de 1 hora a 1 ano, medias moveis e historicos longos
 # informacoes  quais informacoes aparecem nas listas e em que ordem
 # alertas   alertas de preco: verificacao, pausas e historico
+# carteira  carteira de treino, com dinheiro ficticio
 # dados     o que fica gravado em disco
 # servico   junta tudo: o que pedir, quando, e o que ja se sabe
 # linhas    o texto de cada linha e de cada informacao
+# exportar  o historico da Kraken em arquivo CSV
 # textos    "O que e isto?"
 # telas     janelas
 # painel    Preferencias do NVDA
-VERSAO = "0.3.1"
+VERSAO = "1.0.0"

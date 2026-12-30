@@ -229,5 +229,5 @@ CREDITOS = "\n".join([
 	_("Privacy"),
 	_("The add-on has no server and no account, and the author receives no data from you. Each source "
 		"you use sees your IP address, as any website does, and what was requested from it. The settings, "
-		"favorites and alerts stay on your computer. The details are in the manual."),
+		"favorites, alerts and training wallet stay on your computer. The details are in the manual."),
 ])

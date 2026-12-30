@@ -822,7 +822,7 @@ class Janelas(unittest.TestCase):
 		self.assertEqual((j._comparacao, j.s.periodos.comparando, j._ocupada), (None, [], False))
 
 	def test_historico_com_periodos(self):
-		from marketToolsLib import telas
+		from marketToolsLib import linhas, periodos as per, telas
 		j = self.abrir()
 		self.tecla(wx.WXK_TAB, ctrl=True)
 		self.esperar()
@@ -835,8 +835,15 @@ class Janelas(unittest.TestCase):
 			e.SetKeyCode(ord("C"))
 			e.SetControlDown(True)
 			self.assertTrue(d.lista.tecla(e))
-			# A Kraken pede consulta previa para exportar: o periodo inteiro nao se copia de uma vez.
-			self.assertEqual([c.GetLabel() for c in d.GetChildren() if isinstance(c, wx.Button)], ["&Fechar"])
+			# A Kraken autorizou o CSV, mas nao a copia do periodo inteiro para a area de transferencia.
+			self.assertEqual([c.GetLabel() for c in d.GetChildren() if isinstance(c, wx.Button)],
+				["&Exportar como CSV...", "&Fechar"])
+			caminho = os.path.join(self.pasta.name, "saida.csv")
+			with mock.patch("wx.FileDialog.ShowModal", lambda f: wx.ID_OK), \
+				mock.patch("wx.FileDialog.GetPath", lambda f: caminho):
+				d._exportar()
+			with open(caminho, encoding="utf-8-sig") as f:
+				self.assertTrue(f.readline().startswith("Data;Abertura;"))
 			for n in (1, 2, 3):
 				d.c_periodo.SetSelection(n)
 				d._trocar()
@@ -850,7 +857,7 @@ class Janelas(unittest.TestCase):
 			j.executar("historico", j.l_criptos.linhas[0], "curta", "")
 			wx.CallLater(4000, self.app.ExitMainLoop)
 			self.esperar(4)
-		self.assertEqual(contagens[0], ("Histórico: Bitcoin", ["7 dias", "30 dias", "90 dias", "1 ano"], 8))
+		self.assertEqual(contagens[0], ("Histórico: Bitcoin", [linhas.NOMES_DOS_PERIODOS[p] for p in per.PERIODOS], 8))
 		self.assertIn(contagens[1], (30, 31))
 		self.assertIn(contagens[3], (14, 15))
 		self.assertIn(contagens[5], (13, 14))

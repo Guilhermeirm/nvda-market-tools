@@ -4,7 +4,7 @@
 
 Cotações de criptomoedas e moedas pelo teclado, para quem usa o leitor de tela [NVDA](https://www.nvaccess.org/).
 
-**Esta é uma versão de teste (0.3.1, pre-release).** Ela pode ter defeitos. A primeira versão estável será a 1.0.0.
+Versão 1.0.0, a primeira estável.
 
 **O complemento só informa.** Não é recomendação financeira, não compra nem vende, os preços podem ter erro ou atraso, e não há garantia. Leia os termos completos no manual do complemento ou no botão "Fontes e avisos".
 
@@ -13,7 +13,9 @@ Cotações de criptomoedas e moedas pelo teclado, para quem usa o leitor de tela
 - Favoritos, as 100 maiores criptomoedas e busca em todas as moedas da CoinGecko.
 - Uma linha curta por moeda: nome, preço e variação em 24 horas. A seta para a direita fala as outras informações, uma por vez.
 - Você escolhe quais informações aparecem e em que ordem: variações de 1 hora a 1 ano, médias móveis, máxima, mínima, volume, valor de mercado e outras.
-- Histórico de 7 dias, 30 dias, 90 dias e 1 ano.
+- Histórico de 7 dias, 30 dias, 90 dias, 1 ano, 2 anos, 5 anos e todo o histórico disponível na Kraken. O histórico da Kraken pode ser salvo em CSV, para uso pessoal.
+- "E se eu tivesse comprado?" e "Simular compras mensais": simulações com os preços reais do passado de uma moeda e uma taxa ajustável. Não são previsões.
+- Carteira de treino: compra e venda de moedas com o preço real da Kraken e dinheiro fictício, para praticar sem risco.
 - Alertas de preço por valor ou por porcentagem. Funcionam com a janela fechada, desde que o NVDA esteja aberto e o computador, acordado.
 - Comparação entre duas moedas.
 - Moedas comuns com conversor, e o valor oficial do real.
@@ -60,7 +62,8 @@ Nenhuma dessas fontes criou, patrocina ou apoia este complemento, e nenhuma resp
 ## Privacidade
 
 - O complemento não tem servidor, conta nem medição de uso. O autor não recebe nenhum dado seu.
-- As preferências, os favoritos, os alertas, os 100 últimos que dispararam e os últimos preços da Kraken e da Frankfurter ficam no seu computador, na pasta `marketTools`, dentro da configuração do NVDA. A chave opcional da CoinGecko também fica ali, sem criptografia.
+- As preferências, os favoritos, os alertas, os 100 últimos que dispararam, a carteira de treino e os últimos preços da Kraken e da Frankfurter ficam no seu computador, na pasta `marketTools`, dentro da configuração do NVDA. A chave opcional da CoinGecko também fica ali, sem criptografia.
+- Um arquivo CSV do histórico só é criado quando você pede para exportar, na pasta que você escolher.
 - Os pedidos vão direto para as quatro fontes acima. Cada uma vê o seu endereço IP, o nome e a versão do complemento, e o que foi pedido a ela. A CoinGecko também recebe o texto que você procura em todas as moedas e a sua chave, se você usar uma.
 - Com a janela fechada, só há pedidos quando você usa o atalho dos favoritos ou tem algum alerta ativo.
 - Remover o complemento não apaga a pasta `marketTools`. Para apagar tudo, exclua essa pasta com o NVDA fechado.

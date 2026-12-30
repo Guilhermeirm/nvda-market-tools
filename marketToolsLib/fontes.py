@@ -106,6 +106,9 @@ class Kraken(Fonte):
 			return None
 		return {
 			"ultimo": ultimo or meio, "meio": meio or ultimo,
+			# "compra" e "venda" sao do ponto de vista de quem esta do outro lado do negocio:
+			# ao vender, eu recebo o preco de "compra" (b[0]); ao comprar, eu pago o de "venda" (a[0]).
+			"compra": compra or ultimo, "venda": venda or ultimo,
 			# O segundo valor e o das ultimas 24 horas; o primeiro, o do dia.
 			"max24": preco(p["h"][1]), "min24": preco(p["l"][1]),
 			"volume24": (decimal(p["v"][1]) or Decimal(0)) * (decimal(p["p"][1]) or Decimal(0)),

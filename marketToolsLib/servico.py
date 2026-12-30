@@ -18,6 +18,7 @@ from decimal import Decimal
 
 from . import alertas as ale
 from . import calculos as calc
+from . import carteira as car
 from . import fontes as fon
 from . import moedas
 from . import periodos as per
@@ -91,6 +92,7 @@ class Servico:
 		self._limpar()
 		self.alertas = ale.Alertas(self)
 		self.periodos = per.Periodos(self)
+		self.carteira = car.Carteira(self)
 
 	def _limpar(self):
 		"""Esquece tudo o que depende da moeda padrao."""
@@ -655,8 +657,8 @@ class Servico:
 			lista = [self.item_cripto(i) for i in self.maiores] + self.vizinhanca()
 		lista += self.periodos.comparando
 		todos, pedidos = self._pedidos_de_preco(self.favoritos + lista)
-		# Os alertas entram na mesma consulta: nada e pedido duas vezes.
-		fixos = {p[2] for p in pares} | self.alertas.pedidos()
+		# Os alertas e a carteira entram na mesma consulta: nada e pedido duas vezes.
+		fixos = {p[2] for p in pares} | self.alertas.pedidos() | self.carteira.pedidos()
 		pedidos = sorted(set(pedidos) | fixos)
 		vencidos = self._vencidos(pedidos)
 		if vencidos:
@@ -733,10 +735,10 @@ class Servico:
 		return {"tipo": "cripto", "id": id_moeda, "sigla": m["sigla"], "nome": m["nome"]}
 
 	def atualizar(self, fim):
-		"""F5: tudo de novo agora. fim(erro, fonte)"""
+		"""F5: tudo de novo agora. fim(falhas), uma lista de (nome_da_fonte, erro)."""
 		lista = self.vizinhanca() if self.aba == "criptos" else []
 		_pares, pedidos = self._pedidos_de_preco(self.favoritos + lista)
-		pedidos = sorted(set(pedidos) | self.alertas.pedidos())
+		pedidos = sorted(set(pedidos) | self.alertas.pedidos() | self.carteira.pedidos())
 		passos = [("coingecko", self._q_maiores()), ("frankfurter", self._q_taxas(USUARIO))]
 		if pedidos:
 			passos.append(("kraken", self._q_ticker(pedidos, USUARIO)))
@@ -758,6 +760,10 @@ class Servico:
 		if self.alertas.precisa_de_series() and not self._series_servem():
 			passos.append(self._q_series(USUARIO))
 		self._juntar(passos, fim)
+
+	def preparar_carteira(self, fim):
+		"""Preco novo para comprar ou vender. fim(erro)"""
+		self._juntar([self._q_ticker(sorted(self.carteira.pedidos()), USUARIO)], fim)
 
 	def calcular_semana(self, item, fim):
 		"""7 dias de uma moeda sem Kraken, so quando a pessoa pede."""
@@ -804,9 +810,14 @@ class Servico:
 
 	def historico(self, item, periodo, fim):
 		"""fim(resultado, erro, fonte). resultado: dias, periodo, var, fonte, quando, aproximado,
-		convertido. Em 7 e 30 dias ha uma linha por dia; em 90, por semana; em 365, por mes."""
+		convertido. Em 7 e 30 dias ha uma linha por dia; em 90, por semana; em 365 e 2 anos, por
+		mes; em 5 anos, por trimestre; em tudo, por ano."""
 		agora = self.agora()
 		if item["tipo"] == "moeda":
+			if periodo > 365:
+				# A Frankfurter nao cobre tanto tempo: so com a Kraken.
+				fim(self._historico([], periodo, INDISPONIVEL, "Frankfurter", agora, moeda_comum=True), None, "")
+				return
 			if periodo > 30:
 				self.alongar_series(per.DIAS_DE_CAMBIO)
 			novas = self._series_servem() and agora - self.series[0] < calc.HORA
@@ -821,6 +832,10 @@ class Servico:
 			self._juntar([] if agora - self.graficos.get(item["id"], (0, []))[0] < 300 else
 				[self._q_grafico(item["id"], USUARIO)],
 				lambda erro: fim(None if erro else self._dias_do_grafico(item), erro, "CoinGecko"))
+			return
+		if periodo > 365 and self.moeda == "BRL":
+			# O cambio de reais vem da Frankfurter, que nao cobre tanto tempo.
+			fim(self._historico([], periodo, INDISPONIVEL, "Kraken", agora), None, "")
 			return
 		passos = []
 		if periodo <= 30:
@@ -853,7 +868,8 @@ class Servico:
 
 	def _dias_da_kraken(self, item, par, periodo):
 		if periodo > 30:
-			dias, quando = self.periodos.linhas_do_historico(par, periodo), self.periodos.longas[(par[2], 1440)][0]
+			intervalo = per.INTERVALOS_DO_HISTORICO[periodo][0]
+			dias, quando = self.periodos.linhas_do_historico(par, periodo), self.periodos.longas[(par[2], intervalo)][0]
 		else:
 			quando, velas = self.velas[par[2]]
 			convertidas = calc.converter_velas(calc.desde(velas, self.agora() - (periodo + 1) * calc.DIA),
@@ -864,7 +880,15 @@ class Servico:
 				meia_noite = dt.datetime.combine(dias[-1]["dia"], dt.time()).timestamp()
 				if convertidas[0][0] > meia_noite:
 					dias.pop()
-		var = self._semana(item)[0] if periodo == 7 else self.periodos.valor(item, per.VAR_DO_PERIODO[periodo])
+		if periodo == 7:
+			var = self._semana(item)[0]
+		elif periodo in per.VAR_DO_PERIODO:
+			var = self.periodos.valor(item, per.VAR_DO_PERIODO[periodo])
+		elif periodo == per.TUDO:
+			# Nao ha um "ha quantos dias" fixo: a variacao vai do primeiro dia disponivel ate agora.
+			var = calc.variacao(dias[0]["fechamento"], dias[-1]["abertura"]) if dias else INDISPONIVEL
+		else:
+			var = self.periodos.variacao_historico(par, periodo)
 		return self._historico(dias, periodo, var, "Kraken", quando, convertido=par[0] != self.moeda)
 
 	def _dias_do_grafico(self, item):
@@ -893,3 +917,134 @@ class Servico:
 			dias = [{"dia": d, "hoje": False, "fechamento": x} for d, x in reversed(dias)]
 		return self._historico(dias, periodo, INDISPONIVEL if v is None else v, "Frankfurter", self.series[0],
 			moeda_comum=True)
+
+	def motivo_sem_simulacao(self, item):
+		"""Por que {nome} nao aceita "E se eu tivesse comprado?", ou "" se aceita."""
+		if item["tipo"] != "cripto":
+			return _("Regular currencies cannot be simulated. This only works with cryptocurrencies.")
+		if not self.pares_de(item):
+			return _("{nome} cannot be simulated. This only works with coins that have a verified pair on "
+				"Kraken.").format(nome=moedas.nome_falavel(item["nome"], item["sigla"], item["id"]))
+		return ""
+
+	def simular(self, item, periodo, investido, taxa, fim):
+		"""fim(resultado, motivo). resultado: None se nao puder simular, com `motivo` dizendo
+		por que; senao um dict para linhas.LinhaSimulacao. So funciona com um par
+		confirmado na Kraken: nunca usa a CoinGecko, nem para 7 dias. taxa: fracao de 0 a 1,
+		descontada na compra e na venda."""
+		motivo = self.motivo_sem_simulacao(item)
+		if motivo:
+			fim(None, motivo)
+			return
+		par = self.par(item)
+
+		def com_historico(h, erro, fonte):
+			if erro:
+				fim(None, mensagem_de_erro(fonte, erro))
+				return
+			if not h["dias"]:
+				fim(None, _("There is not enough Kraken history for {nome} in this period.").format(nome=item["nome"]))
+				return
+			pedidos = [par[2]] + ([fon.Kraken.EURUSD[0]] if self.cambio_kraken(par[0]) else [])
+
+			def com_preco(erro):
+				if erro:
+					fim(None, mensagem_de_erro("Kraken", erro))
+					return
+				f = self.fator_agora(par[0])
+				t = self.ticker.get(par[1])
+				venda = t["compra"] * f[0] if t and f else None
+				if venda is None:
+					fim(None, _("I do not have the current Kraken price yet. Try again in a few seconds."))
+					return
+				compra = h["dias"][-1]["abertura"]
+				fim({
+					"nome": item["nome"], "moeda": self.moeda, "data_compra": h["dias"][-1]["dia"],
+					"investido": investido, "preco_compra": compra, "preco_venda": venda,
+					"resultado": calc.resultado_de_compra(investido, compra, venda, taxa),
+					"pior_queda": calc.pior_queda(h["dias"]),
+				}, None)
+			self._juntar([self._q_ticker(pedidos, USUARIO)], com_preco)
+		self.historico(item, periodo, com_historico)
+
+	def simular_mensal(self, item, periodo, mensal, taxa, fim):
+		"""fim(resultado, motivo). Uma compra de `mensal` no primeiro dia de cada mes do
+		periodo, pela abertura daquele dia; vende tudo de uma vez, pelo preco de agora. So
+		funciona com `periodo` em per.PERIODOS_MENSAIS, e com as mesmas restricoes de simular():
+		par confirmado na Kraken, nunca CoinGecko, e nao com periodo longo em reais."""
+		motivo = self.motivo_sem_simulacao(item)
+		if motivo:
+			fim(None, motivo)
+			return
+		if periodo > 365 and self.moeda == "BRL":
+			fim(None, _("There is not enough Kraken history for {nome} in this period.").format(nome=item["nome"]))
+			return
+		par = self.par(item)
+
+		def com_velas(erro):
+			if erro:
+				fim(None, mensagem_de_erro("Kraken", erro))
+				return
+			dias = self.periodos.dias_por_mes(par, periodo)
+			if not dias:
+				fim(None, _("There is not enough Kraken history for {nome} in this period.").format(nome=item["nome"]))
+				return
+			pedidos = [par[2]] + ([fon.Kraken.EURUSD[0]] if self.cambio_kraken(par[0]) else [])
+
+			def com_preco(erro):
+				if erro:
+					fim(None, mensagem_de_erro("Kraken", erro))
+					return
+				f = self.fator_agora(par[0])
+				t = self.ticker.get(par[1])
+				venda = t["compra"] * f[0] if t and f else None
+				if venda is None:
+					fim(None, _("I do not have the current Kraken price yet. Try again in a few seconds."))
+					return
+				investido, preco_medio, resultado = calc.resultado_de_compras_mensais(mensal, dias, venda, taxa)
+				fim({
+					"nome": item["nome"], "moeda": self.moeda, "data_compra": dias[-1]["dia"], "mensal": mensal,
+					"compras": len(dias), "investido": investido, "preco_medio": preco_medio, "preco_venda": venda,
+					"resultado": resultado, "pior_queda": calc.pior_queda(dias),
+				}, None)
+			self._juntar([self._q_ticker(pedidos, USUARIO)], com_preco)
+		self._juntar(self.periodos.passos_do_historico(par, periodo), com_velas)
+
+	def comparar_posicao(self, id_moeda, fim):
+		"""fim(resultado, motivo). resultado: None se nao puder comparar, com `motivo` dizendo
+		por que; senao um dict para linhas.LinhaComparacao. Compara uma posicao da carteira,
+		comprada aos poucos, com uma compra unica na data da primeira compra daquela moeda.
+		Precisa de um preco novo da Kraken, pedido antes com preparar_carteira()."""
+		p = self.carteira.posicao(id_moeda)
+		if not p:
+			fim(None, _("You do not have this coin in your wallet anymore."))
+			return
+		item = p["item"]
+		motivo = self.carteira.motivo_sem_operar(item)
+		if motivo:
+			fim(None, motivo)
+			return
+		par = self.par(item)
+		preco_agora = self.carteira.preco_venda(item)
+		if preco_agora is None:
+			fim(None, _("I do not have the current Kraken price yet. Try again in a few seconds."))
+			return
+		desde = p["quando"]
+		velas = []
+		intervalo = ale.intervalo_para(desde, self.agora())
+
+		def com_velas(erro):
+			if erro:
+				fim(None, mensagem_de_erro("Kraken", erro))
+				return
+			preco_na_data = calc.preco_em(velas, desde)
+			if preco_na_data is None:
+				fim(None, _("I do not have the Kraken price from that date anymore."))
+				return
+			fim({
+				"nome": item["nome"], "moeda": self.moeda, "quando": dt.datetime.fromtimestamp(desde).date(),
+				"custo": p["custo"], "preco_na_data": preco_na_data, "preco_agora": preco_agora,
+				"valor_real": preco_agora * p["quantidade"],
+				"resultado_hipotetico": calc.resultado_de_compra(p["custo"], preco_na_data, preco_agora, Decimal(0)),
+			}, None)
+		self._juntar([self.pedir_ohlc(par[2], intervalo, velas.extend)], com_velas)

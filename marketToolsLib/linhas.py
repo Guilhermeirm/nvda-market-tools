@@ -5,6 +5,7 @@
 import addonHandler
 addonHandler.initTranslation()
 
+import datetime as dt
 from decimal import Decimal
 
 from . import alertas as ale
@@ -251,6 +252,99 @@ class LinhaMoeda(Linha):
 		]
 
 
+class LinhaSaldo(Linha):
+	"""Primeira linha da Carteira: o dinheiro ainda nao investido."""
+
+	def __init__(self, servico):
+		self._s = servico
+		self.nome = _("Cash balance")
+		self.chave = "saldo"
+
+	def campos(self):
+		return [("curta", "", num.preco(self._s.carteira.saldo(), self._s.moeda))]
+
+
+class LinhaPosicao(Linha):
+	"""Uma criptomoeda comprada na carteira de treino."""
+
+	def __init__(self, servico, id_moeda, posicao):
+		self._s, self._id, self.item, self.registro = servico, id_moeda, posicao["item"], posicao
+		self.nome = moedas.nome_falavel(posicao["item"]["nome"], posicao["item"]["sigla"], posicao["item"]["id"])
+		self.chave = ("posicao", id_moeda)
+
+	@property
+	def pendente(self):
+		return self._valor() is None
+
+	def _valor(self):
+		return self._s.carteira.valor_posicao(self._id)
+
+	def _quantidade_txt(self):
+		return "%s %s" % (num.razao(self.registro["quantidade"]), self.item["sigla"])
+
+	def _custo_txt(self):
+		return num.preco(self.registro["custo"], self._s.moeda)
+
+	def _preco_medio_txt(self):
+		return num.preco(self.registro["custo"] / self.registro["quantidade"], self._s.moeda)
+
+	def _valor_txt(self):
+		valor = self._valor()
+		if valor is None:
+			return _("not available") if self._s.erro_de("kraken") else _("checking")
+		return num.preco(valor, self._s.moeda)
+
+	def _ganho_txt(self):
+		valor = self._valor()
+		if valor is None:
+			return self._valor_txt()
+		ganho = valor - self.registro["custo"]
+		diferenca = (_("{valor} more than what you paid") if ganho >= 0 else _("{valor} less than what you paid")).format(
+			valor=num.preco(abs(ganho), self._s.moeda))
+		return "%s, %s" % (diferenca, num.variacao(calc.variacao(valor, self.registro["custo"])))
+
+	def fonte_de(self, codigo):
+		if codigo not in ("curta", "valor", "ganho") or self._valor() is None:
+			return ""
+		par = self._s.par(self.item)
+		t = par and self._s.ticker.get(par[1])
+		return _consultada("Kraken", t["consultado"], self._s.agora()) if t else ""
+
+	def campos(self):
+		quantidade = self._quantidade_txt()
+		if self._valor() is None:
+			curta = "%s, %s" % (quantidade, self._valor_txt())
+		else:
+			curta = _("{quantidade}, bought for {custo}, worth {valor} now, {ganho}").format(
+				quantidade=quantidade, custo=self._custo_txt(), valor=self._valor_txt(), ganho=self._ganho_txt())
+		return [
+			("curta", "", curta),
+			("quantidade", _("quantity"), quantidade),
+			("custo", _("total paid"), self._custo_txt()),
+			("preco_medio", _("average price paid"), self._preco_medio_txt()),
+			("valor", _("worth now"), self._valor_txt()),
+			("ganho", _("gain or loss"), self._ganho_txt()),
+			("quando", _("bought at"), num.data(dt.datetime.fromtimestamp(self.registro["quando"]).date())),
+		]
+
+
+def texto_de_compra(nome, sigla, moeda, resultado):
+	"""Mensagem falada depois de comprar."""
+	return _("Bought {quantidade} {sigla} of {nome}, for {total}, at {preco} each.").format(
+		quantidade=num.razao(resultado["quantidade"]), sigla=sigla, nome=nome,
+		total=num.preco(resultado["total"], moeda), preco=num.preco(resultado["preco"], moeda))
+
+
+def texto_de_venda(nome, sigla, moeda, resultado):
+	"""Mensagem falada depois de vender."""
+	ganho = resultado["ganho"]
+	diferenca = (_("a gain of {valor}") if ganho >= 0 else _("a loss of {valor}")).format(
+		valor=num.preco(abs(ganho), moeda))
+	return _("Sold {quantidade} {sigla} of {nome}, for {total}, at {preco} each: {diferenca}.").format(
+		quantidade=num.razao(resultado["quantidade"]), sigla=sigla, nome=nome,
+		total=num.preco(resultado["total"], moeda), preco=num.preco(resultado["preco"], moeda), diferenca=diferenca)
+
+
 class LinhaDia(Linha):
 	"""Um dia, uma semana ou um mes do historico."""
 
@@ -270,6 +364,16 @@ class LinhaDia(Linha):
 			if d["hoje"]:
 				return _("{mes}, until now").format(mes=nome)
 			return nome if d["inteiro"] else _("{mes}, from {data}").format(mes=nome, data=num.data(d["dia"]))
+		if self._tipo == "trimestre":
+			nome = num.trimestre(d["dia"])
+			if d["hoje"]:
+				return _("{trimestre}, until now").format(trimestre=nome)
+			return nome if d["inteiro"] else _("{trimestre}, from {data}").format(trimestre=nome, data=num.data(d["dia"]))
+		if self._tipo == "ano":
+			nome = num.ano(d["dia"])
+			if d["hoje"]:
+				return _("{ano}, until now").format(ano=nome)
+			return nome if d["inteiro"] else _("{ano}, from {data}").format(ano=nome, data=num.data(d["dia"]))
 		return (_("today, {data}") if d["hoje"] else "{data}").format(data=num.data(d["dia"], semana=True))
 
 	def fonte_de(self, codigo):
@@ -283,6 +387,12 @@ class LinhaDia(Linha):
 		elif self._tipo == "mes":
 			texto = _("now {preco}, {variacao} since the start of the month") if d["hoje"] else _(
 				"closed at {preco}, {variacao} on the month")
+		elif self._tipo == "trimestre":
+			texto = _("now {preco}, {variacao} since the start of the quarter") if d["hoje"] else _(
+				"closed at {preco}, {variacao} on the quarter")
+		elif self._tipo == "ano":
+			texto = _("now {preco}, {variacao} since the start of the year") if d["hoje"] else _(
+				"closed at {preco}, {variacao} on the year")
 		else:
 			texto = _("now {preco}, {variacao} since the start of the day") if d["hoje"] else _(
 				"closed at {preco}, {variacao} on the day")
@@ -403,7 +513,8 @@ def fala_dos_alertas(servico):
 	return ". ".join(partes) + "."
 
 
-NOMES_DOS_PERIODOS = {7: _("7 days"), 30: _("30 days"), 90: _("90 days"), 365: _("1 year")}
+NOMES_DOS_PERIODOS = {7: _("7 days"), 30: _("30 days"), 90: _("90 days"), 365: _("1 year"),
+	per.DOIS_ANOS: _("2 years"), 1825: _("5 years"), per.TUDO: _("all available history")}
 
 
 class LinhaComparacao(Linha):
@@ -485,6 +596,144 @@ def resumo_do_historico(nome, h, moeda):
 		partes.append(_("Values converted with the exchange rate of each moment"))
 	partes.append(_("Source: {fonte}").format(fonte=h["fonte"]))
 	return ". ".join(partes) + "."
+
+
+def _ganho_txt(r):
+	"""O ganho ou a perda, igual nas duas simulacoes."""
+	moeda = r["moeda"]
+	ganho = r["resultado"] - r["investido"]
+	diferenca = (_("{valor} more than you invested") if ganho >= 0 else _("{valor} less than you invested")).format(
+		valor=num.preco(abs(ganho), moeda))
+	return _("That is {diferenca}, {variacao}").format(diferenca=diferenca, variacao=num.variacao(
+		calc.variacao(r["resultado"], r["investido"])))
+
+
+def _queda_txt(r):
+	"""A pior queda ao longo do caminho, igual nas duas simulacoes."""
+	if r["pior_queda"] < 0:
+		return _("The worst drop along the way was {queda}%").format(queda=num.numero(abs(r["pior_queda"]), 1))
+	return _("The price never dropped below what you would have paid")
+
+
+def texto_da_simulacao(r):
+	"""O resultado de "E se eu tivesse comprado?", em frases."""
+	moeda = r["moeda"]
+	partes = [
+		_("Simulation with {nome}'s real past prices. It does not predict the future and does not include "
+			"taxes").format(nome=r["nome"]),
+		_("If you had invested {investido} on {data} and sold everything now, you would have {resultado}").format(
+			investido=num.preco(r["investido"], moeda), data=num.data(r["data_compra"]),
+			resultado=num.preco(r["resultado"], moeda)),
+		_ganho_txt(r), _queda_txt(r),
+	]
+	return ". ".join(partes) + "."
+
+
+def texto_da_simulacao_mensal(r):
+	"""O resultado de "Simular compras mensais", em frases."""
+	moeda = r["moeda"]
+	partes = [
+		_("Simulation with {nome}'s real past prices, investing {mensal} on the first day of each month since "
+			"{data}, in {compras} purchases. It does not predict the future and does not include taxes").format(
+			nome=r["nome"], mensal=num.preco(r["mensal"], moeda), data=num.data(r["data_compra"]), compras=r["compras"]),
+		_("You would have invested {investido} in total and, selling everything now, you would have "
+			"{resultado}").format(investido=num.preco(r["investido"], moeda), resultado=num.preco(r["resultado"], moeda)),
+		_("The average price paid was {preco}").format(preco=num.preco(r["preco_medio"], moeda)),
+		_ganho_txt(r), _queda_txt(r),
+	]
+	return ". ".join(partes) + "."
+
+
+class LinhaSimulacao(Linha):
+	"""O resultado de "E se eu tivesse comprado?", numa lista navegavel: a linha curta fala
+	tudo, em frases, e cada numero fica tambem em um campo separado, para ouvir de novo."""
+
+	def __init__(self, r):
+		self._r = r
+		self.nome, self.chave = r["nome"], "simulacao"
+
+	def campos(self):
+		r, moeda = self._r, self._r["moeda"]
+		return [
+			("curta", "", texto_da_simulacao(r)),
+			("investido", _("amount invested"), num.preco(r["investido"], moeda)),
+			("data_compra", _("purchase date"), num.data(r["data_compra"])),
+			("preco_compra", _("price then"), num.preco(r["preco_compra"], moeda)),
+			("preco_venda", _("price now"), num.preco(r["preco_venda"], moeda)),
+			("resultado", _("would be worth now"), num.preco(r["resultado"], moeda)),
+			("ganho", _("gain or loss"), _ganho_txt(r)),
+			("pior_queda", _("worst drop"), _queda_txt(r)),
+		]
+
+
+class LinhaSimulacaoMensal(Linha):
+	"""O resultado de "Simular compras mensais", numa lista navegavel, do mesmo jeito que
+	LinhaSimulacao."""
+
+	def __init__(self, r):
+		self._r = r
+		self.nome, self.chave = r["nome"], "simulacao_mensal"
+
+	def campos(self):
+		r, moeda = self._r, self._r["moeda"]
+		return [
+			("curta", "", texto_da_simulacao_mensal(r)),
+			("mensal", _("monthly amount"), num.preco(r["mensal"], moeda)),
+			("compras", _("number of purchases"), str(r["compras"])),
+			("data_compra", _("first purchase date"), num.data(r["data_compra"])),
+			("investido", _("amount invested"), num.preco(r["investido"], moeda)),
+			("preco_medio", _("average price paid"), num.preco(r["preco_medio"], moeda)),
+			("preco_venda", _("price now"), num.preco(r["preco_venda"], moeda)),
+			("resultado", _("would be worth now"), num.preco(r["resultado"], moeda)),
+			("ganho", _("gain or loss"), _ganho_txt(r)),
+			("pior_queda", _("worst drop"), _queda_txt(r)),
+		]
+
+
+def _diferenca_txt(r):
+	"""Quanto a posicao real ficou de diferenca da compra unica hipotetica."""
+	diferenca = r["valor_real"] - r["resultado_hipotetico"]
+	frase = (_("{valor} more than a single purchase on {data} would be worth now") if diferenca >= 0
+		else _("{valor} less than a single purchase on {data} would be worth now")).format(
+		valor=num.preco(abs(diferenca), r["moeda"]), data=num.data(r["quando"]))
+	return _("That is {diferenca}").format(diferenca=frase)
+
+
+def texto_da_comparacao(r):
+	"""O resultado de "Comparar com uma compra unica", em frases."""
+	moeda = r["moeda"]
+	partes = [
+		_("Comparing with {nome}'s real past prices. It does not predict the future and does not include "
+			"taxes").format(nome=r["nome"]),
+		_("If you had invested the same {custo}, all at once, on {data}, at {preco} each, you would have "
+			"{resultado} now").format(custo=num.preco(r["custo"], moeda), data=num.data(r["quando"]),
+			preco=num.preco(r["preco_na_data"], moeda), resultado=num.preco(r["resultado_hipotetico"], moeda)),
+		_("Buying little by little, your real position is worth {valor} now").format(
+			valor=num.preco(r["valor_real"], moeda)),
+		_diferenca_txt(r),
+	]
+	return ". ".join(partes) + "."
+
+
+class LinhaComparacaoUnica(Linha):
+	"""O resultado de "Comparar com uma compra unica", numa posicao da carteira de treino."""
+
+	def __init__(self, r):
+		self._r = r
+		self.nome, self.chave = r["nome"], "comparacao_unica"
+
+	def campos(self):
+		r, moeda = self._r, self._r["moeda"]
+		return [
+			("curta", "", texto_da_comparacao(r)),
+			("quando", _("bought at"), num.data(r["quando"])),
+			("custo", _("total paid"), num.preco(r["custo"], moeda)),
+			("preco_na_data", _("price then"), num.preco(r["preco_na_data"], moeda)),
+			("preco_agora", _("price now"), num.preco(r["preco_agora"], moeda)),
+			("resultado_hipotetico", _("worth now, as a single purchase"), num.preco(r["resultado_hipotetico"], moeda)),
+			("valor_real", _("worth now"), num.preco(r["valor_real"], moeda)),
+			("diferenca", _("difference"), _diferenca_txt(r)),
+		]
 
 
 def texto_inicial(linha, valor=None):
